@@ -1,0 +1,989 @@
+{
+  "1CH": {
+    "1": {
+      "theme_id": "",
+      "theme_tp": "Ol lain bilong Adam",
+      "theme_range_id": "",
+      "theme_range_tp": "Sapta 1.1-27",
+      "mid_themes": [
+        {
+          "title_tp": "Ol lain bilong Abraham",
+          "verse_start": "28",
+          "range_display_tp": "Sapta 1.28-54"
+
+        }
+      ],
+      "pericopes": [
+        {
+          "title_id": "Daftar keturunan Adam sampai Abraham",
+          "title_tp": "Nem bilong sampela lain pikinini bilong Abraham",
+          "start": 1,
+          "end": 27,
+          "cross_refs_id": ["Kej. 5:1-32, 10:1-32, 11:10-26"],
+          "cross_refs_tp": ["Stat 5.1-32 na 10.1-31 na 11.10-26"]
+        },
+        {
+          "title_id": "Keturunan Abraham",
+          "title_tp": "Nem bilong sampela lain pikinini bilong Abraham",
+          "start": 28,
+          "end": 33,
+          "cross_refs_id": ["Kej. 25:1-6, 12-18"],
+          "cross_refs_tp": ["Stat 25.12-16"]
+        },
+        {
+          "title_id": "Keturunan Esau",
+          "title_tp": "",
+          "start": 34,
+          "end": 42,
+          "cross_refs_id": ["Kej. 36:1-28"],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Iso",
+          "start": 34,
+          "end": 37,
+          "cross_refs_id": [],
+          "cross_refs_tp": ["Stat 36.1-19"]
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Seir",
+          "start": 38,
+          "end": 42,
+          "cross_refs_id": [],
+          "cross_refs_tp": ["Stat 36.20-30"]
+        },
+        {
+          "title_id": "Raja-raja Edom",
+          "title_tp": "Nem bilong ol king bilong Idom",
+          "start": 43,
+          "end": 54,
+          "cross_refs_id": ["Kej. 36:29-43"],
+          "cross_refs_tp": ["Stat 36.31-43"]
+        }
+      ]
+    },
+    "2": {
+      "theme_id": "",
+      "theme_tp": "Nem bilong ol pikinini man bilong Israel",
+      "theme_range_id": "",
+      "theme_range_tp": "Sapta 2-8",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Keturunan Yehuda",
+          "title_tp": "",
+          "start": 1,
+          "end": 55,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN JUDA - Nem bilong ol lain pikinini bilong Juda",
+          "start": 3,
+          "end": 8,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Ol lain famili King Devit i kamap long en",
+          "start": 9,
+          "end": 17,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong sampela lain pikinini bilong Hesron",
+          "start": 18,
+          "end": 24,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Jeramel",
+          "start": 25,
+          "end": 41,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Kalep",
+          "start": 42,
+          "end": 55,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "3": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Keturunan Daud",
+          "title_tp": "",
+          "start": 1,
+          "end": 24,
+          "cross_refs_id": ["2Sam. 3:2-5, 5:13-16; 1Taw. 14:3-7"],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol pikinini bilong King Devit",
+          "start": 1,
+          "end": 9,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Solomon",
+          "start": 10,
+          "end": 16,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Jehoiakin",
+          "start": 17,
+          "end": 24,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "4": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Keturunan Yehuda dari cabang lain",
+          "title_tp": "Nem bilong sampela moa lain bilong Juda",
+          "start": 1,
+          "end": 23,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Keturunan Simeon",
+          "title_tp": "LAIN SIMEON",
+          "start": 24,
+          "end": 43,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "5": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Suku-suku yang di seberang sungai Yordan",
+          "title_tp": "",
+          "start": 1,
+          "end": 26,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN RUBEN",
+          "start": 1,
+          "end": 10,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN GAT",
+          "start": 11,
+          "end": 17,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Ol Ruben na Gat na Manase i winim ol birua",
+          "start": 18,
+          "end": 22,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "HAP LAIN MANASE",
+          "start": 23,
+          "end": 24,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Ol Ruben na Gat na Manase i go kalabus long Asiria",
+          "start": 25,
+          "end": 26,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "6": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Suku Lewi",
+          "title_tp": "",
+          "start": 1,
+          "end": 30,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN LIVAI - Nem bilong ol famili bilong ol Livai i stap hetpris",
+          "start": 1,
+          "end": 15,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol arapela lain Livai",
+          "start": 16,
+          "end": 30,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Penyanyi-penyanyi di rumah Tuhan",
+          "title_tp": "",
+          "start": 31,
+          "end": 47,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Keturunan Harun",
+          "title_tp": "",
+          "start": 48,
+          "end": 53,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol man i save mekim musik long haus bilong God",
+          "start": 31,
+          "end": 48,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain pikinini bilong Aron",
+          "start": 49,
+          "end": 53,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Kota-kota orang Lewi",
+          "title_tp": "Nem bilong ol taun ol Israel i makim bilong lain Livai",
+          "start": 54,
+          "end": 81,
+          "cross_refs_id": ["Yos. 21:1-42"],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "7": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Suku-suku selebihnya",
+          "title_tp": "",
+          "start": 1,
+          "end": 40,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN ISAKAR",
+          "start": 1,
+          "end": 5,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN BENJAMIN",
+          "start": 6,
+          "end": 12,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN NAPTALI",
+          "start": 13,
+          "end": null,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "HAP LAIN MANASE",
+          "start": 14,
+          "end": 19,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN EFRAIM",
+          "start": 20,
+          "end": 29,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN ASER",
+          "start": 30,
+          "end": 40,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "8": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Daftar keturunan Benyamin",
+          "title_tp": "",
+          "start": 1,
+          "end": 28,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Keturunan Saul",
+          "title_tp": "",
+          "start": 29,
+          "end": 40,
+          "cross_refs_id": ["1Taw. 9:35-44"],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "LAIN BENJAMIN - Nem bilong ol lain pikinini bilong Benjamin",
+          "start": 1,
+          "end": 32,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol lain famili bilong King Sol",
+          "start": 33,
+          "end": "9:1",
+          "cross_refs_id": [],
+          "cross_refs_tp": ["1 Stori 9.39-44"]
+        }
+      ]
+    },
+    "9": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [
+        {
+          "title_tp": "Ol lain bilong King Sol",
+          "verse_start": 35,
+          "range_display_tp": "Sapta 9.35—10.14"
+        }
+      ],
+      "mid_themes": [
+        {
+          "title_tp": "Ol Israel i lusim ples kalabus na i kam bek",
+          "verse_start": 2,
+          "range_display_tp": "Sapta 9.1-34"
+        }
+      ],
+      "pericopes": [
+        {
+          "title_id": "Daftar penduduk Yerusalem",
+          "title_tp": "",
+          "start": 1,
+          "end": 34,
+          "cross_refs_id": ["Neh. 11:1-24"],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol hetman bilong ol manmeri",
+          "start": 2,
+          "end": 9,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong sampela hetman bilong ol pris",
+          "start": 10,
+          "end": 13,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong sampela hetman bilong ol Livai",
+          "start": 14,
+          "end": 16,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Nem bilong ol wasman bilong haus bilong God",
+          "start": 17,
+          "end": 27,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Wok bilong ol arapela lain Livai",
+          "start": 28,
+          "end": 33,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "",
+          "title_tp": "Ol bikman i bin kam bek, ol i stap long Jerusalem",
+          "start": 34,
+          "end": null,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Silsilah Saul",
+          "title_tp": "Nem bilong ol lain famili bilong King Sol",
+          "start": 35,
+          "end": 44,
+          "cross_refs_id": [],
+          "cross_refs_tp": ["1 Stori 8.29-38"]
+        }
+      ]
+    },
+    "10": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Saul mati",
+          "title_tp": "Sol wantaim ol pikinini bilong en i dai",
+          "start": 1,
+          "end": 14,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "11": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Daud menjadi raja atas Israel",
+          "title_tp": "Devit i kamap king bilong Israel",
+          "start": 1,
+          "end": 3,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Daud merebut Yerusalem dan menetap di sana",
+          "title_tp": "Devit i stap king long Jerusalem",
+          "start": 4,
+          "end": 9,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pahlawan-pahlawan Daud",
+          "title_tp": "Nem bilong ol soldia bilong Devit",
+          "start": 10,
+          "end": 47,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "12": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Pengikut-pengikut Daud di Ziklag",
+          "title_tp": "Nem bilong ol Benjamin i kamap soldia bilong Devit",
+          "start": 1,
+          "end": 7,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pengikut-pengikut Daud di Ziklag",
+          "title_tp": "Nem bilong ol Gat i kamap soldia bilong Devit",
+          "start": 8,
+          "end": 15,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pengikut-pengikut Daud di Ziklag",
+          "title_tp": "Ol man bilong lain Benjamin na Juda i kamap ofisa bilong Devit",
+          "start": 16,
+          "end": 18,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pengikut-pengikut Daud di Ziklag",
+          "title_tp": "Sampela man bilong lain Manase i kamap ofisa bilong Devit",
+          "start": 19,
+          "end": 22,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Tentara Daud di Hebron",
+          "title_tp": "Olgeta Israel i laik helpim Devit long kamap king",
+          "start": 23,
+          "end": 40,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "13": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Tabut dipindahkan dari Kiryat-Yearim",
+          "title_tp": "Devit i go kisim Bokis Kontrak bilong God",
+          "start": 1,
+          "end": 14,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "14": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Istana dan rumah tangga Daud",
+          "title_tp": "Devit i stap king long Jerusalem",
+          "start": 1,
+          "end": 7,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Daud memukul kalah orang Filistin",
+          "title_tp": "Devit i pait long ol Filistia na winim ol",
+          "start": 8,
+          "end": 17,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "15": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Tabut dipindahkan ke Yerusalem",
+          "title_tp": "Ol i redi long karim Bokis Kontrak i go long Jerusalem",
+          "start": 1,
+          "end": 24,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Tabut dipindahkan ke Yerusalem",
+          "title_tp": "Ol i bringim Bokis Kontrak i kam long Jerusalem",
+          "start": 25,
+          "end": 29,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "16": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Tabut di Yerusalem",
+          "title_tp": "",
+          "start": 1,
+          "end": 6,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Nyanyian syukur",
+          "title_tp": "Ol i singim song bilong tenkyu long Bikpela",
+          "start": 7,
+          "end": 36,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pelayan-pelayan di hadapan tabut",
+          "title_tp": "Wok bilong Asap wantaim ol wanlain bilong en",
+          "start": 37,
+          "end": 38,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Pelayan-pelayan di hadapan tabut",
+          "title_tp": "Wok bilong lotu long taun Gibeon",
+          "start": 39,
+          "end": 43,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "17": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Janji Tuhan kepada Daud",
+          "title_tp": "Profet Natan i givim tok bilong God long Devit",
+          "start": 1,
+          "end": 15,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Doa syukur Daud",
+          "title_tp": "Devit i prea long Bikpela",
+          "start": 16,
+          "end": 27,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "18": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Kemenangan-kemenangan Daud",
+          "title_tp": "Devit i winim ol birua",
+          "start": 1,
+          "end": 17,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "19": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Daud mengalahkan bani Amon dan Aram",
+          "title_tp": "Devit i winim ol Amon na ol Siria",
+          "start": 1,
+          "end": 19,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "20": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Raba direbut",
+          "title_tp": "Devit i winim ol Amon na ol Siria",
+          "start": 1,
+          "end": 3,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Kemenangan atas orang-orang raksasa",
+          "title_tp": "Devit i winim ol traipela man",
+          "start": 4,
+          "end": 8,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "21": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Pendaftaran dan hukuman",
+          "title_tp": "Devit i kaunim ol manmeri",
+          "start": 1,
+          "end": 17,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Mezbah didirikan dekat Yerusalem",
+          "title_tp": "Ol i wokim alta bilong Bikpela",
+          "start": 18,
+          "end": 30,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "22": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Persiapan untuk mendirikan Bait Suci",
+          "title_tp": "Devit i redim ol samting bilong wokim haus bilong Bikpela",
+          "start": 1,
+          "end": 19,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "23": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Orang Lewi dibagi dan diberi tugas",
+          "title_tp": "Nem bilong ol famili bilong ol Livai",
+          "start": 1,
+          "end": 32,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "24": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Para imam dibagi dalam rombongan",
+          "title_tp": "Devit i tilim ol pris long sampela lain bilong ol i ken mekim wok bilong God",
+          "start": 1,
+          "end": 19,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Puak-puak orang Lewi",
+          "title_tp": "Nem bilong ol famili bilong ol Livai",
+          "start": 20,
+          "end": 31,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "25": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Para penyanyi",
+          "title_tp": "Devit i makim ol Livai bilong mekim musik long haus bilong Bikpela",
+          "start": 1,
+          "end": 31,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "26": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Para penunggu pintu dan para pejabat lain di antara orang Lewi",
+          "title_tp": "Ol wasman bilong haus bilong Bikpela",
+          "start": 1,
+          "end": 19,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Para penunggu pintu dan para pejabat lain di antara orang Lewi",
+          "title_tp": "Sampela moa wok ol Livai i mekim",
+          "start": 20,
+          "end": 32,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "27": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Panglima-panglima tentara dan pembesar-pembesar lainnya",
+          "title_tp": "Ol nem bilong ol lain hetman na ol ofisa bilong king",
+          "start": 1,
+          "end": 34,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "28": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Pesan terakhir dari Daud kepada Salomo mengenai pembangunan Bait Suci",
+          "title_tp": "Devit i givim tok long Solomon long wokim haus bilong Bikpela",
+          "start": 1,
+          "end": 21,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    },
+    "29": {
+      "theme_id": "",
+      "theme_tp": "",
+      "theme_range_id": "",
+      "theme_range_tp": "",
+      "mid_themes": [],
+      "pericopes": [
+        {
+          "title_id": "Persembahan sukarela untuk pembangunan Bait Suci",
+          "title_tp": "Ol hetman i givim planti samting long Bikpela",
+          "start": 1,
+          "end": 9,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        },
+        {
+          "title_id": "Salomo menjadi raja dan Daud mati",
+          "title_tp": "Solomon i kamap king na Devit i dai",
+          "start": 10,
+          "end": 30,
+          "cross_refs_id": [],
+          "cross_refs_tp": []
+        }
+      ]
+    }
+  }
+}
