@@ -430,17 +430,15 @@
       "theme_range_tp": "",
       "mid_themes": [
         {
-          "title_tp": "Ol lain bilong King Sol",
-          "verse_start": 35,
-          "range_display_tp": "Sapta 9.35—10.14"
-        }
-      ],
-      "mid_themes": [
-        {
           "title_tp": "Ol Israel i lusim ples kalabus na i kam bek",
           "verse_start": 2,
           "range_display_tp": "Sapta 9.1-34"
-        }
+        },
+         {
+          "title_tp": "Ol lain bilong King Sol",
+          "verse_start": 35,
+          "range_display_tp": "Sapta 9.35—10.14"
+         }
       ],
       "pericopes": [
         {
