@@ -721,31 +721,34 @@
 
 /* ============ THEME (Judul Besar Lintas Pasal) ============ */
 .pericope-theme {
-    text-align: center;
-    margin: 20px 0 16px 0;
-    padding: 16px 12px;
-    background: var(--bg-secondary);
-    border-top: 3px solid var(--accent);
-    border-bottom: 3px solid var(--accent);
-    animation: fadeIn 0.4s ease-out;
+  text-align: center;
+  margin: 24px 0 18px 0;
+  padding: 18px 14px;
+  background: var(--bg-secondary);
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  animation: fadeIn 0.4s ease-out;
 }
-
 .pericope-theme-title {
-    font-size: 16px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-primary);
-    line-height: 1.4;
+  /* ✅ L1: 1.35x font dasar × skala heading */
+  font-size: calc(var(--font-size) * 1.35 * var(--heading-scale));
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  line-height: 1.35;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-
 .pericope-theme-range {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-top: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+  /* ✅ L2: 0.9x font dasar */
+  font-size: calc(var(--font-size) * 0.9 * var(--heading-scale));
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  word-wrap: break-word;
 }
 
 /* ============ PERIKOP HEADER ============ */
