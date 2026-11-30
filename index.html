@@ -1562,28 +1562,23 @@
     </button>
 </div>
 
-<!-- Book Picker Modal (Bottom Sheet) -->
+      <!-- Book Picker Modal (Bottom Sheet) -->
 <div class="modal-overlay" id="book-picker-modal">
-    <div class="book-picker-sheet">
-        <div class="sheet-header">
-            <h3>Pilih Kitab</h3>
-            <button class="close-sheet" onclick="closeBookPicker()">✕</button>
-        </div>
-        
-       <div class="sheet-tabs">
-            <button class="sheet-tab active" onclick="switchPickerTab('old', this)">Old Testament</button>
-            <button class="sheet-tab" onclick="switchPickerTab('new', this)">New Testament</button>
-        </div>
-
-   
-        <div class="sheet-search">
-            <input type="text" id="picker-search" placeholder="Cari kitab..." oninput="filterBooks()">
-        </div>
-        
-        <div class="book-grid" id="picker-book-list"></div>
+  <div class="book-picker-sheet">
+    <div class="sheet-header">
+      <h3>Pilih Kitab</h3>
+      <button class="close-sheet" onclick="closeBookPicker()">✕</button>
     </div>
-</div>   
+    <div class="sheet-tabs">
+      <button class="sheet-tab active" onclick="switchPickerTab('old', this)">Old Testament</button>
+      <button class="sheet-tab" onclick="switchPickerTab('new', this)">New Testament</button>
     </div>
+    <div class="sheet-search">
+      <input type="text" id="picker-search" placeholder="Cari kitab..." oninput="filterBooks()">
+    </div>
+    <div class="book-grid" id="picker-book-list"></div>
+  </div>
+</div>
 
     <!-- VIEW: SEARCH -->
     <div id="view-search" class="view">
