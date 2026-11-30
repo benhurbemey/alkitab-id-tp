@@ -753,47 +753,52 @@
 
 /* ============ PERIKOP HEADER ============ */
 .pericope-header {
-    margin: 22px 0 12px 0;
-    padding: 0;
-    background: transparent;
-    box-shadow: none;
-    text-align: left;
-    animation: fadeIn 0.4s ease-out;
-    border-left: 4px solid var(--accent);
-    padding-left: 14px;
+  margin: 24px 0 14px 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  animation: fadeIn 0.4s ease-out;
+  border-left: 4px solid var(--accent);
+  padding-left: 14px;
 }
-
 .pericope-title-id {
-    font-size: 16px;
-    font-weight: 700;
-    font-style: italic;
-    color: var(--text-primary);
-    margin-bottom: 4px;
-    line-height: 1.3;
+  /* ✅ L4: 1.15x font dasar */
+  font-size: calc(var(--font-size) * 1.15 * var(--heading-scale));
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.35;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-
 .pericope-title-tp {
-    font-size: 14px;
-    font-weight: 600;
-    font-style: italic;
-    color: var(--text-secondary);
-    line-height: 1.3;
+  /* ✅ L4: 1.0x font dasar (sedikit lebih kecil dari ID) */
+  font-size: calc(var(--font-size) * 1.0 * var(--heading-scale));
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-
 .pericope-range {
-    font-size: 14px;
-    font-weight: 800;
-    font-style: italic;
-    color: var(--accent);
-    margin-top: 6px;
+  /* ✅ Range ayat: 0.95x */
+  font-size: calc(var(--font-size) * 0.95 * var(--heading-scale));
+  font-weight: 800;
+  font-style: italic;
+  color: var(--accent);
+  margin-top: 6px;
 }
-
 .pericope-crossrefs {
-    font-size: 12px;
-    font-style: italic;
-    color: var(--text-muted);
-    margin-top: 4px;
-}
+  /* ✅ L5: 0.8x */
+  font-size: calc(var(--font-size) * 0.8 * var(--heading-scale));
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 4px;
+  word-wrap: break-word;
+          }
 
 /* Mode ID saja */
 .pericope-header.mode-id .pericope-title-tp {
@@ -1374,38 +1379,41 @@
 
       /* ============ MID-THEME (Theme di Tengah Pasal) ============ */
 .mid-theme {
-    text-align: center;
-    margin: 28px 0 20px 0;
-    padding: 20px 16px;
-    background: var(--bg-secondary);
-    border-top: 4px solid var(--accent);
-    border-bottom: 4px solid var(--accent);
-    animation: fadeIn 0.4s ease-out;
+  text-align: center;
+  margin: 30px 0 22px 0;
+  padding: 22px 16px;
+  background: var(--bg-secondary);
+  border-top: 4px solid var(--accent);
+  border-bottom: 4px solid var(--accent);
+  animation: fadeIn 0.4s ease-out;
 }
-
 .mid-theme-title-id {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--text-primary);
-    line-height: 1.4;
-    margin-bottom: 8px;
+  /* ✅ L3: 1.25x font dasar */
+  font-size: calc(var(--font-size) * 1.25 * var(--heading-scale));
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-
 .mid-theme-title-tp {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.4;
-    margin-bottom: 8px;
+  /* ✅ L3: 1.1x font dasar */
+  font-size: calc(var(--font-size) * 1.1 * var(--heading-scale));
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
-
-/* ✅ PASTE BLOK INI ==== untuk middle themes==== */
 .mid-theme-range-id,
 .mid-theme-range-tp {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    font-style: italic;
+  /* ✅ Range mid-theme: 0.9x */
+  font-size: calc(var(--font-size) * 0.9 * var(--heading-scale));
+  font-weight: 600;
+  color: var(--accent);
+  font-style: italic;
 }
 
 .mid-theme.mode-id .mid-theme-range-tp {
