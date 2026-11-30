@@ -1689,6 +1689,16 @@
                 <span class="setting-label">🗑️ Hapus Cache Pasal</span>
                 <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
             </div>
+
+          <div class="setting-row">
+  <span class="setting-label">📐 Skala Judul & Perikop</span>
+  <div class="setting-control">
+    <button class="font-btn" onclick="changeHeadingScale(-0.1)">−</button>
+    <span id="heading-scale-label">1.0x</span>
+    <button class="font-btn" onclick="changeHeadingScale(0.1)">+</button>
+  </div>
+          </div>
+          
         </div>
     </div>
 
@@ -3447,6 +3457,25 @@ function navTo(viewId, el) {
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 2000);
         }
+
+
+        // ============ HEADING SCALE ============
+let headingScale = parseFloat(localStorage.getItem('headingScale') || '1');
+
+function changeHeadingScale(delta) {
+  headingScale = Math.max(0.8, Math.min(1.6, +(headingScale + delta).toFixed(1)));
+  document.documentElement.style.setProperty('--heading-scale', headingScale);
+  document.getElementById('heading-scale-label').innerText = headingScale.toFixed(1) + 'x';
+  localStorage.setItem('headingScale', headingScale);
+  // Re-render agar langsung terlihat
+  if (currentChapterData) renderVerses(currentChapterData);
+}
+
+// Panggil di init() - tambahkan setelah apply --font-size:
+document.documentElement.style.setProperty('--heading-scale', headingScale);
+const headingLabel = document.getElementById('heading-scale-label');
+if (headingLabel) headingLabel.innerText = headingScale.toFixed(1) + 'x';
+      
 
 // ============= membersihkan chace / sampah riwayat ======= 
       function clearChapterCache() {
