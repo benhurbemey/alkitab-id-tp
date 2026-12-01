@@ -2392,66 +2392,105 @@
       <div id="plan-progress-container"></div>
     </div>
 
-    <!-- VIEW: SETTINGS -->
-    <div id="view-settings" class="view">
-      <div class="settings-panel">
-        <h3>🎨 Tampilan</h3>
-        <div class="setting-row">
-          <span class="setting-label">🌙 Mode Gelap</span>
-          <label class="switch">
-            <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-row">
-          <span class="setting-label">🎨 Warna Tema</span>
-          <div class="color-picker" id="color-picker"></div>
-        </div>
-        <div class="setting-row">
-          <span class="setting-label">🔤 Ukuran Font</span>
-          <div class="setting-control">
-            <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
-            <span id="font-size-label">16</span>
-            <button class="font-btn" onclick="changeFontSize(1)">A+</button>
-          </div>
-        </div>
-      </div>
-      <div class="settings-panel">
-        <h3>🔔 Notifikasi</h3>
-        <div class="setting-row">
-          <span class="setting-label">📜 Ayat Harian di Beranda</span>
-          <label class="switch">
-            <input type="checkbox" id="daily-verse-toggle" onchange="toggleDailyVerse()" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-      <div class="settings-panel">
-        <h3>ℹ️ Tentang</h3>
-        <div class="setting-row">
-          <span class="setting-label">Versi</span>
-          <span style="color: var(--text-muted);">v3.0 Ultimate</span>
-        </div>
-        <div class="setting-row">
-          <span class="setting-label">Bahasa</span>
-          <span style="color: var(--text-muted);">ID & Tok Pisin</span>
-        </div>
-        <div class="setting-row">
-          <span class="setting-label">🗑️ Hapus Cache Pasal</span>
-          <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-label">📐 Skala Judul & Perikop</span>
-          <div class="setting-control">
-            <button class="font-btn" onclick="changeHeadingScale(-0.1)">−</button>
-            <span id="heading-scale-label">1.0x</span>
-            <button class="font-btn" onclick="changeHeadingScale(0.1)">+</button>
-          </div>
-        </div>
-
+    <!-- VIEW: SETTINGS (VERSI BARU) -->
+<div id="view-settings" class="view">
+  
+  <!-- Panel: Tampilan -->
+  <div class="settings-panel">
+    <h3>🎨 Tampilan</h3>
+    
+    <div class="setting-row">
+      <span class="setting-label">🌙 Mode Gelap</span>
+      <label class="switch">
+        <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()">
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-row">
+      <span class="setting-label">🎨 Warna Tema</span>
+      <div class="color-picker" id="color-picker"></div>
+    </div>
+    
+    <div class="setting-row">
+      <span class="setting-label">🔤 Ukuran Font</span>
+      <div class="setting-control">
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <span id="font-size-label">16</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
       </div>
     </div>
+    
+    <div class="setting-row">
+      <span class="setting-label">📐 Skala Judul & Perikop</span>
+      <div class="setting-control">
+        <button class="font-btn" onclick="changeHeadingScale(-0.1)">−</button>
+        <span id="heading-scale-label">1.0x</span>
+        <button class="font-btn" onclick="changeHeadingScale(0.1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel: Bahasa -->
+  <div class="settings-panel">
+    <h3>🌐 Bahasa</h3>
+    <div class="setting-row">
+      <span class="setting-label">Bahasa Tampilan</span>
+      <span style="color: var(--text-muted);">ID & Tok Pisin</span>
+    </div>
+  </div>
+
+  <!-- Panel: Notifikasi -->
+  <div class="settings-panel">
+    <h3>🔔 Notifikasi</h3>
+    <div class="setting-row">
+      <span class="setting-label">📜 Ayat Harian di Beranda</span>
+      <label class="switch">
+        <input type="checkbox" id="daily-verse-toggle" onchange="toggleDailyVerse()" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Panel: Tentang -->
+  <div class="settings-panel">
+    <h3>ℹ️ Tentang Aplikasi</h3>
+    <div class="setting-row">
+      <span class="setting-label">Versi</span>
+      <span style="color: var(--text-muted);">v3.0 Ultimate</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Bahasa</span>
+      <span style="color: var(--text-muted);">Indonesia & Tok Pisin</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">🗑️ Hapus Cache Pasal</span>
+      <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">📊 Total Kitab</span>
+      <span style="color: var(--text-muted);" id="total-books-label">66 kitab</span>
+    </div>
+  </div>
+
+  <!-- Panel: Aksi Cepat -->
+  <div class="settings-panel">
+    <h3>⚡ Aksi Cepat</h3>
+    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-bookmarks', document.querySelectorAll('.nav-item')[3])">
+      <span class="setting-label">🔖 Lihat Markah Saya</span>
+      <span style="color: var(--accent);">›</span>
+    </div>
+    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-notes', document.querySelectorAll('.nav-item')[4])">
+      <span class="setting-label">📝 Lihat Catatan Saya</span>
+      <span style="color: var(--accent);">›</span>
+    </div>
+    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-plan', document.querySelectorAll('.nav-item')[2])">
+      <span class="setting-label">📅 Rencana Baca</span>
+      <span style="color: var(--accent);">›</span>
+    </div>
+  </div>
+
+</div>
 
     <!-- BOTTOM NAV -->
     <div class="bottom-nav">
@@ -3148,6 +3187,9 @@ booksData = {
         renderBooks('old');
         renderBeranda();
         setupContextMenu();
+
+      // ✅ TAMBAHKAN BARIS INI
+    updateTotalBooksLabel();
         
         console.log('✅ Aplikasi siap digunakan!');
         
@@ -4409,11 +4451,12 @@ let headingScale = parseFloat(localStorage.getItem('headingScale') || '1');
 function changeHeadingScale(delta) {
   headingScale = Math.max(0.8, Math.min(1.6, +(headingScale + delta).toFixed(1)));
   document.documentElement.style.setProperty('--heading-scale', headingScale);
-  document.getElementById('heading-scale-label').innerText = headingScale.toFixed(1) + 'x';
+  const label = document.getElementById('heading-scale-label');
+  if (label) label.innerText = headingScale.toFixed(1) + 'x';
   localStorage.setItem('headingScale', headingScale);
-  // Re-render agar langsung terlihat
+  // Re-render jika sedang di halaman baca
   if (currentChapterData) renderVerses(currentChapterData);
-}
+      }
 
 // Panggil di init() - tambahkan setelah apply --font-size:
 document.documentElement.style.setProperty('--heading-scale', headingScale);
@@ -4425,6 +4468,14 @@ if (headingLabel) headingLabel.innerText = headingScale.toFixed(1) + 'x';
       function clearChapterCache() {
     chapterCache = {};
     showToast('🗑️ Cache dibersihkan');
+      }
+
+      // ============ UPDATE TOTAL BOOKS LABEL ============
+function updateTotalBooksLabel() {
+  const label = document.getElementById('total-books-label');
+  if (label && bibleData) {
+    label.innerText = bibleData.length + ' kitab';
+  }
       }
 
         // ============ START ============
