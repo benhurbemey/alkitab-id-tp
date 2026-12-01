@@ -4179,83 +4179,75 @@ async function doSearch() {
         }
 
         // ============ VIEW MANAGEMENT ============
-        function showView(id) {
-  // ✅ PASTIKAN BOTTOM NAV MUNCUL SAAT PINDAH VIEW
+         function showView(id) {
+  // ✅ PASTIKAN bottom nav & floating nav di-reset ke posisi normal
   const bottomNav = document.querySelector('.bottom-nav');
-  if (bottomNav) {
-    bottomNav.classList.remove('hidden');
-  }
-  
-  // Kembalikan floating bar ke posisi normal
   const floatingNav = document.querySelector('.floating-nav');
-  if (floatingNav) {
-    floatingNav.classList.remove('at-bottom');
+  
+  if (id === 'view-reading') {
+    // Di halaman baca: reset ke visible, biarkan logic scroll yang handle nanti
+    if (bottomNav) bottomNav.classList.remove('hidden');
+    if (floatingNav) floatingNav.classList.remove('at-bottom');
+    isBottomNavHidden = false;
+  } else {
+    // ✅ DI SEMUA HALAMAN LAIN: PASTIKAN bottom nav SELALU VISIBLE
+    if (bottomNav) bottomNav.classList.remove('hidden');
+    if (floatingNav) floatingNav.classList.remove('at-bottom');
+    isBottomNavHidden = false;
   }
   
   // Sembunyikan semua view, tampilkan yang diminta
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const targetView = document.getElementById(id);
-  if (targetView) {
-    targetView.classList.add('active');
-  } else {
-    console.error('❌ View tidak ditemukan:', id);
-    return;
-  }
+  document.getElementById(id).classList.add('active');
   
   const isMain = ['view-home', 'view-search', 'view-bookmarks', 'view-notes', 'view-plan', 'view-settings', 'view-beranda'].includes(id);
   const isReading = (id === 'view-reading');
   const isChapters = (id === 'view-chapters');
   
   // Update back button
-  const backBtn = document.getElementById('back-btn');
-  if (backBtn) {
-    backBtn.style.display = isMain ? 'none' : 'block';
-  }
+  document.getElementById('back-btn').style.display = isMain ? 'none' : 'block';
   
   // Update title & konten
-  const appTitle = document.getElementById('app-title');
-  if (appTitle) {
-    if (id === 'view-home') {
-      appTitle.innerText = 'Alkitab';
-      if (showDailyVerse) renderDailyVerse();
+  if (id === 'view-home') {
+    document.getElementById('app-title').innerText = 'Alkitab';
+    if (showDailyVerse) renderDailyVerse();
+  }
+  else if (id === 'view-search') {
+    document.getElementById('app-title').innerText = 'Pencarian';
+  }
+  else if (id === 'view-bookmarks') {
+    document.getElementById('app-title').innerText = 'Markah';
+    renderBookmarks();
+  }
+  else if (id === 'view-notes') {
+    document.getElementById('app-title').innerText = 'Catatan';
+    renderNotes();
+  }
+  else if (id === 'view-plan') {
+    document.getElementById('app-title').innerText = 'Rencana Baca';
+    renderPlanProgress();
+  }
+  else if (id === 'view-settings') {
+    document.getElementById('app-title').innerText = 'Setelan';
+  }
+  else if (id === 'view-chapters') {
+    if (currentBook) {
+      document.getElementById('app-title').innerText = currentBook.name;
     }
-    else if (id === 'view-search') {
-      appTitle.innerText = 'Pencarian';
-    }
-    else if (id === 'view-bookmarks') {
-      appTitle.innerText = 'Markah';
-      renderBookmarks();
-    }
-    else if (id === 'view-notes') {
-      appTitle.innerText = 'Catatan';
-      renderNotes();
-    }
-    else if (id === 'view-plan') {
-      appTitle.innerText = 'Rencana Baca';
-      renderPlanProgress();
-    }
-    else if (id === 'view-settings') {
-      appTitle.innerText = 'Setelan';
-    }
-    else if (id === 'view-chapters') {
-      if (currentBook) {
-        appTitle.innerText = currentBook.name;
+  }
+  else if (id === 'view-reading') {
+    if (currentBook) {
+      document.getElementById('app-title').innerText = `${currentBook.name} ${currentChapter}`;
+      if (currentChapterData) {
+        renderVerses(currentChapterData);
+        updateFloatingNav();
       }
     }
-    else if (id === 'view-reading') {
-      if (currentBook) {
-        appTitle.innerText = `${currentBook.name} ${currentChapter}`;
-        if (currentChapterData) {
-          renderVerses(currentChapterData);
-          updateFloatingNav();
-        }
-      }
-    }
-    else if (id === 'view-beranda') {
-      appTitle.innerText = 'Beranda';
-      if (backBtn) backBtn.style.display = 'none';
-      renderBeranda();
-    }
+  }
+  else if (id === 'view-beranda') {
+    document.getElementById('app-title').innerText = 'Beranda';
+    document.getElementById('back-btn').style.display = 'none';
+    renderBeranda();
   }
   
   // Update bottom navigation active state
@@ -4268,16 +4260,10 @@ async function doSearch() {
     'view-notes': 4
   };
   if (navMap[id] !== undefined) {
-    const navItems = document.querySelectorAll('.nav-item');
-    if (navItems[navMap[id]]) {
-      navItems[navMap[id]].classList.add('active');
-    }
+    document.querySelectorAll('.nav-item')[navMap[id]].classList.add('active');
   }
   else if (isReading || isChapters) {
-    const navItems = document.querySelectorAll('.nav-item');
-    if (navItems[0]) {
-      navItems[0].classList.add('active');
-    }
+    document.querySelectorAll('.nav-item')[0].classList.add('active');
   }
   
   // Scroll ke atas
@@ -4337,58 +4323,57 @@ function navTo(viewId, el) {
 
 
       // ============ AUTO-HIDE BOTTOM NAV (DENGAN BUFFER) ============
-      let lastScrollY = 0;
       let scrollThreshold = 100;
       let scrollBuffer = 20; // Buffer 20px untuk mencegah flicker
+      let lastScrollY = 0;
       let isBottomNavHidden = false;
-      
-      function handleScrollForBottomNav() {
-          try {
-              const currentScrollY = window.scrollY;
-              const bottomNav = document.querySelector('.bottom-nav');
-              const floatingNav = document.querySelector('.floating-nav');
-              const currentView = document.querySelector('.view.active');
-              
-              // Hanya aktifkan di halaman baca
-              if (!currentView || currentView.id !== 'view-reading') {
-                  // Di halaman lain, kembalikan ke posisi normal
-                  if (isBottomNavHidden) {
-                      if (bottomNav) bottomNav.classList.remove('hidden');
-                      if (floatingNav) floatingNav.classList.remove('at-bottom');
-                      isBottomNavHidden = false;
-                  }
-                  lastScrollY = currentScrollY;
-                  return;
-            }
-            // Scroll ke bawah & melewati threshold
-              if (currentScrollY > lastScrollY && currentScrollY > 100) {
-                  if (!isBottomNavHidden) {
-                      // Sembunyikan bottom nav
-                      if (bottomNav) bottomNav.classList.add('hidden');
-                      // Turunkan floating bar ke bawah
-                      if (floatingNav) floatingNav.classList.add('at-bottom');
-                      isBottomNavHidden = true;
-                  }
-              }
-              // Scroll ke atas
-              else if (currentScrollY < lastScrollY) {
-                  if (isBottomNavHidden) {
-                      // Munculkan bottom nav
-                      if (bottomNav) bottomNav.classList.remove('hidden');
-                      // Kembalikan floating bar ke posisi semula
-                      if (floatingNav) floatingNav.classList.remove('at-bottom');
-                      isBottomNavHidden = false;
-                  }
-              }
-              
-              lastScrollY = currentScrollY;
-          } catch (e) {
-              console.error('Error scroll:', e);
-          }
-      }
-      
-      window.addEventListener('scroll', handleScrollForBottomNav, { passive: true });
 
+function handleScrollForBottomNav() {
+  try {
+    const currentScrollY = window.scrollY;
+    const bottomNav = document.querySelector('.bottom-nav');
+    const floatingNav = document.querySelector('.floating-nav');
+    const currentView = document.querySelector('.view.active');
+    
+    // ✅ HANYA aktifkan logic hide/show di halaman baca (view-reading)
+    if (!currentView || currentView.id !== 'view-reading') {
+      // Di halaman lain (Beranda, Kitab, Rencana, dll): PASTIKAN bottom nav SELALU VISIBLE
+      if (bottomNav) bottomNav.classList.remove('hidden');
+      if (floatingNav) floatingNav.classList.remove('at-bottom');
+      isBottomNavHidden = false;
+      lastScrollY = currentScrollY;
+      return;
+    }
+    
+    // ===== LOGIC KHUSUS HALAMAN BACA (view-reading) =====
+    
+    // Scroll ke bawah & melewati threshold
+    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      if (!isBottomNavHidden) {
+        // Sembunyikan bottom nav & turunkan floating bar
+        if (bottomNav) bottomNav.classList.add('hidden');
+        if (floatingNav) floatingNav.classList.add('at-bottom');
+        isBottomNavHidden = true;
+      }
+    }
+    // Scroll ke atas
+    else if (currentScrollY < lastScrollY) {
+      if (isBottomNavHidden) {
+        // Munculkan bottom nav & kembalikan floating bar
+        if (bottomNav) bottomNav.classList.remove('hidden');
+        if (floatingNav) floatingNav.classList.remove('at-bottom');
+        isBottomNavHidden = false;
+      }
+    }
+    
+    lastScrollY = currentScrollY;
+  } catch (e) {
+    console.error('Error scroll:', e);
+  }
+}
+
+window.addEventListener('scroll', handleScrollForBottomNav, { passive: true });
+      
       
         function goBack() {
             const currentView = document.querySelector('.view.active');
