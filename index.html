@@ -1,1442 +1,1048 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alkitab ID & Tok Pisin</title>
-  <style>
-    /* ============ CSS VARIABLES (THEMING) ============ */
-    :root {
-      --bg-primary: #f5f5f7;
-      --bg-secondary: #ffffff;
-      --bg-tertiary: #eef2f7;
-      --text-primary: #1a1a1a;
-      --text-secondary: #555555;
-      --text-muted: #888888;
-      --accent: #1e3a8a;
-      --accent-light: #3b82f6;
-      --accent-rgb: 30, 58, 138;
-      --border: #e0e0e0;
-      --shadow: rgba(0, 0, 0, 0.08);
-      --shadow-strong: rgba(0, 0, 0, 0.15);
-      --verse-bg: #ffffff;
-      --verse-tp: #555555;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --font-size: 16px;
-      --heading-scale: 1;
-    }
-
-    [data-theme="dark"] {
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-tertiary: #334155;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --shadow: rgba(0, 0, 0, 0.3);
-      --shadow-strong: rgba(0, 0, 0, 0.5);
-      --verse-bg: #1e293b;
-      --verse-tp: #cbd5e1;
-    }
-
-    /* Tema Warna */
-    [data-color="green"] {
-      --accent: #047857;
-      --accent-light: #10b981;
-      --accent-rgb: 4, 120, 87;
-    }
-
-    [data-color="red"] {
-      --accent: #b91c1c;
-      --accent-light: #ef4444;
-      --accent-rgb: 185, 28, 28;
-    }
-
-    [data-color="purple"] {
-      --accent: #6d28d9;
-      --accent-light: #8b5cf6;
-      --accent-rgb: 109, 40, 217;
-    }
-
-    [data-color="orange"] {
-      --accent: #c2410c;
-      --accent-light: #f97316;
-      --accent-rgb: 194, 65, 12;
-    }
-
-    [data-color="teal"] {
-      --accent: #0f766e;
-      --accent-light: #14b8a6;
-      --accent-rgb: 15, 118, 110;
-    }
-
-    [data-color="sepia"] {
-      --bg-primary: #f4ecd8;
-      --bg-secondary: #fbf6e9;
-      --bg-tertiary: #e8dfc4;
-      --text-primary: #5b4636;
-      --text-secondary: #6b5847;
-      --verse-bg: #fbf6e9;
-      --accent: #8b6f47;
-      --accent-light: #a68560;
-      --accent-rgb: 139, 111, 71;
-      --border: #d4c5a0;
-    }
-
-    /* ============ RESET & BASE ============ */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      padding-bottom: 80px;
-      font-size: var(--font-size);
-      transition: background 0.3s, color 0.3s;
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
-    /* ============ SPLASH SCREEN ============ */
-    .splash {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      color: white;
-      animation: fadeOut 0.5s ease-out 2s forwards;
-    }
-
-    .splash-icon {
-      font-size: 80px;
-      margin-bottom: 20px;
-      animation: bounce 1s ease-in-out infinite;
-    }
-
-    .splash h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .splash p {
-      opacity: 0.9;
-      font-size: 14px;
-    }
-
-    @keyframes fadeOut {
-      to {
-        opacity: 0;
-        visibility: hidden;
-      }
-    }
-
-    @keyframes bounce {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-10px);
-      }
-    }
-
-    /* ============ APP BAR ============ */
-    .app-bar {
-      background: var(--accent);
-      color: white;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px var(--shadow-strong);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-bar h1 {
-      font-size: 17px;
-      flex: 1;
-      font-weight: 600;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 6px;
-      transition: background 0.2s;
-    }
-
-    .icon-btn:active {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* ============ VIEWS ============ */
-    .view {
-      display: none;
-      padding: 15px;
-      animation: fadeIn 0.3s;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-
-    /* ============ BERANDA / DASHBOARD ============ */
-    .beranda-section {
-      margin-bottom: 20px;
-    }
-
-    .beranda-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      padding-left: 4px;
-    }
-
-    /* Quick Access Grid */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .quick-card {
-      background: var(--bg-secondary);
-      padding: 14px 8px;
-      border-radius: 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 2px 6px var(--shadow);
-      transition: transform 0.15s, box-shadow 0.15s;
-      border: 1px solid var(--border);
-    }
-
-    .quick-card:active {
-      transform: scale(0.95);
-      box-shadow: 0 1px 3px var(--shadow);
-    }
-
-    .quick-icon {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
-
-    .quick-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    /* Statistics Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-card {
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      padding: 16px 10px;
-      border-radius: 12px;
-      text-align: center;
-      color: white;
-      box-shadow: 0 4px 12px var(--shadow-strong);
-    }
-
-    .stat-number {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      opacity: 0.9;
-      font-weight: 500;
-    }
-
-    /* Start Reading Button */
-    .start-reading-btn {
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px var(--shadow-strong);
-      transition: transform 0.15s;
-      font-family: inherit;
-    }
-
-    .start-reading-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Daily Verse di Beranda */
-    .beranda-daily-card {
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white;
-      padding: 20px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 20px var(--shadow-strong);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .beranda-daily-card::before {
-      content: '✨';
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      font-size: 80px;
-      opacity: 0.15;
-    }
-
-    .beranda-daily-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.9;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .beranda-daily-text {
-      font-size: 16px;
-      line-height: 1.5;
-      margin-bottom: 12px;
-      font-style: italic;
-    }
-
-    .beranda-daily-ref {
-      font-weight: 700;
-      font-size: 13px;
-      text-align: right;
-      opacity: 0.95;
-    }
-
-    /* Reading Plan di Beranda */
-    .beranda-plan-item {
-      background: var(--bg-secondary);
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 1px 3px var(--shadow);
-      cursor: pointer;
-      border-left: 4px solid var(--accent);
-    }
-
-    .beranda-plan-item.done {
-      opacity: 0.6;
-      border-left-color: var(--success);
-    }
-
-    .beranda-plan-item.done .plan-ref {
-      text-decoration: line-through;
-    }
-
-    .plan-ref {
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text-primary);
-    }
-
-    .plan-check {
-      font-size: 18px;
-    }
-
-
-
-    /* ============ DAILY VERSE CARD ============ */
-    .daily-verse-card {
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white;
-      padding: 18px;
-      border-radius: 14px;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 12px var(--shadow-strong);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .daily-verse-card::before {
-      content: '✨';
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      font-size: 80px;
-      opacity: 0.15;
-    }
-
-    .daily-verse-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.9;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .daily-verse-text {
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 10px;
-      font-style: italic;
-    }
-
-    .daily-verse-ref {
-      font-weight: 700;
-      font-size: 13px;
-      text-align: right;
-    }
-
-    .daily-verse-card button {
-      background: rgba(255, 255, 255, 0.25);
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      margin-top: 10px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    /* ============ TABS ============ */
-    .tabs {
-      display: flex;
-      background: var(--bg-secondary);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 15px;
-      box-shadow: 0 1px 3px var(--shadow);
-    }
-
-    .tab {
-      flex: 1;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s;
-      font-size: 14px;
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: white;
-    }
-
-    /* ============ SEARCH BAR ============ */
-    .search-bar {
-      display: flex;
-      background: var(--bg-secondary);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 15px;
-      box-shadow: 0 1px 3px var(--shadow);
-      align-items: center;
-      gap: 8px;
-    }
-
-    .search-bar input {
-      flex: 1;
-      border: none;
-      background: none;
-      outline: none;
-      color: var(--text-primary);
-      font-size: 15px;
-    }
-
-    .search-bar input::placeholder {
-      color: var(--text-muted);
-    }
-
-    /* ============ BOOK LIST ============ */
-    .book-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* ============ BOOK ITEM DWIBAHASA ============ */
-    .book-item {
-      background: var(--bg-secondary);
-      padding: 14px 10px;
-      border-radius: 10px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 1px 3px var(--shadow);
-      transition: transform 0.1s;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .book-item:active {
-      transform: scale(0.97);
-    }
-
-    /* Nama Indonesia (utama, lebih besar) */
-    .book-name-id {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    /* Nama Tok Pisin (sekunder, lebih kecil & italic) */
-    .book-name-tp {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.2;
-    }
-
-    /* Pemisah visual antara ID dan TP */
-    .book-name-id::after {
-      content: '';
-      display: block;
-      width: 30px;
-      height: 1px;
-      background: var(--border);
-      margin: 3px auto 0 auto;
-    }
-
-    .book-item {
-      min-height: 60px;
-      /* Tinggi minimum agar seragam */
-      justify-content: center;
-    }
-
-    .book-name-id,
-    .book-name-tp {
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    /* ============ CHAPTER GRID ============ */
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-
-    .chapter-item {
-      background: var(--bg-secondary);
-      padding: 15px 5px;
-      border-radius: 10px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 1px 3px var(--shadow);
-      font-weight: 600;
-      transition: transform 0.1s;
-    }
-
-    .chapter-item:active {
-      transform: scale(0.95);
-    }
-
-    /* ============ JUMP BOX ============ */
-    .jump-box {
-      background: var(--bg-secondary);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-      box-shadow: 0 1px 3px var(--shadow);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .jump-box input {
-      flex: 1;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .jump-box button {
-      padding: 8px 14px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* ============ LANGUAGE TOGGLE ============ */
-    .lang-toggle {
-      background: var(--bg-secondary);
-      padding: 10px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-      display: flex;
-      gap: 8px;
-      box-shadow: 0 1px 3px var(--shadow);
-
-      /* STICKY POSITIONING */
-      position: sticky;
-      top: 60px;
-      /* Sesuaikan dengan tinggi app bar Anda */
-      z-index: 90;
-    }
-
-    /* ============ NAVIGATION CHAPTER (STICKY) ============ */
-    .nav-chapter {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 20px;
-      gap: 10px;
-
-      /* STICKY POSITIONING */
-      position: sticky;
-      bottom: 70px;
-      /* Sesuaikan dengan tinggi bottom navigation */
-      z-index: 90;
-      padding: 10px 0;
-      background: var(--bg-primary);
-      /* Penting: agar konten tidak "tembus" */
-    }
-
-    /* Efek bayangan saat sticky aktif */
-    .lang-toggle.sticky-active,
-    .nav-chapter.sticky-active {
-      box-shadow: 0 4px 12px var(--shadow-strong);
-    }
-
-    .lang-btn {
-      flex: 1;
-      padding: 8px 4px;
-      border: 2px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 12px;
-      transition: all 0.2s;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: white;
-    }
-
-
-    /* ============ FLOATING NAVIGATION BAR ============ */
-    .floating-nav {
-      position: sticky;
-      bottom: 75px;
-      /* Di atas bottom navigation */
-      z-index: 90;
-      margin: 20px 12px 10px 12px;
-      background: var(--bg-secondary);
-      border-radius: 50px;
-      /* Pill shape */
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 8px 24px var(--shadow-strong), 0 2px 8px var(--shadow);
-      border: 1px solid var(--border);
-      transition: bottom 0.3s ease-in-out, transform 0.3s ease-in-out;
-    }
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkitab ID & Tok Pisin</title>
+    <style>
+        /* ============ CSS VARIABLES (THEMING) ============ */
+        :root {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #eef2f7;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --accent: #1e3a8a;
+            --accent-light: #3b82f6;
+            --accent-rgb: 30, 58, 138;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-strong: rgba(0, 0, 0, 0.15);
+            --verse-bg: #ffffff;
+            --verse-tp: #555555;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --font-size: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-strong: rgba(0, 0, 0, 0.5);
+            --verse-bg: #1e293b;
+            --verse-tp: #cbd5e1;
+        }
+
+        /* Tema Warna */
+        [data-color="green"]  { --accent: #047857; --accent-light: #10b981; --accent-rgb: 4, 120, 87; }
+        [data-color="red"]    { --accent: #b91c1c; --accent-light: #ef4444; --accent-rgb: 185, 28, 28; }
+        [data-color="purple"] { --accent: #6d28d9; --accent-light: #8b5cf6; --accent-rgb: 109, 40, 217; }
+        [data-color="orange"] { --accent: #c2410c; --accent-light: #f97316; --accent-rgb: 194, 65, 12; }
+        [data-color="teal"]   { --accent: #0f766e; --accent-light: #14b8a6; --accent-rgb: 15, 118, 110; }
+        [data-color="sepia"]  {
+            --bg-primary: #f4ecd8; --bg-secondary: #fbf6e9; --bg-tertiary: #e8dfc4;
+            --text-primary: #5b4636; --text-secondary: #6b5847; --verse-bg: #fbf6e9;
+            --accent: #8b6f47; --accent-light: #a68560; --accent-rgb: 139, 111, 71;
+            --border: #d4c5a0;
+        }
+
+        /* ============ RESET & BASE ============ */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 80px;
+            font-size: var(--font-size);
+            transition: background 0.3s, color 0.3s;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* ============ SPLASH SCREEN ============ */
+        .splash {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; color: white;
+            animation: fadeOut 0.5s ease-out 2s forwards;
+        }
+        .splash-icon { font-size: 80px; margin-bottom: 20px; animation: bounce 1s ease-in-out infinite; }
+        .splash h1 { font-size: 28px; margin-bottom: 8px; }
+        .splash p { opacity: 0.9; font-size: 14px; }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* ============ APP BAR ============ */
+        .app-bar {
+            background: var(--accent); color: white;
+            padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 8px var(--shadow-strong);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .app-bar h1 { font-size: 17px; flex: 1; font-weight: 600; }
+        .icon-btn {
+            background: none; border: none; color: white;
+            font-size: 22px; cursor: pointer; padding: 6px 10px;
+            border-radius: 6px; transition: background 0.2s;
+        }
+        .icon-btn:active { background: rgba(255,255,255,0.2); }
+
+        /* ============ VIEWS ============ */
+        .view { display: none; padding: 15px; animation: fadeIn 0.3s; }
+        .view.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        /* ============ BERANDA / DASHBOARD ============ */
+        .beranda-section {
+            margin-bottom: 20px;
+        }
+        
+        .beranda-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            padding-left: 4px;
+        }
+        
+        /* Quick Access Grid */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .quick-card {
+            background: var(--bg-secondary);
+            padding: 14px 8px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px var(--shadow);
+            transition: transform 0.15s, box-shadow 0.15s;
+            border: 1px solid var(--border);
+        }
+        
+        .quick-card:active {
+            transform: scale(0.95);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+        
+        .quick-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+        
+        .quick-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            padding: 16px 10px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px var(--shadow-strong);
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        /* Start Reading Button */
+        .start-reading-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow-strong);
+            transition: transform 0.15s;
+            font-family: inherit;
+        }
+        
+        .start-reading-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Daily Verse di Beranda */
+        .beranda-daily-card {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px var(--shadow-strong);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .beranda-daily-card::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 80px;
+            opacity: 0.15;
+        }
+        
+        .beranda-daily-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .beranda-daily-text {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        
+        .beranda-daily-ref {
+            font-weight: 700;
+            font-size: 13px;
+            text-align: right;
+            opacity: 0.95;
+        }
+        
+        /* Reading Plan di Beranda */
+        .beranda-plan-item {
+            background: var(--bg-secondary);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px var(--shadow);
+            cursor: pointer;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .beranda-plan-item.done {
+            opacity: 0.6;
+            border-left-color: var(--success);
+        }
+        
+        .beranda-plan-item.done .plan-ref {
+            text-decoration: line-through;
+        }
+        
+        .plan-ref {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .plan-check {
+            font-size: 18px;
+        }
+
+      
+
+        /* ============ DAILY VERSE CARD ============ */
+        .daily-verse-card {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white; padding: 18px; border-radius: 14px;
+            margin-bottom: 15px; box-shadow: 0 4px 12px var(--shadow-strong);
+            position: relative; overflow: hidden;
+        }
+        .daily-verse-card::before {
+            content: '✨'; position: absolute; top: -10px; right: -10px;
+            font-size: 80px; opacity: 0.15;
+        }
+        .daily-verse-label {
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+            opacity: 0.9; margin-bottom: 8px; font-weight: 600;
+        }
+        .daily-verse-text { font-size: 15px; line-height: 1.5; margin-bottom: 10px; font-style: italic; }
+        .daily-verse-ref { font-weight: 700; font-size: 13px; text-align: right; }
+        .daily-verse-card button {
+            background: rgba(255,255,255,0.25); color: white; border: none;
+            padding: 6px 12px; border-radius: 6px; font-size: 12px;
+            margin-top: 10px; cursor: pointer; font-weight: 600;
+        }
+
+        /* ============ TABS ============ */
+        .tabs {
+            display: flex; background: var(--bg-secondary);
+            border-radius: 10px; overflow: hidden; margin-bottom: 15px;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+        .tab {
+            flex: 1; padding: 12px; text-align: center; cursor: pointer;
+            font-weight: 600; color: var(--text-secondary);
+            transition: all 0.2s; font-size: 14px;
+        }
+        .tab.active { background: var(--accent); color: white; }
+
+        /* ============ SEARCH BAR ============ */
+        .search-bar {
+            display: flex; background: var(--bg-secondary);
+            border-radius: 10px; padding: 8px 12px; margin-bottom: 15px;
+            box-shadow: 0 1px 3px var(--shadow); align-items: center; gap: 8px;
+        }
+        .search-bar input {
+            flex: 1; border: none; background: none; outline: none;
+            color: var(--text-primary); font-size: 15px;
+        }
+        .search-bar input::placeholder { color: var(--text-muted); }
+
+        /* ============ BOOK LIST ============ */
+        .book-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        /* ============ BOOK ITEM DWIBAHASA ============ */
+        .book-item {
+            background: var(--bg-secondary);
+            padding: 14px 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 1px 3px var(--shadow);
+            transition: transform 0.1s;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .book-item:active {
+            transform: scale(0.97);
+        }
+        
+        /* Nama Indonesia (utama, lebih besar) */
+        .book-name-id {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        
+        /* Nama Tok Pisin (sekunder, lebih kecil & italic) */
+        .book-name-tp {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.2;
+        }
+        
+        /* Pemisah visual antara ID dan TP */
+        .book-name-id::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--border);
+            margin: 3px auto 0 auto;
+        }
+
+      .book-item {
+            min-height: 60px; /* Tinggi minimum agar seragam */
+            justify-content: center;
+        }
+        
+        .book-name-id, .book-name-tp {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+      
+        /* ============ CHAPTER GRID ============ */
+        .chapter-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .chapter-item {
+            background: var(--bg-secondary); padding: 15px 5px;
+            border-radius: 10px; text-align: center; cursor: pointer;
+            box-shadow: 0 1px 3px var(--shadow); font-weight: 600;
+            transition: transform 0.1s;
+        }
+        .chapter-item:active { transform: scale(0.95); }
+
+        /* ============ JUMP BOX ============ */
+        .jump-box {
+            background: var(--bg-secondary); padding: 12px;
+            border-radius: 10px; margin-bottom: 15px;
+            box-shadow: 0 1px 3px var(--shadow);
+            display: flex; gap: 8px; align-items: center;
+        }
+        .jump-box input {
+            flex: 1; padding: 8px 10px; border: 1px solid var(--border);
+            border-radius: 6px; background: var(--bg-primary);
+            color: var(--text-primary); font-size: 14px; outline: none;
+        }
+        .jump-box button {
+            padding: 8px 14px; background: var(--accent); color: white;
+            border: none; border-radius: 6px; font-weight: 600; cursor: pointer;
+        }
+
+        /* ============ LANGUAGE TOGGLE ============ */
+        .lang-toggle {
+            background: var(--bg-secondary); padding: 10px;
+            border-radius: 10px; margin-bottom: 15px;
+            display: flex; gap: 8px; box-shadow: 0 1px 3px var(--shadow);
+         
+          /* STICKY POSITIONING */
+    position: sticky;
+    top: 60px; /* Sesuaikan dengan tinggi app bar Anda */
+    z-index: 90;
+        }
+
+/* ============ NAVIGATION CHAPTER (STICKY) ============ */
+.nav-chapter {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+    
+    /* STICKY POSITIONING */
+    position: sticky;
+    bottom: 70px; /* Sesuaikan dengan tinggi bottom navigation */
+    z-index: 90;
+    padding: 10px 0;
+    background: var(--bg-primary); /* Penting: agar konten tidak "tembus" */
+}
+
+/* Efek bayangan saat sticky aktif */
+.lang-toggle.sticky-active,
+.nav-chapter.sticky-active {
+    box-shadow: 0 4px 12px var(--shadow-strong);
+}
+      
+        .lang-btn {
+            flex: 1; padding: 8px 4px; border: 2px solid var(--accent);
+            background: transparent; color: var(--accent);
+            border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px;
+            transition: all 0.2s;
+        }
+        .lang-btn.active { background: var(--accent); color: white; }
+
+
+/* ============ FLOATING NAVIGATION BAR ============ */
+.floating-nav {
+    position: sticky;
+    bottom: 75px; /* Di atas bottom navigation */
+    z-index: 90;
+    margin: 20px 12px 10px 12px;
+    background: var(--bg-secondary);
+    border-radius: 50px; /* Pill shape */
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 8px 24px var(--shadow-strong), 0 2px 8px var(--shadow);
+    border: 1px solid var(--border);
+    transition: bottom 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+    
     /* ✅ TAMBAHKAN CLASS INI untuk posisi saat bottom nav hilang */
     .floating-nav.at-bottom {
-      bottom: 10px;
-      /* Turun ke paling bawah layar */
+        bottom: 10px; /* Turun ke paling bawah layar */
     }
 
-    .float-btn {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      color: var(--text-primary);
-      font-family: inherit;
-    }
+.float-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: var(--text-primary);
+    font-family: inherit;
+}
 
-    .float-btn:active {
-      transform: scale(0.92);
-    }
+.float-btn:active {
+    transform: scale(0.92);
+}
 
-    /* Tombol Play */
-    .play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: white;
-      font-size: 18px;
-      box-shadow: 0 2px 8px var(--shadow);
-      flex-shrink: 0;
-    }
+/* Tombol Play */
+.play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 2px 8px var(--shadow);
+    flex-shrink: 0;
+}
+.play-btn:active {
+    background: var(--accent-light);
+}
 
-    .play-btn:active {
-      background: var(--accent-light);
-    }
+/* Tombol Panah */
+.nav-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-primary);
+    flex-shrink: 0;
+}
+.nav-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+.nav-arrow:active:not(:disabled) {
+    background: var(--bg-tertiary);
+}
 
-    /* Tombol Panah */
-    .nav-arrow {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 28px;
-      font-weight: 300;
-      color: var(--text-primary);
-      flex-shrink: 0;
-    }
+/* Tombol Nama Kitab (Tengah) */
+.book-selector {
+    flex: 1;
+    height: 44px;
+    border-radius: 25px;
+    background: var(--bg-tertiary);
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 0;
+}
+.book-selector span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+.book-selector:active {
+    background: var(--border);
+}
 
-    .nav-arrow:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
+/* ============ BOOK PICKER MODAL (BOTTOM SHEET) ============ */
+#book-picker-modal {
+    align-items: flex-end; /* Muncul dari bawah */
+    justify-content: flex-end;
+}
 
-    .nav-arrow:active:not(:disabled) {
-      background: var(--bg-tertiary);
-    }
+.book-picker-sheet {
+    background: var(--bg-secondary);
+    width: 100%;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    box-shadow: 0 -4px 20px var(--shadow-strong);
+    animation: slideUp 0.3s ease-out;
+    overflow-y: auto;
+}
 
-    /* Tombol Nama Kitab (Tengah) */
-    .book-selector {
-      flex: 1;
-      height: 44px;
-      border-radius: 25px;
-      background: var(--bg-tertiary);
-      padding: 0 16px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      min-width: 0;
-    }
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
 
-    .book-selector span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      display: block;
-    }
+.sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
 
-    .book-selector:active {
-      background: var(--border);
-    }
+.sheet-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
 
-    /* ============ BOOK PICKER MODAL (BOTTOM SHEET) ============ */
-    #book-picker-modal {
-      align-items: flex-end;
-      /* Muncul dari bawah */
-      justify-content: flex-end;
-    }
+.close-sheet {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.close-sheet:active {
+    background: var(--border);
+}
 
-    .book-picker-sheet {
-      background: var(--bg-secondary);
-      width: 100%;
-      max-height: 85vh;
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
-      box-shadow: 0 -4px 20px var(--shadow-strong);
-      animation: slideUp 0.3s ease-out;
-      overflow-y: auto;
-    }
+/* Tabs di dalam sheet */
+.sheet-tabs {
+    display: flex;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 12px;
+}
 
-    @keyframes slideUp {
-      from {
-        transform: translateY(100%);
-      }
+.sheet-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
 
-      to {
-        transform: translateY(0);
-      }
-    }
+.sheet-tab.active {
+    background: var(--bg-secondary);
+    color: var(--accent);
+    box-shadow: 0 1px 3px var(--shadow);
+}
 
-    .sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
+/* Search di dalam sheet */
+.sheet-search {
+    margin-bottom: 12px;
+}
 
-    .sheet-header h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin: 0;
-    }
+.sheet-search input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
 
-    .close-sheet {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg-tertiary);
-      color: var(--text-primary);
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.sheet-search input:focus {
+    border-color: var(--accent);
+}
 
-    .close-sheet:active {
-      background: var(--border);
-    }
+/* Grid kitab di dalam sheet */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-bottom: 20px;
+}
 
-    /* Tabs di dalam sheet */
-    .sheet-tabs {
-      display: flex;
-      background: var(--bg-tertiary);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 12px;
-    }
+.book-grid-item {
+    padding: 12px 8px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all 0.15s;
+    border: 2px solid transparent;
 
-    .sheet-tab {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+  /* ✅ Tambahan untuk dukung teks 2 baris */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    line-height: 1.3;
+}
 
-    .sheet-tab.active {
-      background: var(--bg-secondary);
-      color: var(--accent);
-      box-shadow: 0 1px 3px var(--shadow);
-    }
+.book-grid-item:active {
+    transform: scale(0.95);
+}
 
-    /* Search di dalam sheet */
-    .sheet-search {
-      margin-bottom: 12px;
-    }
+.book-grid-item.current {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    font-weight: 700;
+}
 
-    .sheet-search input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .sheet-search input:focus {
-      border-color: var(--accent);
-    }
-
-    /* Grid kitab di dalam sheet */
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding-bottom: 20px;
-    }
-
-    .book-grid-item {
-      padding: 12px 8px;
-      background: var(--bg-tertiary);
-      border-radius: 10px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-      transition: all 0.15s;
-      border: 2px solid transparent;
-
-      /* ✅ Tambahan untuk dukung teks 2 baris */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 55px;
-      line-height: 1.3;
-    }
-
-    .book-grid-item:active {
-      transform: scale(0.95);
-    }
-
-    .book-grid-item.current {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .book-grid-item:hover {
-      background: var(--border);
-    }
+.book-grid-item:hover {
+    background: var(--border);
+}
 
 
-    @media (max-width: 360px) {
-      .floating-nav {
+      @media (max-width: 360px) {
+    .floating-nav {
         margin: 15px 8px 8px 8px;
         padding: 6px;
         gap: 4px;
-      }
-
-      .play-btn,
-      .book-selector {
+    }
+    .play-btn, .book-selector {
         height: 40px;
-      }
-
-      .nav-arrow {
+    }
+    .nav-arrow {
         width: 36px;
         height: 36px;
-      }
-
-      .book-grid {
+    }
+    .book-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 6px;
+    }
       }
+
+      
+        /* ============ VERSES ============ */
+/* ============ VERSES ============ */
+
+/* ============ THEME (Judul Besar Lintas Pasal) ============ */
+.pericope-theme {
+    text-align: center;
+    margin: 20px 0 16px 0;
+    padding: 16px 12px;
+    background: var(--bg-secondary);
+    border-top: 3px solid var(--accent);
+    border-bottom: 3px solid var(--accent);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.pericope-theme-title {
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.pericope-theme-range {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============ PERIKOP HEADER ============ */
+.pericope-header {
+    margin: 22px 0 12px 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+    animation: fadeIn 0.4s ease-out;
+    border-left: 4px solid var(--accent);
+    padding-left: 14px;
+}
+
+.pericope-title-id {
+    font-size: 16px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.pericope-title-tp {
+    font-size: 14px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.pericope-range {
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--accent);
+    margin-top: 6px;
+}
+
+.pericope-crossrefs {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Mode ID saja */
+.pericope-header.mode-id .pericope-title-tp {
+    display: none;
+}
+
+/* Mode TP saja */
+.pericope-header.mode-tp .pericope-title-id {
+    display: none;
+}
+
+.pericope-theme.mode-id .pericope-theme-title-tp {
+    display: none;
+}
+
+.pericope-theme.mode-tp .pericope-theme-title-id {
+    display: none;
     }
+      
+.verse {
+    background: var(--verse-bg);
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px var(--shadow);
+    position: relative;
+    transition: transform 0.2s;
+    
+    /* Tambahkan ini agar nomor & teks sejajar */
+    display: flex;
+    align-items: flex-start;
+}
+      
+.verse.bookmarked { border-left: 4px solid var(--success); }
+.verse.has-note { border-right: 4px solid var(--warning); }
 
 
-    /* ===== BOOK PICKER MODAL (DAFTAR PASAL) ==== */
-    /* Bar nama kitab + tombol prev/next */
-    .book-selector-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--bg-tertiary);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
+/* ============ MODE SINGLE LANGUAGE (ID atau TP saja) ============ */
+.verse-flow-container {
+    background: var(--verse-bg);
+    padding: 20px 16px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px var(--shadow);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.8;
+    font-size: calc(var(--font-size, 16px) + 2px); /* Sedikit lebih besar */
+    color: var(--text-primary);
+    text-align: left;
+    word-spacing: 0.5px;
+}
 
-    .book-nav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: white;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      flex-shrink: 0;
-    }
+/* Nomor ayat besar di awal paragraf (setinggi 2 baris teks) */
+.verse-drop-cap {
+    float: left;
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 0.85;
+    margin-right: 10px;
+    margin-top: 8px;
+    margin-bottom: -8px;
+    font-family: inherit;
+    padding-top: 4px;
+}
 
-    .book-nav-btn:active {
-      transform: scale(0.92);
-      background: var(--accent-light);
-    }
+/* Nomor ayat sup (kecil) untuk ayat biasa */
+.verse-sup-num {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--accent);
+    vertical-align: super;
+    margin-right: 3px;
+    line-height: 0;
+}
 
-    .book-nav-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
+/* Pastikan container teks mengalir dengan baik di samping drop cap */
+.verse-flow-text {
+    line-height: 1.6;
+}
 
-    .book-name-display {
-      flex: 1;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+.verse-flow-container {
+    line-height: 1.6;
+    overflow: hidden; /* Clear float */
+  }
 
-    /* Grid pasal di dalam picker */
-    #picker-chapter-list {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      padding-bottom: 20px;
-    }
+/* Heading perikop untuk mode single */
+.verse-heading-flow {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.4em;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-align: center;
+}
 
-    #picker-chapter-list .chapter-item {
-      background: var(--bg-tertiary);
-      padding: 15px 5px;
-      border-radius: 10px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 1px 3px var(--shadow);
-      font-weight: 600;
-      transition: transform 0.1s;
-      border: 2px solid transparent;
-    }
+/* Sub-heading (bahasa kedua) */
+.verse-heading-flow .sub-heading {
+    display: block;
+    font-size: 0.75em;
+    color: var(--text-muted);
+    font-style: italic;
+    font-weight: 400;
+    margin-top: 4px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+      
+/* Nomor ayat: sejajar dengan teks */
+.verse-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    margin-right: 10px; /* Ganti margin-bottom menjadi margin-right */
+    margin-bottom: 0;   /* Hilangkan margin bawah */
+    box-shadow: 0 2px 4px var(--shadow);
+    flex-shrink: 0;     /* Agar nomor tidak mengecil */
+  }
+      
+/* Container teks ayat */
+.verse-text {
+    line-height: 1.6;
+    margin-bottom: 6px;
+    font-size: var(--font-size);
+}
 
-    #picker-chapter-list .chapter-item:active {
-      transform: scale(0.95);
-    }
+/* Teks Indonesia */
+.verse-id-text {
+    color: var(--text-primary);
+}
 
-    #picker-chapter-list .chapter-item.current {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
+/* Teks Tok Pisin: italic & sedikit berbeda warna */
+.verse-tp-text {
+    color: var(--verse-tp);
+    font-style: italic;
+    padding-top: 8px;
+    margin-top: 4px;
+    border-top: 1px dashed var(--border);
+}
 
-    #picker-chapter-list .chapter-item:hover {
-      background: var(--border);
-    }
+/* Kelas show/hide untuk kontrol bahasa */
+.verse-text.show { display: block; }
+.verse-text.hide { display: none; }
 
-    /* ============ VERSES ============ */
-    /* ============ VERSES ============ */
+/* Indikator catatan */
+.verse-note-indicator {
+    font-size: 11px;
+    color: var(--warning);
+    margin-top: 6px;
+    font-weight: 600;
+          }
 
-    /* ============ THEME (Judul Besar Lintas Pasal) ============ */
-    .pericope-theme {
-      text-align: center;
-      margin: 24px 0 18px 0;
-      padding: 18px 14px;
-      background: var(--bg-secondary);
-      border-top: 3px solid var(--accent);
-      border-bottom: 3px solid var(--accent);
-      animation: fadeIn 0.4s ease-out;
-    }
-
-    .pericope-theme-title {
-      /* ✅ L1: 1.35x font dasar × skala heading */
-      font-size: calc(var(--font-size) * 1.35 * var(--heading-scale));
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-primary);
-      line-height: 1.35;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .pericope-theme-range {
-      /* ✅ L2: 0.9x font dasar */
-      font-size: calc(var(--font-size) * 0.9 * var(--heading-scale));
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      word-wrap: break-word;
-    }
-
-    /* ============ PERIKOP HEADER ============ */
-    .pericope-header {
-      margin: 24px 0 14px 0;
-      padding: 0;
-      background: transparent;
-      box-shadow: none;
-      text-align: left;
-      animation: fadeIn 0.4s ease-out;
-      border-left: 4px solid var(--accent);
-      padding-left: 14px;
-    }
-
-    .pericope-title-id {
-      /* ✅ L4: 1.15x font dasar */
-      font-size: calc(var(--font-size) * 1.15 * var(--heading-scale));
-      font-weight: 700;
-      font-style: italic;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-      line-height: 1.35;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .pericope-title-tp {
-      /* ✅ L4: 1.0x font dasar (sedikit lebih kecil dari ID) */
-      font-size: calc(var(--font-size) * 1.0 * var(--heading-scale));
-      font-weight: 600;
-      font-style: italic;
-      color: var(--text-secondary);
-      line-height: 1.35;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    .pericope-range {
-      /* ✅ Range ayat: 0.95x */
-      font-size: calc(var(--font-size) * 0.95 * var(--heading-scale));
-      font-weight: 800;
-      font-style: italic;
-      color: var(--accent);
-      margin-top: 6px;
-    }
-
-    .pericope-crossrefs {
-      /* ✅ L5: 0.8x */
-      font-size: calc(var(--font-size) * 0.8 * var(--heading-scale));
-      font-style: italic;
-      color: var(--text-muted);
-      margin-top: 4px;
-      word-wrap: break-word;
-    }
-
-    /* Mode ID saja */
-    .pericope-header.mode-id .pericope-title-tp {
-      display: none;
-    }
-
-    /* Mode TP saja */
-    .pericope-header.mode-tp .pericope-title-id {
-      display: none;
-    }
-
-    .pericope-theme.mode-id .pericope-theme-title-tp {
-      display: none;
-    }
-
-    .pericope-theme.mode-tp .pericope-theme-title-id {
-      display: none;
-    }
-
-    .verse {
-      background: var(--verse-bg);
-      padding: 14px;
-      margin-bottom: 10px;
-      border-radius: 10px;
-      box-shadow: 0 1px 3px var(--shadow);
-      position: relative;
-      transition: transform 0.2s;
-
-      /* Tambahkan ini agar nomor & teks sejajar */
-      display: flex;
-      align-items: flex-start;
-    }
-
-    .verse.bookmarked {
-      border-left: 4px solid var(--success);
-    }
-
-    .verse.has-note {
-      border-right: 4px solid var(--warning);
-    }
+      /* Container teks di sebelah kanan nomor ayat */
+.verse-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 2px; /* Sedikit penyesuaian agar sejajar dengan nomor */
+          }
 
 
-    /* ============ MODE SINGLE LANGUAGE (ID atau TP saja) ============ */
-    .verse-flow-container {
-      background: var(--verse-bg);
-      padding: 20px 16px;
-      border-radius: 10px;
-      box-shadow: 0 1px 3px var(--shadow);
-      font-family: 'Georgia', 'Times New Roman', serif;
-      line-height: 1.8;
-      font-size: calc(var(--font-size, 16px) + 2px);
-      /* Sedikit lebih besar */
-      color: var(--text-primary);
-      text-align: left;
-      word-spacing: 0.5px;
-    }
+/* ============ PERIKOP / HEADING ============ */
+.verse-heading {
+    font-weight: 800;
+    font-size: 1.1em;
+    color: var(--accent);
+    text-align: center;
+    margin: 25px 0 12px 0;
+    padding: 10px 15px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 2px 4px var(--shadow);
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
 
-    /* Nomor ayat besar di awal paragraf (setinggi 2 baris teks) */
-    .verse-drop-cap {
-      float: left;
-      font-size: 2.5em;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 0.85;
-      margin-right: 10px;
-      margin-top: 8px;
-      margin-bottom: -8px;
-      font-family: inherit;
-      padding-top: 4px;
-    }
+/* Badge penanda bahasa jika menggunakan fallback */
+.lang-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-weight: 700;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.badge-id { background: #dbeafe; color: #1e40af; }
+.badge-tp { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .badge-id { background: #1e3a8a; color: #93c5fd; }
+[data-theme="dark"] .badge-tp { background: #78350f; color: #fcd34d; }
 
-    /* Nomor ayat sup (kecil) untuk ayat biasa */
-    .verse-sup-num {
-      font-size: 0.75em;
-      font-weight: 700;
-      color: var(--accent);
-      vertical-align: super;
-      margin-right: 3px;
-      line-height: 0;
-    }
+/* Sub-heading untuk mode "Keduanya" */
+.sub-heading {
+    display: block;
+    font-size: 0.9em;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-style: italic;
+    margin-top: 4px;
+    border-top: 1px dashed var(--border);
+    padding-top: 4px;
+}
+.missing-trans {
+    display: block;
+    font-size: 0.85em;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+}
 
-    /* Pastikan container teks mengalir dengan baik di samping drop cap */
-    .verse-flow-text {
-      line-height: 1.6;
-    }
+      
 
-    .verse-flow-container {
-      line-height: 1.6;
-      overflow: hidden;
-      /* Clear float */
-    }
+        /* ============ CONTEXT MENU ============ */
+        .context-menu {
+            position: fixed;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow-strong);
+            padding: 8px;
+            z-index: 1000;
+            min-width: 180px;
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            transition: opacity 0.15s, transform 0.15s;
+            border: 1px solid var(--border);
+        }
+        .context-menu.show {
+            opacity: 1; transform: scale(1); pointer-events: auto;
+        }
+        .context-menu-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 8px;
+            cursor: pointer; color: var(--text-primary);
+            font-size: 14px; font-weight: 500;
+            transition: background 0.15s;
+            border: none; background: none; width: 100%; text-align: left;
+        }
+        .context-menu-item:hover,
+        .context-menu-item:active { background: var(--bg-tertiary); }
+        .context-menu-item .icon { font-size: 18px; width: 22px; text-align: center; }
+        .context-menu-divider {
+            height: 1px; background: var(--border); margin: 4px 0;
+        }
 
-    /* Heading perikop untuk mode single */
-    .verse-heading-flow {
-      font-family: 'Georgia', serif;
-      font-weight: 700;
-      font-style: italic;
-      font-size: 1.4em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-      text-align: center;
-    }
-
-    /* Sub-heading (bahasa kedua) */
-    .verse-heading-flow .sub-heading {
-      display: block;
-      font-size: 0.75em;
-      color: var(--text-muted);
-      font-style: italic;
-      font-weight: 400;
-      margin-top: 4px;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    /* Nomor ayat: sejajar dengan teks */
-    .verse-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent);
-      color: white;
-      font-weight: 700;
-      font-size: 12px;
-      min-width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      margin-right: 10px;
-      /* Ganti margin-bottom menjadi margin-right */
-      margin-bottom: 0;
-      /* Hilangkan margin bawah */
-      box-shadow: 0 2px 4px var(--shadow);
-      flex-shrink: 0;
-      /* Agar nomor tidak mengecil */
-    }
-
-    /* Container teks ayat */
-    .verse-text {
-      line-height: 1.6;
-      margin-bottom: 6px;
-      font-size: var(--font-size);
-    }
-
-    /* Teks Indonesia */
-    .verse-id-text {
-      color: var(--text-primary);
-    }
-
-    /* Teks Tok Pisin: italic & sedikit berbeda warna */
-    .verse-tp-text {
-      color: var(--verse-tp);
-      font-style: italic;
-      padding-top: 8px;
-      margin-top: 4px;
-      border-top: 1px dashed var(--border);
-    }
-
-    /* Kelas show/hide untuk kontrol bahasa */
-    .verse-text.show {
-      display: block;
-    }
-
-    .verse-text.hide {
-      display: none;
-    }
-
-    /* Indikator catatan */
-    .verse-note-indicator {
-      font-size: 11px;
-      color: var(--warning);
-      margin-top: 6px;
-      font-weight: 600;
-    }
-
-    /* Container teks di sebelah kanan nomor ayat */
-    .verse-content {
-      flex: 1;
-      min-width: 0;
-      padding-top: 2px;
-      /* Sedikit penyesuaian agar sejajar dengan nomor */
-    }
-
-
-    /* ============ PERIKOP / HEADING ============ */
-    .verse-heading {
-      font-weight: 800;
-      font-size: 1.1em;
-      color: var(--accent);
-      text-align: center;
-      margin: 25px 0 12px 0;
-      padding: 10px 15px;
-      background: var(--bg-tertiary);
-      border-radius: 8px;
-      border-left: 4px solid var(--accent);
-      box-shadow: 0 2px 4px var(--shadow);
-      letter-spacing: 0.5px;
-      line-height: 1.4;
-    }
-
-    /* Badge penanda bahasa jika menggunakan fallback */
-    .lang-badge {
-      display: inline-block;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-      font-weight: 700;
-      vertical-align: middle;
-      text-transform: uppercase;
-    }
-
-    .badge-id {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .badge-tp {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    [data-theme="dark"] .badge-id {
-      background: #1e3a8a;
-      color: #93c5fd;
-    }
-
-    [data-theme="dark"] .badge-tp {
-      background: #78350f;
-      color: #fcd34d;
-    }
-
-    /* Sub-heading untuk mode "Keduanya" */
-    .sub-heading {
-      display: block;
-      font-size: 0.9em;
-      color: var(--text-muted);
-      font-weight: 500;
-      font-style: italic;
-      margin-top: 4px;
-      border-top: 1px dashed var(--border);
-      padding-top: 4px;
-    }
-
-    .missing-trans {
-      display: block;
-      font-size: 0.85em;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-top: 4px;
-    }
-
-
-
-    /* ============ CONTEXT MENU ============ */
-    .context-menu {
-      position: fixed;
-      background: var(--bg-secondary);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px var(--shadow-strong);
-      padding: 8px;
-      z-index: 1000;
-      min-width: 180px;
-      opacity: 0;
-      transform: scale(0.9);
-      pointer-events: none;
-      transition: opacity 0.15s, transform 0.15s;
-      border: 1px solid var(--border);
-    }
-
-    .context-menu.show {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
-
-    .context-menu-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 500;
-      transition: background 0.15s;
-      border: none;
-      background: none;
-      width: 100%;
-      text-align: left;
-    }
-
-    .context-menu-item:hover,
-    .context-menu-item:active {
-      background: var(--bg-tertiary);
-    }
-
-    .context-menu-item .icon {
-      font-size: 18px;
-      width: 22px;
-      text-align: center;
-    }
-
-    .context-menu-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 4px 0;
-    }
-
-    /* ============ NAVIGATION ============ */
+        /* ============ NAVIGATION ============ */
     /*    .nav-chapter {
             display: flex; justify-content: space-between;
             margin-top: 20px; gap: 10px;
@@ -1448,1114 +1054,695 @@
         }
         .nav-btn:disabled { background: var(--border); cursor: not-allowed; opacity: 0.6; }
 */
-    /* ============ BOTTOM NAV ============ */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--bg-secondary);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0;
-      box-shadow: 0 -2px 10px var(--shadow);
-      z-index: 100;
-      border-top: 1px solid var(--border);
-      /* TAMBAHKAN INI untuk animasi smooth */
-      transition: transform 0.3s ease-in-out;
-    }
-
-    /* Class untuk menyembunyikan bottom nav */
-    .bottom-nav.hidden {
-      transform: translateY(100%);
-    }
-
-    .nav-item {
-      flex: 1;
-      text-align: center;
-      padding: 6px;
-      cursor: pointer;
-      color: var(--text-muted);
-      transition: color 0.2s;
-      border: none;
-      background: none;
-    }
-
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .nav-item-icon {
-      font-size: 22px;
-      display: block;
-    }
-
-    .nav-item-label {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* ============ SETTINGS ============ */
-    .settings-panel {
-      background: var(--bg-secondary);
-      padding: 16px;
-      border-radius: 10px;
-      box-shadow: 0 1px 3px var(--shadow);
-      margin-bottom: 15px;
-    }
-
-    .settings-panel h3 {
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
-
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-    }
-
-    .setting-label {
-      font-weight: 500;
-      font-size: 14px;
-    }
-
-    .setting-control {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .font-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .switch {
-      position: relative;
-      width: 50px;
-      height: 26px;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: var(--border);
-      border-radius: 26px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .slider:before {
-      content: '';
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 3px;
-      bottom: 3px;
-      background: white;
-      border-radius: 50%;
-      transition: 0.3s;
-    }
-
-    .switch input:checked+.slider {
-      background: var(--accent);
-    }
-
-    .switch input:checked+.slider:before {
-      transform: translateX(24px);
-    }
-
-    /* Color theme picker */
-    .color-picker {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .color-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      border: 3px solid transparent;
-      transition: transform 0.2s;
-    }
-
-    .color-dot.active {
-      border-color: var(--text-primary);
-      transform: scale(1.1);
-    }
-
-    .color-dot[data-color="blue"] {
-      background: #1e3a8a;
-    }
-
-    .color-dot[data-color="green"] {
-      background: #047857;
-    }
-
-    .color-dot[data-color="red"] {
-      background: #b91c1c;
-    }
-
-    .color-dot[data-color="purple"] {
-      background: #6d28d9;
-    }
-
-    .color-dot[data-color="orange"] {
-      background: #c2410c;
-    }
-
-    .color-dot[data-color="teal"] {
-      background: #0f766e;
-    }
-
-    .color-dot[data-color="sepia"] {
-      background: #8b6f47;
-    }
-
-    /* ============ BOOKMARK LIST ============ */
-    .bookmark-item,
-    .note-item {
-      background: var(--bg-secondary);
-      padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 3px var(--shadow);
-      cursor: pointer;
-    }
-
-    .bookmark-item {
-      border-left: 4px solid var(--success);
-    }
-
-    .note-item {
-      border-left: 4px solid var(--warning);
-    }
-
-    .bookmark-ref,
-    .note-ref {
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-
-    .bookmark-text,
-    .note-text {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .note-content {
-      background: var(--bg-tertiary);
-      padding: 8px 10px;
-      border-radius: 6px;
-      margin-top: 6px;
-      font-size: 13px;
-      font-style: italic;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state-icon {
-      font-size: 60px;
-      margin-bottom: 12px;
-    }
-
-
-    /* ============ SEARCH LANGUAGE FILTER ============ */
-    .search-lang-filter {
-      display: flex;
-      background: var(--bg-secondary);
-      border-radius: 10px;
-      padding: 6px;
-      margin-bottom: 12px;
-      gap: 6px;
-      box-shadow: 0 1px 3px var(--shadow);
-    }
-
-    .search-lang-btn {
-      flex: 1;
-      padding: 8px 4px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 12px;
-      transition: all 0.2s;
-    }
-
-    .search-lang-btn.active {
-      background: var(--accent);
-      color: white;
-    }
-
-    .search-lang-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Tampilan hasil pencarian dengan 2 bahasa */
-    .search-result-text-id {
-      font-size: 14px;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      line-height: 1.5;
-    }
-
-    .search-result-text-tp {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.4;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .search-result-badge {
-      display: inline-block;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .badge-id {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .badge-tp {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    [data-theme="dark"] .badge-id {
-      background: #1e3a8a;
-      color: #93c5fd;
-    }
-
-    [data-theme="dark"] .badge-tp {
-      background: #78350f;
-      color: #fcd34d;
-    }
-
-    /* ============ SEARCH RESULTS ============ */
-    .search-result {
-      background: var(--bg-secondary);
-      padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 3px var(--shadow);
-      cursor: pointer;
-    }
-
-    .search-result-ref {
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-
-    .search-result-text {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .highlight {
-      background: #fef08a;
-      color: #000;
-      padding: 0 2px;
-      border-radius: 3px;
-    }
-
-    [data-theme="dark"] .highlight {
-      background: #ca8a04;
-      color: #000;
-    }
-
-    /* ============ READING PLAN ============ */
-    .plan-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .plan-card {
-      background: var(--bg-secondary);
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px var(--shadow);
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.1s;
-    }
-
-    .plan-card:active {
-      transform: scale(0.97);
-    }
-
-    .plan-card.active-plan {
-      border: 2px solid var(--accent);
-    }
-
-    .plan-card-icon {
-      font-size: 32px;
-      margin-bottom: 6px;
-    }
-
-    .plan-card-title {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .plan-card-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .plan-progress {
-      background: var(--bg-secondary);
-      padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px var(--shadow);
-      margin-bottom: 15px;
-    }
-
-    .plan-progress-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .plan-progress-bar {
-      height: 8px;
-      background: var(--bg-tertiary);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .plan-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-      transition: width 0.3s;
-    }
-
-    .plan-today-reading {
-      background: var(--bg-tertiary);
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-
-    .plan-today-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .plan-reading-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .plan-reading-item:last-child {
-      border-bottom: none;
-    }
-
-    .plan-reading-item button {
-      background: var(--accent);
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .plan-reading-item.done {
-      opacity: 0.5;
-    }
-
-    .plan-reading-item.done .reading-ref {
-      text-decoration: line-through;
-    }
-
-    /* ============ MODAL (untuk notes) ============ */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 20px;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--bg-secondary);
-      border-radius: 14px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 10px 30px var(--shadow-strong);
-      animation: modalIn 0.2s;
-    }
-
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: scale(0.9);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .modal h3 {
-      margin-bottom: 12px;
-      color: var(--accent);
-    }
-
-    .modal textarea {
-      width: 100%;
-      min-height: 120px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 14px;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .modal textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
-    .modal-btn {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .modal-btn.primary {
-      background: var(--accent);
-      color: white;
-    }
-
-    .modal-btn.secondary {
-      background: var(--bg-tertiary);
-      color: var(--text-primary);
-    }
-
-    .modal-btn.danger {
-      background: var(--danger);
-      color: white;
-    }
-
-    /* ============ TOAST ============ */
-    .toast {
-      position: fixed;
-      bottom: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text-primary);
-      color: var(--bg-primary);
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-size: 14px;
-      z-index: 1000;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    /* ============ LOADING ============ */
-    .loading {
-      text-align: center;
-      padding: 40px;
-      color: var(--text-muted);
-    }
-
-    /* ============ AUDIO PLAYING INDICATOR ============ */
-    .audio-indicator {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: white;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      z-index: 500;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px var(--shadow-strong);
-    }
-
-    .audio-indicator.show {
-      display: flex;
-    }
-
-    .audio-indicator button {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: white;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    /* ============ TOAST NOTIFICATION ============ */
-    @keyframes fadeInOut {
-      0% {
+        /* ============ BOTTOM NAV ============ */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--bg-secondary); display: flex;
+            justify-content: space-around; padding: 8px 0;
+            box-shadow: 0 -2px 10px var(--shadow); z-index: 100;
+            border-top: 1px solid var(--border);
+            /* TAMBAHKAN INI untuk animasi smooth */
+            transition: transform 0.3s ease-in-out;                       
+        }
+
+      /* Class untuk menyembunyikan bottom nav */
+        .bottom-nav.hidden {
+            transform: translateY(100%);
+        }
+        .nav-item {
+            flex: 1; text-align: center; padding: 6px;
+            cursor: pointer; color: var(--text-muted);
+            transition: color 0.2s; border: none; background: none;
+        }
+        .nav-item.active { color: var(--accent); }
+        .nav-item-icon { font-size: 22px; display: block; }
+        .nav-item-label { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+        /* ============ SETTINGS ============ */
+        .settings-panel {
+            background: var(--bg-secondary); padding: 16px;
+            border-radius: 10px; box-shadow: 0 1px 3px var(--shadow);
+            margin-bottom: 15px;
+        }
+        .settings-panel h3 { margin-bottom: 10px; font-size: 15px; }
+        .setting-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid var(--border);
+        }
+        .setting-row:last-child { border-bottom: none; }
+        .setting-label { font-weight: 500; font-size: 14px; }
+        .setting-control { display: flex; gap: 8px; align-items: center; }
+        .font-btn {
+            width: 36px; height: 36px; border-radius: 8px;
+            border: 1px solid var(--border); background: var(--bg-primary);
+            color: var(--text-primary); cursor: pointer; font-weight: bold;
+        }
+        .switch { position: relative; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; inset: 0; background: var(--border);
+            border-radius: 26px; cursor: pointer; transition: 0.3s;
+        }
+        .slider:before {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            left: 3px; bottom: 3px; background: white; border-radius: 50%;
+            transition: 0.3s;
+        }
+        .switch input:checked + .slider { background: var(--accent); }
+        .switch input:checked + .slider:before { transform: translateX(24px); }
+
+        /* Color theme picker */
+        .color-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+        .color-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            cursor: pointer; border: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+        .color-dot.active { border-color: var(--text-primary); transform: scale(1.1); }
+        .color-dot[data-color="blue"]   { background: #1e3a8a; }
+        .color-dot[data-color="green"]  { background: #047857; }
+        .color-dot[data-color="red"]    { background: #b91c1c; }
+        .color-dot[data-color="purple"] { background: #6d28d9; }
+        .color-dot[data-color="orange"] { background: #c2410c; }
+        .color-dot[data-color="teal"]   { background: #0f766e; }
+        .color-dot[data-color="sepia"]  { background: #8b6f47; }
+
+        /* ============ BOOKMARK LIST ============ */
+        .bookmark-item, .note-item {
+            background: var(--bg-secondary); padding: 14px;
+            border-radius: 10px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px var(--shadow); cursor: pointer;
+        }
+        .bookmark-item { border-left: 4px solid var(--success); }
+        .note-item { border-left: 4px solid var(--warning); }
+        .bookmark-ref, .note-ref {
+            font-weight: 700; color: var(--accent);
+            margin-bottom: 6px; font-size: 14px;
+        }
+        .bookmark-text, .note-text { font-size: 14px; color: var(--text-secondary); }
+        .note-content {
+            background: var(--bg-tertiary); padding: 8px 10px;
+            border-radius: 6px; margin-top: 6px; font-size: 13px;
+            font-style: italic;
+        }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state-icon { font-size: 60px; margin-bottom: 12px; }
+
+
+/* ============ SEARCH LANGUAGE FILTER ============ */
+.search-lang-filter {
+    display: flex;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 6px;
+    margin-bottom: 12px;
+    gap: 6px;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+.search-lang-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+.search-lang-btn.active {
+    background: var(--accent);
+    color: white;
+}
+.search-lang-btn:active {
+    transform: scale(0.95);
+}
+
+/* Tampilan hasil pencarian dengan 2 bahasa */
+.search-result-text-id {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+.search-result-text-tp {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.4;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+}
+.search-result-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.badge-id { background: #dbeafe; color: #1e40af; }
+.badge-tp { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .badge-id { background: #1e3a8a; color: #93c5fd; }
+[data-theme="dark"] .badge-tp { background: #78350f; color: #fcd34d; }
+      
+        /* ============ SEARCH RESULTS ============ */
+        .search-result {
+            background: var(--bg-secondary); padding: 14px;
+            border-radius: 10px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px var(--shadow); cursor: pointer;
+        }
+        .search-result-ref {
+            font-weight: 700; color: var(--accent);
+            margin-bottom: 6px; font-size: 13px;
+        }
+        .search-result-text { font-size: 14px; color: var(--text-secondary); }
+        .highlight {
+            background: #fef08a; color: #000;
+            padding: 0 2px; border-radius: 3px;
+        }
+        [data-theme="dark"] .highlight { background: #ca8a04; color: #000; }
+
+        /* ============ READING PLAN ============ */
+        .plan-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .plan-card {
+            background: var(--bg-secondary); padding: 16px;
+            border-radius: 12px; box-shadow: 0 1px 3px var(--shadow);
+            cursor: pointer; text-align: center;
+            transition: transform 0.1s;
+        }
+        .plan-card:active { transform: scale(0.97); }
+        .plan-card.active-plan { border: 2px solid var(--accent); }
+        .plan-card-icon { font-size: 32px; margin-bottom: 6px; }
+        .plan-card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .plan-card-desc { font-size: 12px; color: var(--text-muted); }
+
+        .plan-progress {
+            background: var(--bg-secondary); padding: 16px;
+            border-radius: 12px; box-shadow: 0 1px 3px var(--shadow);
+            margin-bottom: 15px;
+        }
+        .plan-progress-header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 10px;
+        }
+        .plan-progress-bar {
+            height: 8px; background: var(--bg-tertiary);
+            border-radius: 4px; overflow: hidden; margin-bottom: 10px;
+        }
+        .plan-progress-fill {
+            height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s;
+        }
+        .plan-today-reading {
+            background: var(--bg-tertiary); padding: 12px;
+            border-radius: 8px; margin-top: 10px;
+        }
+        .plan-today-label {
+            font-size: 12px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 6px; font-weight: 600;
+        }
+        .plan-reading-item {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .plan-reading-item:last-child { border-bottom: none; }
+        .plan-reading-item button {
+            background: var(--accent); color: white; border: none;
+            padding: 6px 12px; border-radius: 6px; font-size: 12px;
+            cursor: pointer; font-weight: 600;
+        }
+        .plan-reading-item.done { opacity: 0.5; }
+        .plan-reading-item.done .reading-ref { text-decoration: line-through; }
+
+        /* ============ MODAL (untuk notes) ============ */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--bg-secondary); border-radius: 14px;
+            padding: 20px; width: 100%; max-width: 400px;
+            box-shadow: 0 10px 30px var(--shadow-strong);
+            animation: modalIn 0.2s;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal h3 { margin-bottom: 12px; color: var(--accent); }
+        .modal textarea {
+            width: 100%; min-height: 120px; padding: 10px;
+            border: 1px solid var(--border); border-radius: 8px;
+            background: var(--bg-primary); color: var(--text-primary);
+            font-family: inherit; font-size: 14px; resize: vertical;
+            outline: none; margin-bottom: 12px;
+        }
+        .modal textarea:focus { border-color: var(--accent); }
+        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .modal-btn {
+            padding: 8px 16px; border: none; border-radius: 8px;
+            font-weight: 600; cursor: pointer; font-size: 14px;
+        }
+        .modal-btn.primary { background: var(--accent); color: white; }
+        .modal-btn.secondary { background: var(--bg-tertiary); color: var(--text-primary); }
+        .modal-btn.danger { background: var(--danger); color: white; }
+
+        /* ============ TOAST ============ */
+        .toast {
+            position: fixed; bottom: 90px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary); color: var(--bg-primary);
+            padding: 10px 20px; border-radius: 20px;
+            font-size: 14px; z-index: 1000; opacity: 0;
+            transition: opacity 0.3s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; }
+
+        /* ============ LOADING ============ */
+        .loading { text-align: center; padding: 40px; color: var(--text-muted); }
+
+        /* ============ AUDIO PLAYING INDICATOR ============ */
+        .audio-indicator {
+            position: fixed; bottom: 80px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent); color: white;
+            padding: 8px 16px; border-radius: 20px;
+            font-size: 13px; z-index: 500;
+            display: none; align-items: center; gap: 8px;
+            box-shadow: 0 4px 12px var(--shadow-strong);
+        }
+        .audio-indicator.show { display: flex; }
+        .audio-indicator button {
+            background: rgba(255,255,255,0.2); border: none;
+            color: white; width: 28px; height: 28px;
+            border-radius: 50%; cursor: pointer; font-size: 14px;
+        }
+
+/* ============ TOAST NOTIFICATION ============ */
+@keyframes fadeInOut {
+    0% {
         opacity: 0;
         transform: translateX(-50%) translateY(20px);
-      }
-
-      15% {
+    }
+    15% {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
-      }
-
-      85% {
+    }
+    85% {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
-      }
-
-      100% {
+    }
+    100% {
         opacity: 0;
         transform: translateX(-50%) translateY(-20px);
-      }
     }
+}
 
 
-    /* ============ MID-THEME (Theme di Tengah Pasal) ============ */
-    .mid-theme {
-      text-align: center;
-      margin: 30px 0 22px 0;
-      padding: 22px 16px;
-      background: var(--bg-secondary);
-      border-top: 4px solid var(--accent);
-      border-bottom: 4px solid var(--accent);
-      animation: fadeIn 0.4s ease-out;
-    }
+      /* ============ MID-THEME (Theme di Tengah Pasal) ============ */
+.mid-theme {
+    text-align: center;
+    margin: 28px 0 20px 0;
+    padding: 20px 16px;
+    background: var(--bg-secondary);
+    border-top: 4px solid var(--accent);
+    border-bottom: 4px solid var(--accent);
+    animation: fadeIn 0.4s ease-out;
+}
 
-    .mid-theme-title-id {
-      /* ✅ L3: 1.25x font dasar */
-      font-size: calc(var(--font-size) * 1.25 * var(--heading-scale));
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.35;
-      margin-bottom: 8px;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
+.mid-theme-title-id {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
 
-    .mid-theme-title-tp {
-      /* ✅ L3: 1.1x font dasar */
-      font-size: calc(var(--font-size) * 1.1 * var(--heading-scale));
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.35;
-      margin-bottom: 8px;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
+.mid-theme-title-tp {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
 
-    .mid-theme-range-id,
-    .mid-theme-range-tp {
-      /* ✅ Range mid-theme: 0.9x */
-      font-size: calc(var(--font-size) * 0.9 * var(--heading-scale));
-      font-weight: 600;
-      color: var(--accent);
-      font-style: italic;
-    }
+/* ✅ PASTE BLOK INI ==== untuk middle themes==== */
+.mid-theme-range-id,
+.mid-theme-range-tp {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    font-style: italic;
+}
 
-    .mid-theme.mode-id .mid-theme-range-tp {
-      display: none;
-    }
+.mid-theme.mode-id .mid-theme-range-tp {
+    display: none;
+}
 
-    .mid-theme.mode-tp .mid-theme-range-id {
-      display: none;
-    }
+.mid-theme.mode-tp .mid-theme-range-id {
+    display: none;
+}
 
-    /* Mode ID saja */
-    .mid-theme.mode-id .mid-theme-title-tp {
-      display: none;
-    }
+/* Mode ID saja */
+.mid-theme.mode-id .mid-theme-title-tp {
+    display: none;
+}
 
-    /* Mode TP saja */
-    .mid-theme.mode-tp .mid-theme-title-id {
-      display: none;
-    }
-
-    /* ✅ PAKSA grid daftar kitab jadi 2 kolom di dalam modal picker */
-    #picker-chapter-list {
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 10px !important;
-    }
-
-    /* ✅ Saat mode daftar kitab, item-nya lebih tinggi & ada nama TP */
-    #picker-chapter-list.book-mode .chapter-item {
-      padding: 16px 10px !important;
-      min-height: 80px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-
-    #picker-chapter-list.book-mode .chapter-item small {
-      font-size: 11px !important;
-      opacity: 0.7 !important;
-      font-style: italic !important;
-      margin-top: 4px !important;
-    }
-  </style>
+/* Mode TP saja */
+.mid-theme.mode-tp .mid-theme-title-id {
+    display: none;
+}
+      
+    </style>
 </head>
-
 <body>
 
-  <!-- SPLASH -->
-  <div class="splash">
-    <div class="splash-icon">📖</div>
-    <h1>Alkitab</h1>
-    <p>Indonesia & Tok Pisin</p>
-  </div>
-
-  <!-- APP BAR -->
-  <div class="app-bar">
-    <button class="icon-btn" id="back-btn" onclick="goBack()" style="display:none;">←</button>
-    <h1 id="app-title">Alkitab</h1>
-    <button class="icon-btn" onclick="toggleSearch()">🔍</button>
-    <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
-  </div>
-
-  <!-- VIEW: BERANDA (DASHBOARD) -->
-  <div id="view-beranda" class="view">
-    <!-- Ayat Harian -->
-    <div id="beranda-daily-verse"></div>
-
-    <!-- Quick Access Menu -->
-    <div class="beranda-section">
-      <h3 class="beranda-title">⚡ Akses Cepat</h3>
-      <div class="quick-grid">
-        <div class="quick-card" onclick="quickOpen('psalms', 23)">
-          <div class="quick-icon">🎵</div>
-          <div class="quick-label">Mazmur 23</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('john', 1)">
-          <div class="quick-icon">❤️</div>
-          <div class="quick-label">Yohanes 1</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('genesis', 1)">
-          <div class="quick-icon">🌅</div>
-          <div class="quick-label">Kejadian 1</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('matthew', 5)">
-          <div class="quick-icon">⛰️</div>
-          <div class="quick-label">Khotbah di Bukit</div>
-        </div>
-      </div>
+    <!-- SPLASH -->
+    <div class="splash">
+        <div class="splash-icon">📖</div>
+        <h1>Alkitab</h1>
+        <p>Indonesia & Tok Pisin</p>
     </div>
 
-    <!-- Statistik Bacaan -->
-    <div class="beranda-section">
-      <h3 class="beranda-title">📊 Statistik Anda</h3>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number" id="stat-bookmarks">0</div>
-          <div class="stat-label">Markah</div>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="icon-btn" id="back-btn" onclick="goBack()" style="display:none;">←</button>
+        <h1 id="app-title">Alkitab</h1>
+        <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+        <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
+    </div>
+
+    <!-- VIEW: BERANDA (DASHBOARD) -->
+    <div id="view-beranda" class="view">
+        <!-- Ayat Harian -->
+        <div id="beranda-daily-verse"></div>
+    
+        <!-- Quick Access Menu -->
+        <div class="beranda-section">
+            <h3 class="beranda-title">⚡ Akses Cepat</h3>
+            <div class="quick-grid">
+                <div class="quick-card" onclick="quickOpen('psalms', 23)">
+                    <div class="quick-icon">🎵</div>
+                    <div class="quick-label">Mazmur 23</div>
+                </div>
+                <div class="quick-card" onclick="quickOpen('john', 1)">
+                    <div class="quick-icon">❤️</div>
+                    <div class="quick-label">Yohanes 1</div>
+                </div>
+                <div class="quick-card" onclick="quickOpen('genesis', 1)">
+                    <div class="quick-icon">🌅</div>
+                    <div class="quick-label">Kejadian 1</div>
+                </div>
+                <div class="quick-card" onclick="quickOpen('matthew', 5)">
+                    <div class="quick-icon">⛰️</div>
+                    <div class="quick-label">Khotbah di Bukit</div>
+                </div>
+            </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number" id="stat-notes">0</div>
-          <div class="stat-label">Catatan</div>
+    
+        <!-- Statistik Bacaan -->
+        <div class="beranda-section">
+            <h3 class="beranda-title">📊 Statistik Anda</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-bookmarks">0</div>
+                    <div class="stat-label">Markah</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-notes">0</div>
+                    <div class="stat-label">Catatan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-chapters">0</div>
+                    <div class="stat-label">Pasal Dibaca</div>
+                </div>
+            </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-number" id="stat-chapters">0</div>
-          <div class="stat-label">Pasal Dibaca</div>
+    
+        <!-- Rencana Baca Hari Ini -->
+        <div class="beranda-section" id="beranda-plan-section" style="display:none;">
+            <h3 class="beranda-title">📖 Rencana Baca Hari Ini</h3>
+            <div id="beranda-plan-content"></div>
         </div>
-      </div>
+    
+        <!-- Tombol Mulai Baca -->
+        <div class="beranda-section">
+            <button class="start-reading-btn" onclick="navTo('view-home', document.querySelectorAll('.nav-item')[1])">
+                📖 Mulai Membaca
+            </button>
+        </div>
     </div>
 
-    <!-- Rencana Baca Hari Ini -->
-    <div class="beranda-section" id="beranda-plan-section" style="display:none;">
-      <h3 class="beranda-title">📖 Rencana Baca Hari Ini</h3>
-      <div id="beranda-plan-content"></div>
+
+  
+
+    <!-- VIEW: HOME -->
+    <div id="view-home" class="view active">
+        <div id="daily-verse-container"></div>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('old', this)">Old Testament</div>
+            <div class="tab" onclick="switchTab('new', this)">New Testament</div>
+        </div>
+   
+        <div id="book-list" class="book-list"></div>
     </div>
 
-    <!-- Tombol Mulai Baca -->
-    <div class="beranda-section">
-      <button class="start-reading-btn" onclick="navTo('view-home', document.querySelectorAll('.nav-item')[1])">
-        📖 Mulai Membaca
-      </button>
-    </div>
-  </div>
-
-
-
-
-  <!-- VIEW: HOME -->
-  <div id="view-home" class="view active">
-    <div id="daily-verse-container"></div>
-    <div class="tabs">
-      <div class="tab active" onclick="switchTab('old', this)">Old Testament</div>
-      <div class="tab" onclick="switchTab('new', this)">New Testament</div>
+    <!-- VIEW: CHAPTERS -->
+    <div id="view-chapters" class="view">
+        <div class="jump-box">
+            <input type="number" id="jump-input" placeholder="Lompat ke pasal..." min="1">
+            <button onclick="jumpToChapter()">Pergi</button>
+        </div>
+        <div id="chapter-grid" class="chapter-grid"></div>
     </div>
 
-    <div id="book-list" class="book-list"></div>
-  </div>
-
-  <!-- VIEW: CHAPTERS -->
-  <div id="view-chapters" class="view">
-    <div class="jump-box">
-      <input type="number" id="jump-input" placeholder="Lompat ke pasal..." min="1">
-      <button onclick="jumpToChapter()">Pergi</button>
-    </div>
-    <div id="chapter-grid" class="chapter-grid"></div>
-  </div>
-
-  <!-- VIEW: READING -->
-  <div id="view-reading" class="view">
-    <div class="lang-toggle">
-      <button class="lang-btn active" onclick="setLang('id', this)">🇮🇩 ID</button>
-      <button class="lang-btn" onclick="setLang('tp', this)">🇵🇬 TP</button>
-      <button class="lang-btn" onclick="setLang('both', this)">Keduanya</button>
-    </div>
-    <div id="verses-container"></div>
-
-
-    <!-- Floating Navigation Bar -->
-    <div class="floating-nav" id="floating-nav">
-      <button class="float-btn nav-arrow" onclick="changeChapter(-1)" id="float-prev-btn">
+    <!-- VIEW: READING -->
+    <div id="view-reading" class="view">
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('id', this)">🇮🇩 ID</button>
+            <button class="lang-btn" onclick="setLang('tp', this)">🇵🇬 TP</button>
+            <button class="lang-btn" onclick="setLang('both', this)">Keduanya</button>
+        </div>
+        <div id="verses-container"></div>
+        
+      
+      <!-- Floating Navigation Bar -->
+<div class="floating-nav" id="floating-nav">
+    <button class="float-btn nav-arrow" onclick="changeChapter(-1)" id="float-prev-btn">
         ‹
-      </button>
-
-      <button class="float-btn book-selector" onclick="openBookPicker()">
+    </button>
+    
+    <button class="float-btn book-selector" onclick="openBookPicker()">
         <span id="float-book-title">Matius 1</span>
-      </button>
-
-      <button class="float-btn nav-arrow" onclick="changeChapter(1)" id="float-next-btn">
+    </button>
+    
+    <button class="float-btn nav-arrow" onclick="changeChapter(1)" id="float-next-btn">
         ›
-      </button>
-    </div>
+    </button>
+</div>
 
-    <!-- Book Picker Modal (Bottom Sheet) - DAFTAR PASAL -->
-    <div class="modal-overlay" id="book-picker-modal">
-      <div class="book-picker-sheet">
+<!-- Book Picker Modal (Bottom Sheet) -->
+<div class="modal-overlay" id="book-picker-modal">
+    <div class="book-picker-sheet">
         <div class="sheet-header">
-          <h3 id="picker-modal-title">Pilih Pasal</h3>
-          <button class="close-sheet" onclick="closeBookPicker()">✕</button>
+            <h3>Pilih Kitab</h3>
+            <button class="close-sheet" onclick="closeBookPicker()">✕</button>
+        </div>
+        
+       <div class="sheet-tabs">
+            <button class="sheet-tab active" onclick="switchPickerTab('old', this)">Old Testament</button>
+            <button class="sheet-tab" onclick="switchPickerTab('new', this)">New Testament</button>
         </div>
 
-        <!-- Tab Old/New Testament -->
-        <div class="sheet-tabs">
-          <button class="sheet-tab active" onclick="switchPickerTab('old', this)">Old Testament</button>
-          <button class="sheet-tab" onclick="switchPickerTab('new', this)">New Testament</button>
+   
+        <div class="sheet-search">
+            <input type="text" id="picker-search" placeholder="Cari kitab..." oninput="filterBooks()">
         </div>
-
-        <!-- Nama Kitab + Tombol Prev/Next -->
-        <div class="book-selector-row">
-          <button class="book-nav-btn" onclick="changeBook(-1)" id="picker-prev-book">‹</button>
-          <div class="book-name-display" id="picker-book-name">Amsal</div>
-          <button class="book-nav-btn" onclick="changeBook(1)" id="picker-next-book">›</button>
-        </div>
-
-        <!-- Daftar Pasal -->
-        <div class="chapter-grid" id="picker-chapter-list"></div>
-      </div>
+        
+        <div class="book-grid" id="picker-book-list"></div>
+    </div>
+</div>   
     </div>
 
     <!-- VIEW: SEARCH -->
     <div id="view-search" class="view">
-      <div class="search-bar">
-        <span>🔍</span>
-        <input type="text" id="search-input" placeholder="Cari kata di Alkitab..." oninput="doSearch()">
-      </div>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Cari kata di Alkitab..." oninput="doSearch()">
+        </div>
 
       <!-- Filter Bahasa Baru -->
-      <div class="search-lang-filter">
+    <div class="search-lang-filter">
         <button class="search-lang-btn active" data-lang="all" onclick="setSearchLang('all', this)">🌐 Semua</button>
         <button class="search-lang-btn" data-lang="id" onclick="setSearchLang('id', this)">🇮🇩 Indonesia</button>
         <button class="search-lang-btn" data-lang="tp" onclick="setSearchLang('tp', this)">🇵🇬 Tok Pisin</button>
-      </div>
-
-      <div id="search-stats" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; padding: 0 4px;">
-      </div>
-      <div id="search-results"></div>
+    </div>
+      
+    <div id="search-stats" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; padding: 0 4px;"></div>
+    <div id="search-results"></div>
     </div>
 
     <!-- VIEW: BOOKMARKS -->
     <div id="view-bookmarks" class="view">
-      <div id="bookmarks-list"></div>
+        <div id="bookmarks-list"></div>
     </div>
 
     <!-- VIEW: NOTES -->
     <div id="view-notes" class="view">
-      <div id="notes-list"></div>
+        <div id="notes-list"></div>
     </div>
 
     <!-- VIEW: READING PLAN -->
     <div id="view-plan" class="view">
-      <h3 style="margin-bottom: 12px;">📅 Rencana Baca</h3>
-      <div class="plan-cards">
-        <div class="plan-card" onclick="setPlan(30)">
-          <div class="plan-card-icon">⚡</div>
-          <div class="plan-card-title">30 Hari</div>
-          <div class="plan-card-desc">~40 pasal/hari</div>
+        <h3 style="margin-bottom: 12px;">📅 Rencana Baca</h3>
+        <div class="plan-cards">
+            <div class="plan-card" onclick="setPlan(30)">
+                <div class="plan-card-icon">⚡</div>
+                <div class="plan-card-title">30 Hari</div>
+                <div class="plan-card-desc">~40 pasal/hari</div>
+            </div>
+            <div class="plan-card" onclick="setPlan(60)">
+                <div class="plan-card-icon">🔥</div>
+                <div class="plan-card-title">60 Hari</div>
+                <div class="plan-card-desc">~20 pasal/hari</div>
+            </div>
+            <div class="plan-card" onclick="setPlan(90)">
+                <div class="plan-card-icon">📖</div>
+                <div class="plan-card-title">90 Hari</div>
+                <div class="plan-card-desc">~13 pasal/hari</div>
+            </div>
+            <div class="plan-card" onclick="setPlan(365)">
+                <div class="plan-card-icon">🌟</div>
+                <div class="plan-card-title">365 Hari</div>
+                <div class="plan-card-desc">~3 pasal/hari</div>
+            </div>
         </div>
-        <div class="plan-card" onclick="setPlan(60)">
-          <div class="plan-card-icon">🔥</div>
-          <div class="plan-card-title">60 Hari</div>
-          <div class="plan-card-desc">~20 pasal/hari</div>
+        <div id="plan-progress-container"></div>
+    </div>
+
+    <!-- VIEW: SETTINGS -->
+    <div id="view-settings" class="view">
+        <div class="settings-panel">
+            <h3>🎨 Tampilan</h3>
+            <div class="setting-row">
+                <span class="setting-label">🌙 Mode Gelap</span>
+                <label class="switch">
+                    <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">🎨 Warna Tema</span>
+                <div class="color-picker" id="color-picker"></div>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">🔤 Ukuran Font</span>
+                <div class="setting-control">
+                    <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+                    <span id="font-size-label">16</span>
+                    <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+                </div>
+            </div>
         </div>
-        <div class="plan-card" onclick="setPlan(90)">
-          <div class="plan-card-icon">📖</div>
-          <div class="plan-card-title">90 Hari</div>
-          <div class="plan-card-desc">~13 pasal/hari</div>
+        <div class="settings-panel">
+            <h3>🔔 Notifikasi</h3>
+            <div class="setting-row">
+                <span class="setting-label">📜 Ayat Harian di Beranda</span>
+                <label class="switch">
+                    <input type="checkbox" id="daily-verse-toggle" onchange="toggleDailyVerse()" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
         </div>
-        <div class="plan-card" onclick="setPlan(365)">
-          <div class="plan-card-icon">🌟</div>
-          <div class="plan-card-title">365 Hari</div>
-          <div class="plan-card-desc">~3 pasal/hari</div>
+        <div class="settings-panel">
+            <h3>ℹ️ Tentang</h3>
+            <div class="setting-row">
+                <span class="setting-label">Versi</span>
+                <span style="color: var(--text-muted);">v3.0 Ultimate</span>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Bahasa</span>
+                <span style="color: var(--text-muted);">ID & Tok Pisin</span>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">🗑️ Hapus Cache Pasal</span>
+                <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
+            </div>
         </div>
-      </div>
-      <div id="plan-progress-container"></div>
     </div>
-
-    <!-- VIEW: SETTINGS (VERSI BARU) -->
-<div id="view-settings" class="view">
-  
-  <!-- Panel: Tampilan -->
-  <div class="settings-panel">
-    <h3>🎨 Tampilan</h3>
-    
-    <div class="setting-row">
-      <span class="setting-label">🌙 Mode Gelap</span>
-      <label class="switch">
-        <input type="checkbox" id="dark-toggle" onchange="toggleDarkMode()">
-        <span class="slider"></span>
-      </label>
-    </div>
-    
-    <div class="setting-row">
-      <span class="setting-label">🎨 Warna Tema</span>
-      <div class="color-picker" id="color-picker"></div>
-    </div>
-    
-    <div class="setting-row">
-      <span class="setting-label">🔤 Ukuran Font</span>
-      <div class="setting-control">
-        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
-        <span id="font-size-label">16</span>
-        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
-      </div>
-    </div>
-    
-    <div class="setting-row">
-      <span class="setting-label">📐 Skala Judul & Perikop</span>
-      <div class="setting-control">
-        <button class="font-btn" onclick="changeHeadingScale(-0.1)">−</button>
-        <span id="heading-scale-label">1.0x</span>
-        <button class="font-btn" onclick="changeHeadingScale(0.1)">+</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Panel: Bahasa -->
-  <div class="settings-panel">
-    <h3>🌐 Bahasa</h3>
-    <div class="setting-row">
-      <span class="setting-label">Bahasa Tampilan</span>
-      <span style="color: var(--text-muted);">ID & Tok Pisin</span>
-    </div>
-  </div>
-
-  <!-- Panel: Notifikasi -->
-  <div class="settings-panel">
-    <h3>🔔 Notifikasi</h3>
-    <div class="setting-row">
-      <span class="setting-label">📜 Ayat Harian di Beranda</span>
-      <label class="switch">
-        <input type="checkbox" id="daily-verse-toggle" onchange="toggleDailyVerse()" checked>
-        <span class="slider"></span>
-      </label>
-    </div>
-  </div>
-
-  <!-- Panel: Tentang -->
-  <div class="settings-panel">
-    <h3>ℹ️ Tentang Aplikasi</h3>
-    <div class="setting-row">
-      <span class="setting-label">Versi</span>
-      <span style="color: var(--text-muted);">v3.0 Ultimate</span>
-    </div>
-    <div class="setting-row">
-      <span class="setting-label">Bahasa</span>
-      <span style="color: var(--text-muted);">Indonesia & Tok Pisin</span>
-    </div>
-    <div class="setting-row">
-      <span class="setting-label">🗑️ Hapus Cache Pasal</span>
-      <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
-    </div>
-    <div class="setting-row">
-      <span class="setting-label">📊 Total Kitab</span>
-      <span style="color: var(--text-muted);" id="total-books-label">66 kitab</span>
-    </div>
-  </div>
-
-  <!-- Panel: Aksi Cepat -->
-  <div class="settings-panel">
-    <h3>⚡ Aksi Cepat</h3>
-    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-bookmarks', document.querySelectorAll('.nav-item')[3])">
-      <span class="setting-label">🔖 Lihat Markah Saya</span>
-      <span style="color: var(--accent);">›</span>
-    </div>
-    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-notes', document.querySelectorAll('.nav-item')[4])">
-      <span class="setting-label">📝 Lihat Catatan Saya</span>
-      <span style="color: var(--accent);">›</span>
-    </div>
-    <div class="setting-row" style="cursor:pointer;" onclick="navTo('view-plan', document.querySelectorAll('.nav-item')[2])">
-      <span class="setting-label">📅 Rencana Baca</span>
-      <span style="color: var(--accent);">›</span>
-    </div>
-  </div>
-
-</div>
 
     <!-- BOTTOM NAV -->
     <div class="bottom-nav">
-      <button class="nav-item active" onclick="navTo('view-beranda', this)">
-        <span class="nav-item-icon">🏠</span>
-        <span class="nav-item-label">Beranda</span>
-      </button>
-      <button class="nav-item" onclick="navTo('view-home', this)">
-        <span class="nav-item-icon">📚</span>
-        <span class="nav-item-label">Kitab</span>
-      </button>
-      <button class="nav-item" onclick="navTo('view-plan', this)">
-        <span class="nav-item-icon">📅</span>
-        <span class="nav-item-label">Rencana</span>
-      </button>
-      <button class="nav-item" onclick="navTo('view-bookmarks', this)">
-        <span class="nav-item-icon">🔖</span>
-        <span class="nav-item-label">Markah</span>
-      </button>
-      <button class="nav-item" onclick="navTo('view-notes', this)">
-        <span class="nav-item-icon">📝</span>
-        <span class="nav-item-label">Catatan</span>
-      </button>
+        <button class="nav-item active" onclick="navTo('view-beranda', this)">
+            <span class="nav-item-icon">🏠</span>
+            <span class="nav-item-label">Beranda</span>
+        </button>
+        <button class="nav-item" onclick="navTo('view-home', this)">
+            <span class="nav-item-icon">📚</span>
+            <span class="nav-item-label">Kitab</span>
+        </button>
+        <button class="nav-item" onclick="navTo('view-plan', this)">
+            <span class="nav-item-icon">📅</span>
+            <span class="nav-item-label">Rencana</span>
+        </button>
+        <button class="nav-item" onclick="navTo('view-bookmarks', this)">
+            <span class="nav-item-icon">🔖</span>
+            <span class="nav-item-label">Markah</span>
+        </button>
+        <button class="nav-item" onclick="navTo('view-notes', this)">
+            <span class="nav-item-icon">📝</span>
+            <span class="nav-item-label">Catatan</span>
+        </button>
     </div>
-
+  
     <!-- CONTEXT MENU -->
     <div class="context-menu" id="context-menu">
-      <button class="context-menu-item" onclick="ctxAction('play')">
-        <span class="icon">🔊</span><span>Dengarkan</span>
-      </button>
-      <button class="context-menu-item" onclick="ctxAction('bookmark')">
-        <span class="icon">⭐</span><span id="ctx-bookmark-label">Tandai</span>
-      </button>
-      <div class="context-menu-divider"></div>
-      <button class="context-menu-item" onclick="ctxAction('copy')">
-        <span class="icon">📋</span><span>Salin</span>
-      </button>
-      <button class="context-menu-item" onclick="ctxAction('share')">
-        <span class="icon">📤</span><span>Bagikan</span>
-      </button>
-      <div class="context-menu-divider"></div>
-      <button class="context-menu-item" onclick="ctxAction('note')">
-        <span class="icon">📝</span><span id="ctx-note-label">Tambah Catatan</span>
-      </button>
+        <button class="context-menu-item" onclick="ctxAction('play')">
+            <span class="icon">🔊</span><span>Dengarkan</span>
+        </button>
+        <button class="context-menu-item" onclick="ctxAction('bookmark')">
+            <span class="icon">⭐</span><span id="ctx-bookmark-label">Tandai</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" onclick="ctxAction('copy')">
+            <span class="icon">📋</span><span>Salin</span>
+        </button>
+        <button class="context-menu-item" onclick="ctxAction('share')">
+            <span class="icon">📤</span><span>Bagikan</span>
+        </button>
+        <div class="context-menu-divider"></div>
+        <button class="context-menu-item" onclick="ctxAction('note')">
+            <span class="icon">📝</span><span id="ctx-note-label">Tambah Catatan</span>
+        </button>
     </div>
 
     <!-- NOTE MODAL -->
     <div class="modal-overlay" id="note-modal">
-      <div class="modal">
-        <h3>📝 Catatan Pribadi</h3>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;" id="note-modal-ref"></p>
-        <textarea id="note-textarea" placeholder="Tulis catatan Anda di sini..."></textarea>
-        <div class="modal-actions">
-          <button class="modal-btn danger" id="note-delete-btn" onclick="deleteNote()"
-            style="display:none;">Hapus</button>
-          <button class="modal-btn secondary" onclick="closeNoteModal()">Batal</button>
-          <button class="modal-btn primary" onclick="saveNote()">Simpan</button>
+        <div class="modal">
+            <h3>📝 Catatan Pribadi</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;" id="note-modal-ref"></p>
+            <textarea id="note-textarea" placeholder="Tulis catatan Anda di sini..."></textarea>
+            <div class="modal-actions">
+                <button class="modal-btn danger" id="note-delete-btn" onclick="deleteNote()" style="display:none;">Hapus</button>
+                <button class="modal-btn secondary" onclick="closeNoteModal()">Batal</button>
+                <button class="modal-btn primary" onclick="saveNote()">Simpan</button>
+            </div>
         </div>
-      </div>
     </div>
 
     <!-- AUDIO INDICATOR -->
     <div class="audio-indicator" id="audio-indicator">
-      <span>🔊 Sedang memutar...</span>
-      <button onclick="stopAudio()">⏹</button>
+        <span>🔊 Sedang memutar...</span>
+        <button onclick="stopAudio()">⏹</button>
     </div>
 
     <!-- TOAST -->
@@ -2647,319 +1834,133 @@ if (nextBtn) {
 // Tambahkan baris ini di akhir fungsi openChapter():
 // updateFloatingNav();
 
-
-// ============ BOOK PICKER MODAL (DAFTAR PASAL) ============
+// ============ BOOK PICKER MODAL ============
 let currentPickerTab = 'old';
-let pickerMode = 'chapters'; // 'chapters' atau 'books'
-let pickerSelectedBook = null; // Kitab yang dipilih dari daftar
 
 function openBook(bookId, bookName, totalChapters) {
-  const bookData = bibleData.find(b => b.id === bookId);
-  if (!bookData) {
-    console.error('❌ Kitab tidak ditemukan:', bookId);
-    alert('Kitab tidak ditemukan: ' + bookId);
-    return;
-  }
-  
-  currentBook = {
-    id: bookId,
-    name: bookName,
-    name_tp: bookData.name_tp,
-    chapters: totalChapters,
-    data: bookData
-  };
-  currentChapter = 1;
-  
-  const backBtn = document.getElementById('back-btn');
-  if (backBtn) backBtn.style.display = 'block';
-  
-  const grid = document.getElementById('chapter-grid');
-  if (grid) {
-    grid.innerHTML = '';
-    for (let i = 1; i <= totalChapters; i++) {
-      grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
+    // ✅ Cari data kitab dari bibleData (bukan fetch file terpisah)
+    const bookData = bibleData.find(b => b.id === bookId);
+    
+    if (!bookData) {
+        console.error('❌ Kitab tidak ditemukan:', bookId);
+        alert('Kitab tidak ditemukan: ' + bookId);
+        return;
     }
-  }
-  
-  updateFloatingNav();
-  showView('view-chapters');
-  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
-      }
-      
+
+    // Simpan state kitab yang sedang dibuka
+    currentBook = {
+        id: bookId,
+        name: bookName,
+        name_tp: bookData.name_tp,
+        chapters: totalChapters,
+        data: bookData  // ✅ Simpan seluruh data kitab
+    };
+    currentChapter = 1;
+
+    // Tampilkan tombol back
+    const backBtn = document.getElementById('back-btn');
+    if (backBtn) backBtn.style.display = 'block';
+
+    // Generate daftar pasal
+    const grid = document.getElementById('chapter-grid');
+    if (grid) {
+        grid.innerHTML = '';
+        for (let i = 1; i <= totalChapters; i++) {
+            grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
+        }
+    }
+
+    // Update floating nav & pindah ke halaman daftar pasal
+    updateFloatingNav();
+    showView('view-chapters');
+    
+    console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
+}
+
+
 function openBookPicker() {
-  const modal = document.getElementById('book-picker-modal');
-  if (!modal) {
-    console.error('❌ Modal book-picker tidak ditemukan!');
-    return;
-  }
-  
-  // Reset ke mode daftar pasal (default)
-  pickerMode = 'chapters';
-  pickerSelectedBook = null;
-  
-  // Update judul modal
-  const titleEl = document.getElementById('picker-modal-title');
-  if (titleEl) {
-    const bookDisplayName = currentBook ? currentBook.name : 'Alkitab';
-    titleEl.innerText = `Pilih Pasal - ${bookDisplayName}`;
-  }
-  
-  // Update nama kitab di bar
-  updatePickerBookName();
-  
-  // Render daftar pasal
-  renderPickerChapters();
-  
-  modal.classList.add('show');
-      }
+    const modal = document.getElementById('book-picker-modal');
+    if (!modal) {
+        console.error('❌ Modal book-picker tidak ditemukan!');
+        return;
+    }
+    modal.classList.add('show');
+    renderPickerBooks(currentPickerTab);
+    
+    setTimeout(() => {
+        const searchInput = document.getElementById('picker-search');
+        if (searchInput) searchInput.focus();
+    }, 300);
+}
+      
 
 function closeBookPicker() {
-  document.getElementById('book-picker-modal').classList.remove('show');
+    document.getElementById('book-picker-modal').classList.remove('show');
+    document.getElementById('picker-search').value = '';
 }
 
 function switchPickerTab(tab, el) {
-  currentPickerTab = tab;
-  document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  
-  // Reset ke mode daftar kitab
-  pickerMode = 'books';
-  pickerSelectedBook = null;
-  
-  // Update judul modal
-  const titleEl = document.getElementById('picker-modal-title');
-  if (titleEl) {
-    titleEl.innerText = tab === 'old' ? 'Pilih Kitab - Perjanjian Lama' : 'Pilih Kitab - Perjanjian Baru';
-  }
-  
-  // Render daftar kitab
-  renderPickerBooks(tab);
+    currentPickerTab = tab;
+    document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderPickerBooks(tab);
 }
 
-function updatePickerBookByTab(tab) {
-  if (!bibleData || bibleData.length === 0) return;
-  
-  const targetTestament = tab === 'old' ? 'PL' : 'PB';
-  const books = bibleData.filter(b => b.testament === targetTestament);
-  
-  if (books.length === 0) return;
-  
-  // Cari kitab yang sedang dibaca, jika ada di testament ini
-  if (currentBook) {
-    const currentInTab = books.find(b => b.id === currentBook.id);
-    if (currentInTab) {
-      // Kitab sudah ada di tab ini, tidak perlu ganti
-      return;
+function renderPickerBooks(testament, filter = '') {
+    if (!bibleData) return;
+    
+    const targetTestament = testament === 'old' ? 'PL' : 'PB';
+    const books = bibleData.filter(b => b.testament === targetTestament);
+    const container = document.getElementById('picker-book-list');
+    if (!container) return;
+
+    const filteredBooks = filter
+        ? books.filter(b =>
+            b.name_id.toLowerCase().includes(filter.toLowerCase()) ||
+            (b.name_tp && b.name_tp.toLowerCase().includes(filter.toLowerCase()))
+          )
+        : books;
+
+    if (filteredBooks.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Kitab tidak ditemukan</div>';
+        return;
     }
-  }
-  
-  // Jika kitab sekarang tidak ada di tab ini, pakai kitab pertama di tab ini
-  currentBook = {
-    id: books[0].id,
-    name: books[0].name_id,
-    name_tp: books[0].name_tp,
-    chapters: books[0].chapters.length,
-    data: books[0]
-  };
-      }
 
-function updatePickerBookName() {
-  const nameEl = document.getElementById('picker-book-name');
-  if (!nameEl || !currentBook) {
-    console.error('❌ updatePickerBookName: currentBook atau nameEl tidak ada');
-    return;
-  }
-  
-  // Tampilkan nama sesuai bahasa
-  let displayName = '';
-  
-  if (currentLang === 'tp') {
-    displayName = currentBook.name_tp || currentBook.name;
-  } else if (currentLang === 'both') {
-    displayName = currentBook.name_tp 
-      ? `${currentBook.name} | ${currentBook.name_tp}`
-      : currentBook.name;
-  } else {
-    // Default: Indonesia
-    displayName = currentBook.name;
-  }
-  
-  nameEl.innerText = displayName;
-  
-  // Update tombol prev/next
-  const prevBtn = document.getElementById('picker-prev-book');
-  const nextBtn = document.getElementById('picker-next-book');
-  
-  if (prevBtn) {
-    const prevBook = getPrevBook();
-    prevBtn.disabled = !prevBook;
-  }
-  
-  if (nextBtn) {
-    const nextBook = getNextBook();
-    nextBtn.disabled = !nextBook;
-  }
-          }
+    container.innerHTML = filteredBooks.map(b => {
+        const isCurrent = currentBook && currentBook.id === b.id;
+        const displayName = b.name_tp
+            ? `${b.name_id}<br><small style="font-size:10px; opacity:0.7; font-style:italic;">${b.name_tp}</small>`
+            : b.name_id;
 
-function changeBook(delta) {
-  let newBook;
-  
-  if (delta > 0) {
-    newBook = getNextBook();
-  } else {
-    newBook = getPrevBook();
+        return `
+            <div class="book-grid-item ${isCurrent ? 'current' : ''}"
+                 onclick="selectBookFromPicker('${b.id}', '${b.name_id}', ${b.chapters.length})">
+                ${displayName}
+            </div>
+        `;
+    }).join('');
   }
-  
-  if (!newBook) {
-    showToast('Tidak ada kitab lagi');
-    return;
-  }
-  
-  // Update currentBook dengan data lengkap
-  currentBook = {
-    id: newBook.id,
-    name: newBook.name_id,
-    name_tp: newBook.name_tp,
-    chapters: newBook.chapters.length,
-    data: newBook
-  };
-  
-  currentChapter = 1;
-  
-  // Update UI
-  updatePickerBookName();
-  renderPickerChapters();
-  
-  // Update tab active sesuai testament
-  const tabs = document.querySelectorAll('.sheet-tab');
-  if (tabs.length >= 2) {
-    tabs.forEach(t => t.classList.remove('active'));
-    const targetTab = newBook.testament === 'PL' ? tabs[0] : tabs[1];
-    if (targetTab) targetTab.classList.add('active');
-    currentPickerTab = newBook.testament === 'PL' ? 'old' : 'new';
-  }
-  
-  console.log('✅ Ganti kitab ke:', currentBook.name);
+
+function filterBooks() {
+    const query = document.getElementById('picker-search').value;
+    renderPickerBooks(currentPickerTab, query);
 }
 
-
-      function renderPickerBooks(testament, filter = '') {
-  if (!bibleData || bibleData.length === 0) return;
-  
-  const targetTestament = testament === 'old' ? 'PL' : 'PB';
-  const books = bibleData.filter(b => b.testament === targetTestament);
-  const container = document.getElementById('picker-chapter-list');
-  
-  if (!container) return;
-
-  // ✅ TAMBAHKAN BARIS INI - untuk trigger CSS 2 kolom
-  container.classList.add('book-mode');
-  
-  // Filter berdasarkan pencarian
-  const filteredBooks = filter
-    ? books.filter(b =>
-        b.name_id.toLowerCase().includes(filter.toLowerCase()) ||
-        (b.name_tp && b.name_tp.toLowerCase().includes(filter.toLowerCase()))
-      )
-    : books;
-  
-  if (filteredBooks.length === 0) {
-    container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted); grid-column: 1/-1;">Kitab tidak ditemukan</div>';
-    return;
-  }
-  
-  // Render daftar kitab
-  container.innerHTML = filteredBooks.map(b => {
-    const isCurrent = currentBook && currentBook.id === b.id;
-    const displayName = b.name_tp
-      ? `${b.name_id}<br><small style="font-size:10px; opacity:0.7; font-style:italic;">${b.name_tp}</small>`
-      : b.name_id;
-    return `
-      <div class="chapter-item ${isCurrent ? 'current' : ''}"
-           onclick="selectBookFromList('${b.id}', '${b.name_id}', '${b.name_tp || ''}')">
-        ${displayName}
-      </div>
-    `;
-  }).join('');
-      }
-
-
-      function selectBookFromList(bookId, bookNameId, bookNameTp) {
-  // Cari data kitab
-  const bookData = bibleData.find(b => b.id === bookId);
-  if (!bookData) {
-    console.error('❌ Kitab tidak ditemukan:', bookId);
-    return;
-  }
-  
-  // Update kitab yang dipilih
-  pickerSelectedBook = {
-    id: bookId,
-    name: bookNameId,
-    name_tp: bookNameTp,
-    chapters: bookData.chapters.length,
-    data: bookData
-  };
-  
-  // Ganti mode ke daftar pasal
-  pickerMode = 'chapters';
-  
-  // Update judul modal
-  const titleEl = document.getElementById('picker-modal-title');
-  if (titleEl) {
-    const displayName = currentLang === 'tp' && bookNameTp ? bookNameTp : bookNameId;
-    titleEl.innerText = `Pilih Pasal - ${displayName}`;
-  }
-  
-  // Update nama kitab di bar
-  updatePickerBookName();
-  
-  // Render daftar pasal
-  renderPickerChapters();
-  }
-      
-
-function renderPickerChapters() {
-  if (!currentBook || !currentBook.data) return;
-  
-  const container = document.getElementById('picker-chapter-list');
-  if (!container) return;
-
-  // ✅ TAMBAHKAN BARIS INI - hapus class book-mode
-  container.classList.remove('book-mode');
-  
-  
-  const totalChapters = currentBook.data.chapters.length;
-  
-  container.innerHTML = '';
-  for (let i = 1; i <= totalChapters; i++) {
-    const isCurrent = (currentChapter === i);
-    container.innerHTML += `
-      <div class="chapter-item ${isCurrent ? 'current' : ''}" 
-           onclick="selectChapterFromPicker(${i})">
-        ${i}
-      </div>
-    `;
-  }
+function selectBookFromPicker(bookId, bookName, totalChapters) {
+    // 1. Tutup modal picker
+    closeBookPicker();
+    
+    // 2. Buka kitab (langsung tampilkan daftar pasal, tanpa await)
+    openBook(bookId, bookName, totalChapters);
 }
 
-function selectChapterFromPicker(chapterNum) {
-  // Jika ada kitab yang dipilih dari daftar, update currentBook
-  if (pickerSelectedBook) {
-    currentBook = pickerSelectedBook;
-    pickerSelectedBook = null;
-  }
-  
-  // Tutup modal
-  closeBookPicker();
-  
-  // Buka pasal yang dipilih
-  openChapter(chapterNum);
-  
-  // Update floating nav
-  updateFloatingNav();
-      }
-
+// Tutup modal saat klik di luar sheet
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('book-picker-modal');
+    if (e.target === modal) {
+        closeBookPicker();
+    }
+});
 
 // ============ AUDIO CHAPTER ============
 async function playChapterAudio() {
@@ -3159,12 +2160,6 @@ async function playChapterAudio() {
         bibleData = await resBible.json();
         console.log('✅ Alkitab dimuat:', bibleData.length, 'kitab');
 
-// ✅ TAMBAHKAN 3 BARIS INI - Set booksData dari bibleData
-booksData = {
-  old_testament: bibleData.filter(b => b.testament === 'PL'),
-  new_testament: bibleData.filter(b => b.testament === 'PB')
-};
-      
         // 3. Load Database Perikop (FILE TERPISAH)
         console.log('📑 Memuat Data Perikop...');
         let pericopeData = {}; 
@@ -3187,9 +2182,6 @@ booksData = {
         renderBooks('old');
         renderBeranda();
         setupContextMenu();
-
-      // ✅ TAMBAHKAN BARIS INI
-    updateTotalBooksLabel();
         
         console.log('✅ Aplikasi siap digunakan!');
         
@@ -4444,48 +3436,19 @@ function navTo(viewId, el) {
             setTimeout(() => toast.classList.remove('show'), 2000);
         }
 
-
-        // ============ HEADING SCALE ============
-let headingScale = parseFloat(localStorage.getItem('headingScale') || '1');
-
-function changeHeadingScale(delta) {
-  headingScale = Math.max(0.8, Math.min(1.6, +(headingScale + delta).toFixed(1)));
-  document.documentElement.style.setProperty('--heading-scale', headingScale);
-  const label = document.getElementById('heading-scale-label');
-  if (label) label.innerText = headingScale.toFixed(1) + 'x';
-  localStorage.setItem('headingScale', headingScale);
-  // Re-render jika sedang di halaman baca
-  if (currentChapterData) renderVerses(currentChapterData);
-      }
-
-// Panggil di init() - tambahkan setelah apply --font-size:
-document.documentElement.style.setProperty('--heading-scale', headingScale);
-const headingLabel = document.getElementById('heading-scale-label');
-if (headingLabel) headingLabel.innerText = headingScale.toFixed(1) + 'x';
-      
-
 // ============= membersihkan chace / sampah riwayat ======= 
       function clearChapterCache() {
     chapterCache = {};
     showToast('🗑️ Cache dibersihkan');
       }
 
-      // ============ UPDATE TOTAL BOOKS LABEL ============
-function updateTotalBooksLabel() {
-  const label = document.getElementById('total-books-label');
-  if (label && bibleData) {
-    label.innerText = bibleData.length + ' kitab';
-  }
-      }
-
         // ============ START ============
         init();
     </script>
 
-    <!-- Script Console untuk Mobile (Hapus nanti kalau aplikasi sudah jadi) -->
-   <!--  <script src="//cdn.jsdelivr.net/npm/eruda"></script>
-    <script>eruda.init();</script>  -->
-
+<!-- Script Console untuk Mobile (Hapus nanti kalau aplikasi sudah jadi) -->
+<script src="//cdn.jsdelivr.net/npm/eruda"></script>
+<script>eruda.init();</script>
+    
 </body>
-
 </html>
