@@ -3073,13 +3073,12 @@ async function playChapterAudio() {
       }
       
       function quickOpen(bookId, chapter) {
-          const allBooks = [...booksData.old_testament, ...booksData.new_testament];
-          const book = allBooks.find(b => b.id === bookId);
-          if (book) {
-              openBook(bookId, book.name_id, book.chapters).then(() => {
-                  openChapter(chapter);
-              });
-          }
+  const allBooks = [...booksData.old_testament, ...booksData.new_testament];
+  const book = allBooks.find(b => b.id === bookId);
+  if (book) {
+    openBook(bookId, book.name_id, book.chapters.length);
+    setTimeout(() => openChapter(chapter), 100);
+  }
       }
 
 
@@ -3811,14 +3810,14 @@ function showToast(message) {
             `).join('');
         }
 
-        async function goToBookmark(bookId, chapter) {
-            const allBooks = [...booksData.old_testament, ...booksData.new_testament];
-            const book = allBooks.find(b => b.id === bookId);
-            if (book) {
-                await openBook(bookId, book.name_id, book.chapters);
-                await openChapter(chapter);
-            }
-        }
+        function goToBookmark(bookId, chapter) {
+  const allBooks = [...booksData.old_testament, ...booksData.new_testament];
+  const book = allBooks.find(b => b.id === bookId);
+  if (book) {
+    openBook(bookId, book.name_id, book.chapters.length);
+    setTimeout(() => openChapter(chapter), 100);
+  }
+      }
 
         // ============ NOTES ============
         let currentNoteRef = null;
