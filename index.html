@@ -2631,10 +2631,15 @@ function openBookPicker() {
     return;
   }
   
+  // Reset ke mode daftar pasal (default)
+  pickerMode = 'chapters';
+  pickerSelectedBook = null;
+  
   // Update judul modal
   const titleEl = document.getElementById('picker-modal-title');
   if (titleEl) {
-    titleEl.innerText = currentBook ? `Pilih Pasal - ${currentBook.name}` : 'Pilih Pasal';
+    const bookDisplayName = currentBook ? currentBook.name : 'Alkitab';
+    titleEl.innerText = `Pilih Pasal - ${bookDisplayName}`;
   }
   
   // Update nama kitab di bar
@@ -2644,7 +2649,7 @@ function openBookPicker() {
   renderPickerChapters();
   
   modal.classList.add('show');
-}
+      }
 
 function closeBookPicker() {
   document.getElementById('book-picker-modal').classList.remove('show');
@@ -2655,11 +2660,18 @@ function switchPickerTab(tab, el) {
   document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
   
-  // Update nama kitab sesuai testament
-  updatePickerBookByTab(tab);
+  // Reset ke mode daftar kitab
+  pickerMode = 'books';
+  pickerSelectedBook = null;
   
-  // Render daftar pasal
-  renderPickerChapters();
+  // Update judul modal
+  const titleEl = document.getElementById('picker-modal-title');
+  if (titleEl) {
+    titleEl.innerText = tab === 'old' ? 'Pilih Kitab - Perjanjian Lama' : 'Pilih Kitab - Perjanjian Baru';
+  }
+  
+  // Render daftar kitab
+  renderPickerBooks(tab);
 }
 
 function updatePickerBookByTab(tab) {
@@ -2767,6 +2779,80 @@ function changeBook(delta) {
   
   console.log('✅ Ganti kitab ke:', currentBook.name);
 }
+
+
+      function renderPickerBooks(testament, filter = '') {
+  if (!bibleData || bibleData.length === 0) return;
+  
+  const targetTestament = testament === 'old' ? 'PL' : 'PB';
+  const books = bibleData.filter(b => b.testament === targetTestament);
+  const container = document.getElementById('picker-chapter-list');
+  
+  if (!container) return;
+  
+  // Filter berdasarkan pencarian
+  const filteredBooks = filter
+    ? books.filter(b =>
+        b.name_id.toLowerCase().includes(filter.toLowerCase()) ||
+        (b.name_tp && b.name_tp.toLowerCase().includes(filter.toLowerCase()))
+      )
+    : books;
+  
+  if (filteredBooks.length === 0) {
+    container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted); grid-column: 1/-1;">Kitab tidak ditemukan</div>';
+    return;
+  }
+  
+  // Render daftar kitab
+  container.innerHTML = filteredBooks.map(b => {
+    const isCurrent = currentBook && currentBook.id === b.id;
+    const displayName = b.name_tp
+      ? `${b.name_id}<br><small style="font-size:10px; opacity:0.7; font-style:italic;">${b.name_tp}</small>`
+      : b.name_id;
+    return `
+      <div class="chapter-item ${isCurrent ? 'current' : ''}"
+           onclick="selectBookFromList('${b.id}', '${b.name_id}', '${b.name_tp || ''}')">
+        ${displayName}
+      </div>
+    `;
+  }).join('');
+      }
+
+
+      function selectBookFromList(bookId, bookNameId, bookNameTp) {
+  // Cari data kitab
+  const bookData = bibleData.find(b => b.id === bookId);
+  if (!bookData) {
+    console.error('❌ Kitab tidak ditemukan:', bookId);
+    return;
+  }
+  
+  // Update kitab yang dipilih
+  pickerSelectedBook = {
+    id: bookId,
+    name: bookNameId,
+    name_tp: bookNameTp,
+    chapters: bookData.chapters.length,
+    data: bookData
+  };
+  
+  // Ganti mode ke daftar pasal
+  pickerMode = 'chapters';
+  
+  // Update judul modal
+  const titleEl = document.getElementById('picker-modal-title');
+  if (titleEl) {
+    const displayName = currentLang === 'tp' && bookNameTp ? bookNameTp : bookNameId;
+    titleEl.innerText = `Pilih Pasal - ${displayName}`;
+  }
+  
+  // Update nama kitab di bar
+  updatePickerBookName();
+  
+  // Render daftar pasal
+  renderPickerChapters();
+  }
+      
 
 function renderPickerChapters() {
   if (!currentBook || !currentBook.data) return;
