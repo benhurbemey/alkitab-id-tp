@@ -3120,6 +3120,12 @@ async function playChapterAudio() {
         bibleData = await resBible.json();
         console.log('✅ Alkitab dimuat:', bibleData.length, 'kitab');
 
+// ✅ TAMBAHKAN 3 BARIS INI - Set booksData dari bibleData
+booksData = {
+  old_testament: bibleData.filter(b => b.testament === 'PL'),
+  new_testament: bibleData.filter(b => b.testament === 'PB')
+};
+      
         // 3. Load Database Perikop (FILE TERPISAH)
         console.log('📑 Memuat Data Perikop...');
         let pericopeData = {}; 
@@ -4426,8 +4432,8 @@ if (headingLabel) headingLabel.innerText = headingScale.toFixed(1) + 'x';
     </script>
 
     <!-- Script Console untuk Mobile (Hapus nanti kalau aplikasi sudah jadi) -->
-    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
-    <script>eruda.init();</script>
+   <!--  <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script>  -->
 
 </body>
 
