@@ -4266,28 +4266,28 @@ async function doSearch() {
 
       // ============ TOGGLE SEARCH ============
       function toggleSearch() {
-          const currentView = document.querySelector('.view.active');
-          const currentViewId = currentView ? currentView.id : 'view-home';
-          
-          if (currentViewId === 'view-search') {
-              showView(previousViewBeforeSearch);
-          } else {
-              previousViewBeforeSearch = currentViewId;
-              showView('view-search');
-            }
+  const currentView = document.querySelector('.view.active');
+  const currentViewId = currentView ? currentView.id : 'view-home';
+  
+  if (currentViewId === 'view-search') {
+    showView(previousViewBeforeSearch || 'view-home');
+  } else {
+    previousViewBeforeSearch = currentViewId;
+    showView('view-search');
+  }
       }
 
       // ============ TOGGLE SETTINGS ============
         function toggleSettings() {
-            const currentView = document.querySelector('.view.active');
-            const currentViewId = currentView ? currentView.id : 'view-home';
-            
-            if (currentViewId === 'view-settings') {
-                showView(previousViewBeforeSettings);
-            } else {
-                previousViewBeforeSettings = currentViewId;
-                showView('view-settings');
-            }
+  const currentView = document.querySelector('.view.active');
+  const currentViewId = currentView ? currentView.id : 'view-home';
+  
+  if (currentViewId === 'view-settings') {
+    showView(previousViewBeforeSettings || 'view-home');
+  } else {
+    previousViewBeforeSettings = currentViewId;
+    showView('view-settings');
+  }
       }
 
       // Variabel untuk menyimpan riwayat halaman sebelum klik bottom nav
@@ -4297,22 +4297,20 @@ async function doSearch() {
     let previousViewBeforeNav = 'view-beranda';
 
 function navTo(viewId, el) {
-    const currentView = document.querySelector('.view.active');
-    const currentViewId = currentView ? currentView.id : 'view-beranda';
-
-    if (currentViewId === viewId) {
-        showView(previousViewBeforeNav);
-    } else {
-        previousViewBeforeNav = currentViewId;
-        
-        if (viewId === 'view-home') {
-            currentBook = null;
-            currentChapter = 1;
-            currentChapterData = null;
-        }
-        
-        showView(viewId);
+  const currentView = document.querySelector('.view.active');
+  const currentViewId = currentView ? currentView.id : 'view-beranda';
+  
+  if (currentViewId === viewId) {
+    // Klik tombol yang sama → kembali ke beranda
+    showView('view-beranda');
+  } else {
+    if (viewId === 'view-home') {
+      currentBook = null;
+      currentChapter = 1;
+      currentChapterData = null;
     }
+    showView(viewId);
+  }
       }
 
 
