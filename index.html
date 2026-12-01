@@ -2632,39 +2632,6 @@ let currentPickerTab = 'old';
 let pickerMode = 'chapters'; // 'chapters' atau 'books'
 let pickerSelectedBook = null; // Kitab yang dipilih dari daftar
 
-function openBook(bookId, bookName, totalChapters) {
-  const bookData = bibleData.find(b => b.id === bookId);
-  if (!bookData) {
-    console.error('❌ Kitab tidak ditemukan:', bookId);
-    alert('Kitab tidak ditemukan: ' + bookId);
-    return;
-  }
-  
-  currentBook = {
-    id: bookId,
-    name: bookName,
-    name_tp: bookData.name_tp,
-    chapters: totalChapters,
-    data: bookData
-  };
-  currentChapter = 1;
-  
-  const backBtn = document.getElementById('back-btn');
-  if (backBtn) backBtn.style.display = 'block';
-  
-  const grid = document.getElementById('chapter-grid');
-  if (grid) {
-    grid.innerHTML = '';
-    for (let i = 1; i <= totalChapters; i++) {
-      grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
-    }
-  }
-  
-  updateFloatingNav();
-  showView('view-chapters');
-  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
-      }
-      
 function openBookPicker() {
   const modal = document.getElementById('book-picker-modal');
   if (!modal) {
@@ -2690,7 +2657,7 @@ function openBookPicker() {
   renderPickerChapters();
   
   modal.classList.add('show');
-      }
+}
 
 function closeBookPicker() {
   document.getElementById('book-picker-modal').classList.remove('show');
@@ -2727,7 +2694,6 @@ function updatePickerBookByTab(tab) {
   if (currentBook) {
     const currentInTab = books.find(b => b.id === currentBook.id);
     if (currentInTab) {
-      // Kitab sudah ada di tab ini, tidak perlu ganti
       return;
     }
   }
@@ -2740,7 +2706,7 @@ function updatePickerBookByTab(tab) {
     chapters: books[0].chapters.length,
     data: books[0]
   };
-      }
+}
 
 function updatePickerBookName() {
   const nameEl = document.getElementById('picker-book-name');
@@ -2778,7 +2744,7 @@ function updatePickerBookName() {
     const nextBook = getNextBook();
     nextBtn.disabled = !nextBook;
   }
-          }
+}
 
 function changeBook(delta) {
   let newBook;
@@ -2821,8 +2787,7 @@ function changeBook(delta) {
   console.log('✅ Ganti kitab ke:', currentBook.name);
 }
 
-
-      function renderPickerBooks(testament, filter = '') {
+function renderPickerBooks(testament, filter = '') {
   if (!bibleData || bibleData.length === 0) return;
   
   const targetTestament = testament === 'old' ? 'PL' : 'PB';
@@ -2830,8 +2795,8 @@ function changeBook(delta) {
   const container = document.getElementById('picker-chapter-list');
   
   if (!container) return;
-
-  // ✅ TAMBAHKAN BARIS INI - untuk trigger CSS 2 kolom
+  
+  // Tambahkan class book-mode untuk CSS 2 kolom
   container.classList.add('book-mode');
   
   // Filter berdasarkan pencarian
@@ -2851,7 +2816,7 @@ function changeBook(delta) {
   container.innerHTML = filteredBooks.map(b => {
     const isCurrent = currentBook && currentBook.id === b.id;
     const displayName = b.name_tp
-      ? `${b.name_id}<br><small style="font-size:10px; opacity:0.7; font-style:italic;">${b.name_tp}</small>`
+      ? `${b.name_id}<br><small>${b.name_tp}</small>`
       : b.name_id;
     return `
       <div class="chapter-item ${isCurrent ? 'current' : ''}"
@@ -2860,10 +2825,9 @@ function changeBook(delta) {
       </div>
     `;
   }).join('');
-      }
+}
 
-
-      function selectBookFromList(bookId, bookNameId, bookNameTp) {
+function selectBookFromList(bookId, bookNameId, bookNameTp) {
   // Cari data kitab
   const bookData = bibleData.find(b => b.id === bookId);
   if (!bookData) {
@@ -2895,24 +2859,24 @@ function changeBook(delta) {
   
   // Render daftar pasal
   renderPickerChapters();
-  }
-      
+}
 
 function renderPickerChapters() {
-  if (!currentBook || !currentBook.data) return;
+  // Jika tidak ada kitab yang dipilih, gunakan currentBook
+  const bookToRender = pickerSelectedBook || currentBook;
+  if (!bookToRender || !bookToRender.data) return;
   
   const container = document.getElementById('picker-chapter-list');
   if (!container) return;
-
-  // ✅ TAMBAHKAN BARIS INI - hapus class book-mode
+  
+  // Hapus class book-mode
   container.classList.remove('book-mode');
   
-  
-  const totalChapters = currentBook.data.chapters.length;
+  const totalChapters = bookToRender.data.chapters.length;
   
   container.innerHTML = '';
   for (let i = 1; i <= totalChapters; i++) {
-    const isCurrent = (currentChapter === i);
+    const isCurrent = (currentBook && currentBook.id === bookToRender.id && currentChapter === i);
     container.innerHTML += `
       <div class="chapter-item ${isCurrent ? 'current' : ''}" 
            onclick="selectChapterFromPicker(${i})">
@@ -2937,8 +2901,18 @@ function selectChapterFromPicker(chapterNum) {
   
   // Update floating nav
   updateFloatingNav();
-      }
+}
 
+// Tutup modal saat klik di luar sheet
+document.addEventListener('click', (e) => {
+  const modal = document.getElementById('book-picker-modal');
+  if (e.target === modal) {
+    closeBookPicker();
+  }
+});
+
+  
+  
 
 // ============ AUDIO CHAPTER ============
 async function playChapterAudio() {
