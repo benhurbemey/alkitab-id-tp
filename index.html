@@ -1950,6 +1950,39 @@ if (nextBtn) {
 // ============ BOOK PICKER MODAL (DAFTAR PASAL) ============
 let currentPickerTab = 'old';
 
+function openBook(bookId, bookName, totalChapters) {
+  const bookData = bibleData.find(b => b.id === bookId);
+  if (!bookData) {
+    console.error('❌ Kitab tidak ditemukan:', bookId);
+    alert('Kitab tidak ditemukan: ' + bookId);
+    return;
+  }
+  
+  currentBook = {
+    id: bookId,
+    name: bookName,
+    name_tp: bookData.name_tp,
+    chapters: totalChapters,
+    data: bookData
+  };
+  currentChapter = 1;
+  
+  const backBtn = document.getElementById('back-btn');
+  if (backBtn) backBtn.style.display = 'block';
+  
+  const grid = document.getElementById('chapter-grid');
+  if (grid) {
+    grid.innerHTML = '';
+    for (let i = 1; i <= totalChapters; i++) {
+      grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
+    }
+  }
+  
+  updateFloatingNav();
+  showView('view-chapters');
+  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
+      }
+      
 function openBookPicker() {
   const modal = document.getElementById('book-picker-modal');
   if (!modal) {
