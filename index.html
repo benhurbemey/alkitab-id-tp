@@ -2157,6 +2157,30 @@
     .mid-theme.mode-tp .mid-theme-title-id {
       display: none;
     }
+
+/* ✅ PAKSA grid daftar kitab jadi 2 kolom di dalam modal picker */
+#picker-chapter-list {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+
+/* ✅ Saat mode daftar kitab, item-nya lebih tinggi & ada nama TP */
+#picker-chapter-list.book-mode .chapter-item {
+  padding: 16px 10px !important;
+  min-height: 80px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#picker-chapter-list.book-mode .chapter-item small {
+  font-size: 11px !important;
+  opacity: 0.7 !important;
+  font-style: italic !important;
+  margin-top: 4px !important;
+}
+    
   </style>
 </head>
 
@@ -2789,6 +2813,9 @@ function changeBook(delta) {
   const container = document.getElementById('picker-chapter-list');
   
   if (!container) return;
+
+  // ✅ TAMBAHKAN BARIS INI - untuk trigger CSS 2 kolom
+  container.classList.add('book-mode');
   
   // Filter berdasarkan pencarian
   const filteredBooks = filter
@@ -2859,6 +2886,10 @@ function renderPickerChapters() {
   
   const container = document.getElementById('picker-chapter-list');
   if (!container) return;
+
+  // ✅ TAMBAHKAN BARIS INI - hapus class book-mode
+  container.classList.remove('book-mode');
+  
   
   const totalChapters = currentBook.data.chapters.length;
   
