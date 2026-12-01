@@ -952,7 +952,7 @@
     }
 
 
-    /* ===== BOOK PICKER MODAL (DAFTAR PASAL) ===== */
+    /* ===== BOOK PICKER MODAL (DAFTAR PASAL) ==== */
     /* Bar nama kitab + tombol prev/next */
     .book-selector-row {
       display: flex;
@@ -1004,11 +1004,11 @@
       white-space: nowrap;
     }
 
-    /* Grid pasal di dalam picker - 2 KOLOM */
+    /* Grid pasal di dalam picker */
     #picker-chapter-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 10px !important;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
       padding-bottom: 20px;
     }
 
@@ -1038,24 +1038,6 @@
     #picker-chapter-list .chapter-item:hover {
       background: var(--border);
     }
-
-    /* Saat mode daftar kitab, item-nya lebih tinggi & ada nama TP */
-    #picker-chapter-list.book-mode .chapter-item {
-      padding: 16px 10px !important;
-      min-height: 80px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-
-    #picker-chapter-list.book-mode .chapter-item small {
-      font-size: 11px !important;
-      opacity: 0.7 !important;
-      font-style: italic !important;
-      margin-top: 4px !important;
-    }
-
 
     /* ============ VERSES ============ */
     /* ============ VERSES ============ */
@@ -2349,7 +2331,7 @@
         </div>
 
         <!-- Daftar Pasal -->
-        <div id="picker-chapter-list"></div>
+        <div class="chapter-grid" id="picker-chapter-list"></div>
       </div>
     </div>
 
@@ -2632,6 +2614,39 @@ let currentPickerTab = 'old';
 let pickerMode = 'chapters'; // 'chapters' atau 'books'
 let pickerSelectedBook = null; // Kitab yang dipilih dari daftar
 
+function openBook(bookId, bookName, totalChapters) {
+  const bookData = bibleData.find(b => b.id === bookId);
+  if (!bookData) {
+    console.error('❌ Kitab tidak ditemukan:', bookId);
+    alert('Kitab tidak ditemukan: ' + bookId);
+    return;
+  }
+  
+  currentBook = {
+    id: bookId,
+    name: bookName,
+    name_tp: bookData.name_tp,
+    chapters: totalChapters,
+    data: bookData
+  };
+  currentChapter = 1;
+  
+  const backBtn = document.getElementById('back-btn');
+  if (backBtn) backBtn.style.display = 'block';
+  
+  const grid = document.getElementById('chapter-grid');
+  if (grid) {
+    grid.innerHTML = '';
+    for (let i = 1; i <= totalChapters; i++) {
+      grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
+    }
+  }
+  
+  updateFloatingNav();
+  showView('view-chapters');
+  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
+      }
+      
 function openBookPicker() {
   const modal = document.getElementById('book-picker-modal');
   if (!modal) {
@@ -2657,7 +2672,7 @@ function openBookPicker() {
   renderPickerChapters();
   
   modal.classList.add('show');
-}
+      }
 
 function closeBookPicker() {
   document.getElementById('book-picker-modal').classList.remove('show');
@@ -2694,6 +2709,7 @@ function updatePickerBookByTab(tab) {
   if (currentBook) {
     const currentInTab = books.find(b => b.id === currentBook.id);
     if (currentInTab) {
+      // Kitab sudah ada di tab ini, tidak perlu ganti
       return;
     }
   }
@@ -2706,7 +2722,7 @@ function updatePickerBookByTab(tab) {
     chapters: books[0].chapters.length,
     data: books[0]
   };
-}
+      }
 
 function updatePickerBookName() {
   const nameEl = document.getElementById('picker-book-name');
@@ -2744,7 +2760,7 @@ function updatePickerBookName() {
     const nextBook = getNextBook();
     nextBtn.disabled = !nextBook;
   }
-}
+          }
 
 function changeBook(delta) {
   let newBook;
@@ -2787,7 +2803,8 @@ function changeBook(delta) {
   console.log('✅ Ganti kitab ke:', currentBook.name);
 }
 
-function renderPickerBooks(testament, filter = '') {
+
+      function renderPickerBooks(testament, filter = '') {
   if (!bibleData || bibleData.length === 0) return;
   
   const targetTestament = testament === 'old' ? 'PL' : 'PB';
@@ -2795,8 +2812,8 @@ function renderPickerBooks(testament, filter = '') {
   const container = document.getElementById('picker-chapter-list');
   
   if (!container) return;
-  
-  // Tambahkan class book-mode untuk CSS 2 kolom
+
+  // ✅ TAMBAHKAN BARIS INI - untuk trigger CSS 2 kolom
   container.classList.add('book-mode');
   
   // Filter berdasarkan pencarian
@@ -2816,7 +2833,7 @@ function renderPickerBooks(testament, filter = '') {
   container.innerHTML = filteredBooks.map(b => {
     const isCurrent = currentBook && currentBook.id === b.id;
     const displayName = b.name_tp
-      ? `${b.name_id}<br><small>${b.name_tp}</small>`
+      ? `${b.name_id}<br><small style="font-size:10px; opacity:0.7; font-style:italic;">${b.name_tp}</small>`
       : b.name_id;
     return `
       <div class="chapter-item ${isCurrent ? 'current' : ''}"
@@ -2825,9 +2842,10 @@ function renderPickerBooks(testament, filter = '') {
       </div>
     `;
   }).join('');
-}
+      }
 
-function selectBookFromList(bookId, bookNameId, bookNameTp) {
+
+      function selectBookFromList(bookId, bookNameId, bookNameTp) {
   // Cari data kitab
   const bookData = bibleData.find(b => b.id === bookId);
   if (!bookData) {
@@ -2859,24 +2877,24 @@ function selectBookFromList(bookId, bookNameId, bookNameTp) {
   
   // Render daftar pasal
   renderPickerChapters();
-}
+  }
+      
 
 function renderPickerChapters() {
-  // Jika tidak ada kitab yang dipilih, gunakan currentBook
-  const bookToRender = pickerSelectedBook || currentBook;
-  if (!bookToRender || !bookToRender.data) return;
+  if (!currentBook || !currentBook.data) return;
   
   const container = document.getElementById('picker-chapter-list');
   if (!container) return;
-  
-  // Hapus class book-mode
+
+  // ✅ TAMBAHKAN BARIS INI - hapus class book-mode
   container.classList.remove('book-mode');
   
-  const totalChapters = bookToRender.data.chapters.length;
+  
+  const totalChapters = currentBook.data.chapters.length;
   
   container.innerHTML = '';
   for (let i = 1; i <= totalChapters; i++) {
-    const isCurrent = (currentBook && currentBook.id === bookToRender.id && currentChapter === i);
+    const isCurrent = (currentChapter === i);
     container.innerHTML += `
       <div class="chapter-item ${isCurrent ? 'current' : ''}" 
            onclick="selectChapterFromPicker(${i})">
@@ -2901,18 +2919,8 @@ function selectChapterFromPicker(chapterNum) {
   
   // Update floating nav
   updateFloatingNav();
-}
+      }
 
-// Tutup modal saat klik di luar sheet
-document.addEventListener('click', (e) => {
-  const modal = document.getElementById('book-picker-modal');
-  if (e.target === modal) {
-    closeBookPicker();
-  }
-});
-
-  
-  
 
 // ============ AUDIO CHAPTER ============
 async function playChapterAudio() {
@@ -3073,12 +3081,13 @@ async function playChapterAudio() {
       }
       
       function quickOpen(bookId, chapter) {
-  const allBooks = [...booksData.old_testament, ...booksData.new_testament];
-  const book = allBooks.find(b => b.id === bookId);
-  if (book) {
-    openBook(bookId, book.name_id, book.chapters.length);
-    setTimeout(() => openChapter(chapter), 100);
-  }
+          const allBooks = [...booksData.old_testament, ...booksData.new_testament];
+          const book = allBooks.find(b => b.id === bookId);
+          if (book) {
+              openBook(bookId, book.name_id, book.chapters).then(() => {
+                  openChapter(chapter);
+              });
+          }
       }
 
 
@@ -3110,12 +3119,6 @@ async function playChapterAudio() {
         if (!resBible.ok) throw new Error('Gagal memuat database Alkitab');
         bibleData = await resBible.json();
         console.log('✅ Alkitab dimuat:', bibleData.length, 'kitab');
-
-      // ✅ TAMBAHKAN 3 BARIS INI - Set booksData dari bibleData
-booksData = {
-  old_testament: bibleData.filter(b => b.testament === 'PL'),
-  new_testament: bibleData.filter(b => b.testament === 'PB')
-};
 
         // 3. Load Database Perikop (FILE TERPISAH)
         console.log('📑 Memuat Data Perikop...');
@@ -3810,14 +3813,14 @@ function showToast(message) {
             `).join('');
         }
 
-        function goToBookmark(bookId, chapter) {
-  const allBooks = [...booksData.old_testament, ...booksData.new_testament];
-  const book = allBooks.find(b => b.id === bookId);
-  if (book) {
-    openBook(bookId, book.name_id, book.chapters.length);
-    setTimeout(() => openChapter(chapter), 100);
-  }
-      }
+        async function goToBookmark(bookId, chapter) {
+            const allBooks = [...booksData.old_testament, ...booksData.new_testament];
+            const book = allBooks.find(b => b.id === bookId);
+            if (book) {
+                await openBook(bookId, book.name_id, book.chapters);
+                await openChapter(chapter);
+            }
+        }
 
         // ============ NOTES ============
         let currentNoteRef = null;
@@ -3965,14 +3968,14 @@ function showToast(message) {
             document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active-plan'));
         }
 
-        function markReadingDone(key, bookId, chapter) {
-  planProgress[key] = !planProgress[key];
-  localStorage.setItem('planProgress', JSON.stringify(planProgress));
-  renderPlanProgress();
-  if (planProgress[key]) {
-    goToBookmark(bookId, chapter);
-  }
-      }
+        async function markReadingDone(key, bookId, chapter) {
+            planProgress[key] = !planProgress[key];
+            localStorage.setItem('planProgress', JSON.stringify(planProgress));
+            renderPlanProgress();
+            if (planProgress[key]) {
+                await goToBookmark(bookId, chapter);
+            }
+        }
 
         // ============ SEARCH (dengan filter bahasa) ============
 let searchTimeout;
@@ -4089,26 +4092,27 @@ async function doSearch() {
     }
     
 
-function goToVerse(bookId, chapter, verseNum) {
-  const bookData = bibleData.find(b => b.id === bookId);
-  if (!bookData) return;
-  openBook(bookId, bookData.name_id, bookData.chapters.length);
-  setTimeout(() => {
+
+      async function goToVerse(bookId, chapter, verseNum) {
+    const bookData = bibleData.find(b => b.id === bookId);
+    if (!bookData) return;
+
+    // Buka kitab & pasal
+    openBook(bookId, bookData.name_id, bookData.chapters.length);
     openChapter(chapter);
+
     // Scroll otomatis ke ayat + highlight
     setTimeout(() => {
-      const targetRef = `${bookData.name_id} ${chapter}:${verseNum}`;
-      const el = document.querySelector(`.verse[data-ref="${targetRef}"]`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.style.transition = 'background 0.3s';
-        el.style.background = 'var(--accent-light)';
-        setTimeout(() => { el.style.background = ''; }, 1500);
-      }
+        const targetRef = `${bookData.name_id} ${chapter}:${verseNum}`;
+        const el = document.querySelector(`.verse[data-ref="${targetRef}"]`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.transition = 'background 0.3s';
+            el.style.background = 'var(--accent-light)';
+            setTimeout(() => { el.style.background = ''; }, 1500);
+        }
     }, 500);
-  }, 100);
-}
-      
+      }
         
 
         // ============ COPY & SHARE ============
@@ -4169,95 +4173,89 @@ function goToVerse(bookId, chapter, verseNum) {
         }
 
         // ============ VIEW MANAGEMENT ============
-         function showView(id) {
-  // ✅ PASTIKAN bottom nav & floating nav di-reset ke posisi normal
-  const bottomNav = document.querySelector('.bottom-nav');
-  const floatingNav = document.querySelector('.floating-nav');
-  
-  if (id === 'view-reading') {
-    // Di halaman baca: reset ke visible, biarkan logic scroll yang handle nanti
-    if (bottomNav) bottomNav.classList.remove('hidden');
-    if (floatingNav) floatingNav.classList.remove('at-bottom');
-    isBottomNavHidden = false;
-  } else {
-    // ✅ DI SEMUA HALAMAN LAIN: PASTIKAN bottom nav SELALU VISIBLE
-    if (bottomNav) bottomNav.classList.remove('hidden');
-    if (floatingNav) floatingNav.classList.remove('at-bottom');
-    isBottomNavHidden = false;
-  }
-  
-  // Sembunyikan semua view, tampilkan yang diminta
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  
-  const isMain = ['view-home', 'view-search', 'view-bookmarks', 'view-notes', 'view-plan', 'view-settings', 'view-beranda'].includes(id);
-  const isReading = (id === 'view-reading');
-  const isChapters = (id === 'view-chapters');
-  
-  // Update back button
-  document.getElementById('back-btn').style.display = isMain ? 'none' : 'block';
-  
-  // Update title & konten
-  if (id === 'view-home') {
-    document.getElementById('app-title').innerText = 'Alkitab';
-    if (showDailyVerse) renderDailyVerse();
-  }
-  else if (id === 'view-search') {
-    document.getElementById('app-title').innerText = 'Pencarian';
-  }
-  else if (id === 'view-bookmarks') {
-    document.getElementById('app-title').innerText = 'Markah';
-    renderBookmarks();
-  }
-  else if (id === 'view-notes') {
-    document.getElementById('app-title').innerText = 'Catatan';
-    renderNotes();
-  }
-  else if (id === 'view-plan') {
-    document.getElementById('app-title').innerText = 'Rencana Baca';
-    renderPlanProgress();
-  }
-  else if (id === 'view-settings') {
-    document.getElementById('app-title').innerText = 'Setelan';
-  }
-  else if (id === 'view-chapters') {
-    if (currentBook) {
-      document.getElementById('app-title').innerText = currentBook.name;
+        function showView(id) {
+        // Kembalikan floating bar ke posisi normal saat pindah view
+            const floatingNav = document.querySelector('.floating-nav');
+            if (floatingNav) {
+                floatingNav.classList.remove('at-bottom');
+            }
+        // Pastikan bottom nav muncul saat pindah view
+            const bottomNav = document.querySelector('.bottom-nav');
+            if (bottomNav && isBottomNavHidden) {
+                bottomNav.classList.remove('hidden');
+                isBottomNavHidden = false;
+              }
+          
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        
+            const isMain = ['view-home', 'view-search', 'view-bookmarks', 'view-notes', 'view-plan', 'view-settings'].includes(id);
+            const isReading = (id === 'view-reading');
+            const isChapters = (id === 'view-chapters');
+            
+            // Update back button
+            document.getElementById('back-btn').style.display = isMain ? 'none' : 'block';
+        
+            // Update title & konten
+            if (id === 'view-home') {
+                document.getElementById('app-title').innerText = 'Alkitab';
+                if (showDailyVerse) renderDailyVerse();
+            }
+            else if (id === 'view-search') {
+                document.getElementById('app-title').innerText = 'Pencarian';
+            }
+            else if (id === 'view-bookmarks') {
+                document.getElementById('app-title').innerText = 'Markah';
+                renderBookmarks();
+            }
+            else if (id === 'view-notes') {
+                document.getElementById('app-title').innerText = 'Catatan';
+                renderNotes();
+            }
+            else if (id === 'view-plan') {
+                document.getElementById('app-title').innerText = 'Rencana Baca';
+                renderPlanProgress();
+            }
+            else if (id === 'view-settings') {
+                document.getElementById('app-title').innerText = 'Setelan';
+            }
+            else if (id === 'view-chapters') {
+                if (currentBook) {
+                    document.getElementById('app-title').innerText = currentBook.name;
+                }
+            }
+            else if (id === 'view-reading') {
+                if (currentBook) {
+                    document.getElementById('app-title').innerText = `${currentBook.name} ${currentChapter}`;
+                    // 🔑 KUNCI: Re-render ayat agar tidak hilang
+                    if (currentChapterData) {
+                        renderVerses(currentChapterData);
+                        updateFloatingNav();
+                    }
+                }
+            }
+            else if (id === 'view-beranda') {
+                document.getElementById('app-title').innerText = 'Beranda';
+                document.getElementById('back-btn').style.display = 'none';
+                renderBeranda();
+                    }
+
+    // Update bottom navigation
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navMap = { 
+          'view-beranda': 0, 
+          'view-home': 1, 
+          'view-plan': 2, 
+          'view-bookmarks': 3, 
+          'view-notes': 4 
+    };
+    
+    if (navMap[id] !== undefined) {
+        document.querySelectorAll('.nav-item')[navMap[id]].classList.add('active');
     }
-  }
-  else if (id === 'view-reading') {
-    if (currentBook) {
-      document.getElementById('app-title').innerText = `${currentBook.name} ${currentChapter}`;
-      if (currentChapterData) {
-        renderVerses(currentChapterData);
-        updateFloatingNav();
-      }
+    else if (isReading || isChapters) {
+        document.querySelectorAll('.nav-item')[0].classList.add('active');
     }
-  }
-  else if (id === 'view-beranda') {
-    document.getElementById('app-title').innerText = 'Beranda';
-    document.getElementById('back-btn').style.display = 'none';
-    renderBeranda();
-  }
-  
-  // Update bottom navigation active state
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  const navMap = {
-    'view-beranda': 0,
-    'view-home': 1,
-    'view-plan': 2,
-    'view-bookmarks': 3,
-    'view-notes': 4
-  };
-  if (navMap[id] !== undefined) {
-    document.querySelectorAll('.nav-item')[navMap[id]].classList.add('active');
-  }
-  else if (isReading || isChapters) {
-    document.querySelectorAll('.nav-item')[0].classList.add('active');
-  }
-  
-  // Scroll ke atas
-  window.scrollTo(0, 0);
       }
 
       // ============ TOGGLE SEARCH ============
@@ -4313,57 +4311,58 @@ function navTo(viewId, el) {
 
 
       // ============ AUTO-HIDE BOTTOM NAV (DENGAN BUFFER) ============
-     // let scrollThreshold = 100;
-     // let scrollBuffer = 20; // Buffer 20px untuk mencegah flicker
       let lastScrollY = 0;
+      let scrollThreshold = 100;
+      let scrollBuffer = 20; // Buffer 20px untuk mencegah flicker
       let isBottomNavHidden = false;
-
-function handleScrollForBottomNav() {
-  try {
-    const currentScrollY = window.scrollY;
-    const bottomNav = document.querySelector('.bottom-nav');
-    const floatingNav = document.querySelector('.floating-nav');
-    const currentView = document.querySelector('.view.active');
-    
-    // ✅ HANYA aktifkan logic hide/show di halaman baca (view-reading)
-    if (!currentView || currentView.id !== 'view-reading') {
-      // Di halaman lain (Beranda, Kitab, Rencana, dll): PASTIKAN bottom nav SELALU VISIBLE
-      if (bottomNav) bottomNav.classList.remove('hidden');
-      if (floatingNav) floatingNav.classList.remove('at-bottom');
-      isBottomNavHidden = false;
-      lastScrollY = currentScrollY;
-      return;
-    }
-    
-    // ===== LOGIC KHUSUS HALAMAN BACA (view-reading) =====
-    
-    // Scroll ke bawah & melewati threshold
-    if (currentScrollY > lastScrollY && currentScrollY > 100) {
-      if (!isBottomNavHidden) {
-        // Sembunyikan bottom nav & turunkan floating bar
-        if (bottomNav) bottomNav.classList.add('hidden');
-        if (floatingNav) floatingNav.classList.add('at-bottom');
-        isBottomNavHidden = true;
-      }
-    }
-    // Scroll ke atas
-    else if (currentScrollY < lastScrollY) {
-      if (isBottomNavHidden) {
-        // Munculkan bottom nav & kembalikan floating bar
-        if (bottomNav) bottomNav.classList.remove('hidden');
-        if (floatingNav) floatingNav.classList.remove('at-bottom');
-        isBottomNavHidden = false;
-      }
-    }
-    
-    lastScrollY = currentScrollY;
-  } catch (e) {
-    console.error('Error scroll:', e);
-  }
-}
-
-window.addEventListener('scroll', handleScrollForBottomNav, { passive: true });
       
+      function handleScrollForBottomNav() {
+          try {
+              const currentScrollY = window.scrollY;
+              const bottomNav = document.querySelector('.bottom-nav');
+              const floatingNav = document.querySelector('.floating-nav');
+              const currentView = document.querySelector('.view.active');
+              
+              // Hanya aktifkan di halaman baca
+              if (!currentView || currentView.id !== 'view-reading') {
+                  // Di halaman lain, kembalikan ke posisi normal
+                  if (isBottomNavHidden) {
+                      if (bottomNav) bottomNav.classList.remove('hidden');
+                      if (floatingNav) floatingNav.classList.remove('at-bottom');
+                      isBottomNavHidden = false;
+                  }
+                  lastScrollY = currentScrollY;
+                  return;
+            }
+            // Scroll ke bawah & melewati threshold
+              if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                  if (!isBottomNavHidden) {
+                      // Sembunyikan bottom nav
+                      if (bottomNav) bottomNav.classList.add('hidden');
+                      // Turunkan floating bar ke bawah
+                      if (floatingNav) floatingNav.classList.add('at-bottom');
+                      isBottomNavHidden = true;
+                  }
+              }
+              // Scroll ke atas
+              else if (currentScrollY < lastScrollY) {
+                  if (isBottomNavHidden) {
+                      // Munculkan bottom nav
+                      if (bottomNav) bottomNav.classList.remove('hidden');
+                      // Kembalikan floating bar ke posisi semula
+                      if (floatingNav) floatingNav.classList.remove('at-bottom');
+                      isBottomNavHidden = false;
+                  }
+              }
+              
+              lastScrollY = currentScrollY;
+          } catch (e) {
+              console.error('Error scroll:', e);
+          }
+      }
+      
+      window.addEventListener('scroll', handleScrollForBottomNav, { passive: true });
+
       
         function goBack() {
             const currentView = document.querySelector('.view.active');
@@ -4427,8 +4426,8 @@ if (headingLabel) headingLabel.innerText = headingScale.toFixed(1) + 'x';
     </script>
 
     <!-- Script Console untuk Mobile (Hapus nanti kalau aplikasi sudah jadi) -->
-    <!-- <script src="//cdn.jsdelivr.net/npm/eruda"></script>
-    <script>eruda.init();</script>  -->
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script>
 
 </body>
 
