@@ -2588,6 +2588,8 @@ if (nextBtn) {
 
 // ============ BOOK PICKER MODAL (DAFTAR PASAL) ============
 let currentPickerTab = 'old';
+let pickerMode = 'chapters'; // 'chapters' atau 'books'
+let pickerSelectedBook = null; // Kitab yang dipilih dari daftar
 
 function openBook(bookId, bookName, totalChapters) {
   const bookData = bibleData.find(b => b.id === bookId);
