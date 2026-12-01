@@ -2,7 +2,13 @@
 <html lang="id">
 
 <head>
-  <meta charset="UTF-8">
+
+<!-- Google Fonts untuk font indah -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  
+  <meta charset="UTF-8">  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alkitab ID & Tok Pisin</title>
   <style>
@@ -2396,37 +2402,38 @@
   <!-- VIEW: BERANDA (DASHBOARD) -->
   <div id="view-beranda" class="view christmas-mode">
 
-    <!-- Pesan Natal -->
-    <div class="christmas-greeting">
-      <h2>🎄 Merry Christmas! 🎄</h2>
-      <p>"Karena seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita" — Yesaya 9:5</p>
-    </div>
-
-    <!-- Ayat Harian -->
-    <div id="beranda-daily-verse"></div>
-
-    <!-- Quick Access Menu -->
-    <div class="beranda-section">
-      <h3 class="beranda-title">🎅 Akses Cepat</h3>
-      <div class="quick-grid">
-        <div class="quick-card" onclick="quickOpen('psalms', 23)">
-          <div class="quick-icon">🎵</div>
-          <div class="quick-label">Mazmur 23</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('john', 1)">
-          <div class="quick-icon">❤️</div>
-          <div class="quick-label">Yohanes 1</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('genesis', 1)">
-          <div class="quick-icon">🌅</div>
-          <div class="quick-label">Kejadian 1</div>
-        </div>
-        <div class="quick-card" onclick="quickOpen('matthew', 5)">
-          <div class="quick-icon">⛰️</div>
-          <div class="quick-label">Khotbah di Bukit</div>
-        </div>
-      </div>
-    </div>
+    <!-- Kartu Ucapan Natal & Tahun Baru -->
+<div class="christmas-greeting">
+  <div class="greeting-header">
+    <span class="tree-icon">🎄</span>
+    <h2 class="merry-title">Merry Christmas!</h2>
+    <span class="tree-icon">🎄</span>
+  </div>
+  
+  <div class="verse-box">
+    <p class="verse-text">"Karena seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita"</p>
+    <p class="verse-ref">— Yesaya 9:5</p>
+  </div>
+  
+  <div class="divider">✦ ❄ ✦</div>
+  
+  <div class="new-year-section">
+    <h3 class="happy-ny">Happy New Year 2027! 🎆</h3>
+  </div>
+  
+  <div class="personal-greeting">
+    <p class="greeting-text">
+      Saya atas nama <strong class="boss-name">Benhur Bemey</strong> mengucapkan<br>
+      <span class="wish-text">Selamat Natal 2026 & Tahun Baru 2027</span>
+    </p>
+  </div>
+  
+  <div class="greeting-footer">
+    <span>⭐</span>
+    <span>🕊️</span>
+    <span>⭐</span>
+  </div>
+</div>
 
     <!-- Statistik Bacaan -->
     <div class="beranda-section">
