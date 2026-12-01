@@ -2875,6 +2875,12 @@ function renderPickerChapters() {
 }
 
 function selectChapterFromPicker(chapterNum) {
+  // Jika ada kitab yang dipilih dari daftar, update currentBook
+  if (pickerSelectedBook) {
+    currentBook = pickerSelectedBook;
+    pickerSelectedBook = null;
+  }
+  
   // Tutup modal
   closeBookPicker();
   
@@ -2883,15 +2889,7 @@ function selectChapterFromPicker(chapterNum) {
   
   // Update floating nav
   updateFloatingNav();
-}
-
-// Tutup modal saat klik di luar sheet
-document.addEventListener('click', (e) => {
-  const modal = document.getElementById('book-picker-modal');
-  if (e.target === modal) {
-    closeBookPicker();
-  }
-});
+      }
 
 
 // ============ AUDIO CHAPTER ============
