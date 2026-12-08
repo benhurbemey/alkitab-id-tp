@@ -1128,14 +1128,17 @@
       margin-top: 6px;
     }
 
-    .pericope-crossrefs {
-      /* ✅ L5: 0.8x */
-      font-size: calc(var(--font-size) * 0.8 * var(--heading-scale));
-      font-style: italic;
-      color: var(--text-muted);
-      margin-top: 4px;
-      word-wrap: break-word;
-    }
+    .pericope-crossrefs,
+.pericope-crossrefs-id,
+.pericope-crossrefs-tp {
+  font-size: calc(var(--font-size) * 0.75 * var(--heading-scale)) !important;
+  font-style: italic !important;
+  color: var(--text-muted) !important;
+  margin-top: 4px;
+  opacity: 0.75;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+      }
 
     /* Mode ID saja */
     .pericope-header.mode-id .pericope-title-tp {
