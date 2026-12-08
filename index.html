@@ -3413,28 +3413,33 @@ function changeBook(delta) {
       
 
 function renderPickerChapters() {
-  if (!currentBook || !currentBook.data) return;
+  // ✅ FIX: Tentukan kitab mana yang mau di-render
+  // Prioritas: pickerSelectedBook (jika user baru klik dari daftar kitab)
+  // Fallback: currentBook (kitab yang sedang dibaca)
+  const bookToRender = pickerSelectedBook || currentBook;
+  
+  if (!bookToRender || !bookToRender.data) return;
   
   const container = document.getElementById('picker-chapter-list');
   if (!container) return;
-
-  // ✅ TAMBAHKAN BARIS INI - hapus class book-mode
+  
+  // Hapus class book-mode (karena ini mode pasal)
   container.classList.remove('book-mode');
   
-  
-  const totalChapters = currentBook.data.chapters.length;
+  // ✅ PAKAI bookToRender, BUKAN currentBook
+  const totalChapters = bookToRender.data.chapters.length;
   
   container.innerHTML = '';
   for (let i = 1; i <= totalChapters; i++) {
-    const isCurrent = (currentChapter === i);
+    const isCurrent = (currentBook && currentBook.id === bookToRender.id && currentChapter === i);
     container.innerHTML += `
-      <div class="chapter-item ${isCurrent ? 'current' : ''}" 
+      <div class="chapter-item ${isCurrent ? 'current' : ''}"
            onclick="selectChapterFromPicker(${i})">
         ${i}
       </div>
     `;
   }
-}
+    }
 
 function selectChapterFromPicker(chapterNum) {
   // Jika ada kitab yang dipilih dari daftar, update currentBook
