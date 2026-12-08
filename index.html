@@ -6,9 +6,9 @@
   <!-- Google Fonts untuk font indah -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!--  <link
+  <link
     href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;900&display=swap"
-    rel="stylesheet">  -->
+    rel="stylesheet">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2585,6 +2585,45 @@
         0 0 10px currentColor,
         0 0 20px currentColor;
     }
+
+
+  /* ============ PAKSA FONT NORMAL UNTUK TEKS AYAT ============ */
+.verse-id-text,
+.verse-tp-text,
+.verse-flow-text,
+.verse-text {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  text-shadow: none !important;
+}
+
+/* Khusus mode "Keduanya" - ID tetap normal, TP tetap italic tapi font normal */
+.verse-tp-text {
+  font-style: italic !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Nomor ayat (lingkaran biru) juga pakai font normal */
+.verse-number {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-style: normal !important;
+}
+
+/* Judul perikop - tetap boleh italic tapi font harus terbaca */
+.pericope-title-id,
+.pericope-title-tp,
+.verse-heading,
+.mid-theme-title-id,
+.mid-theme-title-tp,
+.pericope-theme-title {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  font-style: italic;
+  text-shadow: none !important;
+}
+
+  
   </style>
 </head>
 
