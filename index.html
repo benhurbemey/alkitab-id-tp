@@ -2597,12 +2597,14 @@
   font-weight: 400 !important;
   letter-spacing: normal !important;
   text-shadow: none !important;
+  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
 }
 
-/* Khusus mode "Keduanya" - ID tetap normal, TP tetap italic tapi font normal */
+/* Khusus mode "Keduanya" - TP tetap italic tapi font normal */
 .verse-tp-text {
   font-style: italic !important;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+  color: var(--verse-tp) !important;  /* ✅ TAMBAHKAN INI */
 }
 
 /* Nomor ayat (lingkaran biru) juga pakai font normal */
@@ -2621,6 +2623,7 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   font-style: italic;
   text-shadow: none !important;
+  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
 }
 
   
