@@ -2351,6 +2351,75 @@
       animation: glow 3s ease-in-out infinite;
     }
 
+    /* ============ FONT KHUSUS KARTU UCAPAN (TERPISAH DARI TEKS AYAT) ============ */
+.greeting-verse-text {
+  font-family: 'Dancing Script', cursive !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  margin: 0 0 10px 0 !important;
+  color: #fff !important;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5) !important;
+  font-style: italic !important;
+}
+
+.greeting-verse-ref {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #ffd700 !important;
+  margin: 0 !important;
+  font-style: italic !important;
+}
+
+/* Nama di kartu ucapan */
+.greeting-text {
+  font-family: 'Dancing Script', cursive !important;
+  font-size: 18px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.boss-name {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 28px !important;
+  color: #ffd700 !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) !important;
+  display: block !important;
+  margin: 5px 0 !important;
+}
+
+.wish-text {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #ffd700 !important;
+  display: block !important;
+  margin-top: 10px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) !important;
+}
+
+.happy-ny {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 42px !important;
+  color: #ffd700 !important;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.9) !important;
+  margin: 0 !important;
+  animation: pulse 2s ease-in-out infinite !important;
+}
+
+.merry-title {
+  font-family: 'Playfair Display', serif !important;
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  color: #ffd700 !important;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.8) !important;
+  margin: 0 !important;
+  letter-spacing: 2px !important;
+}
+
     @keyframes glow {
 
       0%,
@@ -2587,27 +2656,26 @@
     }
 
 
-  /* ============ PAKSA FONT NORMAL UNTUK TEKS AYAT ============ */
+  /* ============ PAKSA FONT NORMAL UNTUK TEKS AYAT ALKITAB ============ */
 .verse-id-text,
 .verse-tp-text,
-.verse-flow-text,
-.verse-text {
+.verse-flow-text {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: normal !important;
   text-shadow: none !important;
-  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
-  /* ✅ SAMAKAN UKURAN: pakai ukuran yang sama dengan mode single language */
-  font-size: calc(var(--font-size, 16px) + 2px) !important;
+  color: var(--text-primary) !important;
   line-height: 1.6 !important;
 }
 
 /* Khusus mode "Keduanya" - TP tetap italic tapi font normal */
 .verse-tp-text {
   font-style: italic !important;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
-  color: var(--verse-tp) !important;  /* ✅ TAMBAHKAN INI */
+  color: var(--verse-tp) !important;
+  padding-top: 8px !important;
+  margin-top: 4px !important;
+  border-top: 1px dashed var(--border) !important;
 }
 
 /* Nomor ayat (lingkaran biru) juga pakai font normal */
@@ -2626,8 +2694,8 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   font-style: italic;
   text-shadow: none !important;
-  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
-}
+  color: var(--text-primary) !important;
+        }
 
   
   </style>
@@ -2663,9 +2731,8 @@
       </div>
 
       <div class="verse-box">
-        <p class="verse-text">"Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita;<br>lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai."
-        </p>
-        <p class="verse-ref">— Yesaya 9:5-6</p>
+  <p class="greeting-verse-text">"Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai."</p>
+  <p class="greeting-verse-ref">— Yesaya 9:5-6</p>
       </div>
 
       <div class="divider">✦ ❄ ✦</div>
