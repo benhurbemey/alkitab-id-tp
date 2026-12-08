@@ -2587,7 +2587,7 @@
     }
 
 
-    /* ============ PAKSA FONT NORMAL UNTUK TEKS AYAT ============ */
+  /* ============ PAKSA FONT NORMAL UNTUK TEKS AYAT ============ */
 .verse-id-text,
 .verse-tp-text,
 .verse-flow-text,
@@ -2597,27 +2597,20 @@
   font-weight: 400 !important;
   letter-spacing: normal !important;
   text-shadow: none !important;
-  /* ✅ TAMBAHKAN WARNA EKSPLOSIT */
-  color: var(--text-primary) !important;
-  display: block !important;
-  line-height: 1.6 !important;
+  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
 }
 
-/* Khusus mode "Keduanya" - TP tetap italic dengan warna berbeda */
+/* Khusus mode "Keduanya" - TP tetap italic tapi font normal */
 .verse-tp-text {
   font-style: italic !important;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
-  color: var(--verse-tp) !important;
-  padding-top: 8px !important;
-  margin-top: 4px !important;
-  border-top: 1px dashed var(--border) !important;
+  color: var(--verse-tp) !important;  /* ✅ TAMBAHKAN INI */
 }
 
 /* Nomor ayat (lingkaran biru) juga pakai font normal */
 .verse-number {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   font-style: normal !important;
-  color: white !important;
 }
 
 /* Judul perikop - tetap boleh italic tapi font harus terbaca */
@@ -2630,9 +2623,9 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   font-style: italic;
   text-shadow: none !important;
-  color: var(--text-primary) !important;
+  color: var(--text-primary) !important;  /* ✅ TAMBAHKAN INI */
 }
-  
+
   
   </style>
 </head>
