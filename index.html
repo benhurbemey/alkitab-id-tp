@@ -4159,6 +4159,9 @@ setTimeout(initChristmasAudio, 800);
 // ✅ PASTIKAN VIEW BERANDA AKTIF
 showView('view-beranda');
 
+// ✅ PASANG PERANGKAP BACK BUTTON
+history.pushState({ trap: true }, '', location.href);
+
 console.log('✅ Aplikasi siap digunakan!');
       
     } catch (e) {
@@ -4166,6 +4169,40 @@ console.log('✅ Aplikasi siap digunakan!');
         alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
     }
         }
+
+    // ============ 📱 DOUBLE BACK TO EXIT + NAVIGASI DALAM APP ============
+let canExit = false;
+let exitTimer = null;
+
+window.addEventListener('popstate', (e) => {
+  const currentView = document.querySelector('.view.active');
+  const viewId = currentView ? currentView.id : 'view-beranda';
+  const isRoot = ['view-beranda', 'view-home'].includes(viewId);
+
+  // 1️⃣ Jika BUKAN di halaman utama → back sistem navigasi di dalam app
+  if (!isRoot) {
+    goBack();
+    history.pushState({ trap: true }, '', location.href);
+    canExit = false;
+    clearTimeout(exitTimer);
+    return;
+  }
+
+  // 2️⃣ Jika di halaman utama → double back to exit
+  if (canExit) {
+    // ✅ Back kedua → keluar
+    clearTimeout(exitTimer);
+    canExit = false;
+    history.go(-1);
+    window.close();
+  } else {
+    // ⚠️ Back pertama → tampilkan peringatan, jangan keluar
+    canExit = true;
+    showToast('⚠️ Tekan tombol back sekali lagi untuk keluar');
+    history.pushState({ trap: true }, '', location.href);
+    exitTimer = setTimeout(() => { canExit = false; }, 2500);
+  }
+});
 
         // ============ CONTEXT MENU ============
         function setupContextMenu() {
