@@ -2854,6 +2854,20 @@
 .verse, .verse-content, .verse-text, .verse-id-text, .verse-tp-text {
   touch-action: manipulation !important;
 }
+
+    /* ============ DISABLE NATIVE CONTEXT MENU DI MOBILE ============ */
+.verse {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+}
+
+.verse-content, .verse-text, .verse-id-text, .verse-tp-text, .verse-flow-text {
+  touch-action: manipulation !important;
+  -webkit-touch-callout: none !important;
+}
     
   </style>
 </head>
@@ -4177,7 +4191,7 @@ console.log('✅ Aplikasi siap digunakan!');
     }
   });
   
-  // Mobile: long press
+  // Mobile: long press (800ms)
   document.addEventListener('touchstart', (e) => {
     const verse = e.target.closest('.verse');
     if (verse) {
@@ -4190,7 +4204,7 @@ console.log('✅ Aplikasi siap digunakan!');
         isLongPress = true;
         showContextMenu(touchStartPos.x, touchStartPos.y, verse);
         if (navigator.vibrate) navigator.vibrate(50);
-      }, 700); // ✅ 700ms (optimal untuk mobile)
+      }, 800); // ✅ 800ms (bukan 500ms lagi)
     }
   }, { passive: true });
   
@@ -4206,21 +4220,18 @@ console.log('✅ Aplikasi siap digunakan!');
     }
   }, { passive: true });
   
-  document.addEventListener('touchend', (e) => {
+  document.addEventListener('touchend', () => {
     clearTimeout(longPressTimer);
-    
     const touchDuration = Date.now() - touchStartTime;
     
-    // ✅ Jika durasi < 700ms ATAU user geser jari → bukan long press
-    if (touchDuration < 700 || touchMoved) {
+    // ✅ Jika durasi < 800ms ATAU user geser jari → bukan long press
+    if (touchDuration < 800 || touchMoved) {
       isLongPress = false;
     }
     
-    // Reset flag setelah 200ms
     setTimeout(() => { isLongPress = false; }, 200);
   }, { passive: true });
   
-  // ✅ Cegah native menu muncul saat long press
   document.addEventListener('touchcancel', () => {
     clearTimeout(longPressTimer);
     isLongPress = false;
@@ -4238,7 +4249,7 @@ console.log('✅ Aplikasi siap digunakan!');
     if (isLongPress) e.preventDefault();
   });
     }
-  
+    
 
         function showContextMenu(x, y, verseEl) {
             contextTarget = verseEl.dataset.ref;
