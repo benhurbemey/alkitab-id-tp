@@ -3942,6 +3942,8 @@ function initChristmasAudio() {
       btn.classList.add('playing');
       icon.innerText = '🎵';
       showAudioToast('🎄 Musik Natal diputar');
+      // ✅ Auto-hide toast setelah 5 detik
+  setTimeout(() => hideAudioToast(), 5000);
     }).catch((error) => {
       // ❌ Autoplay diblokir browser
       console.log('🎵 Autoplay diblokir, menunggu interaksi user');
