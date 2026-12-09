@@ -2702,125 +2702,6 @@
   color: var(--text-primary) !important;
         }
 
-
-    /* ============ 🎵 TOMBOL AUDIO NATAL DI APP BAR ============ */
-.audio-bar-btn {
-  background: rgba(255, 255, 255, 0.15) !important;
-  border-radius: 50% !important;
-  width: 36px !important;
-  height: 36px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  animation: audioPulse 2s ease-in-out infinite;
-  font-size: 18px !important;
-}
-
-.audio-bar-btn.playing {
-  background: rgba(255, 215, 0, 0.3) !important;
-  animation: audioSpin 3s linear infinite, audioPulse 2s ease-in-out infinite;
-}
-
-.audio-bar-btn.muted {
-  opacity: 0.5;
-  animation: none;
-}
-
-@keyframes audioPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
-}
-
-@keyframes audioSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Slider volume (muncul saat hover/tap tombol audio) */
-.volume-popup {
-  position: absolute;
-  top: 50px;
-  left: 10px;
-  background: var(--bg-secondary);
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 4px 20px var(--shadow-strong);
-  border: 1px solid var(--border);
-  z-index: 200;
-  display: none;
-  min-width: 180px;
-}
-
-.volume-popup.show {
-  display: block;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.volume-popup-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.volume-popup-slider {
-  width: 100%;
-  height: 6px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: var(--bg-tertiary);
-  border-radius: 3px;
-  outline: none;
-}
-
-.volume-popup-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  box-shadow: 0 2px 4px var(--shadow);
-}
-
-.volume-popup-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent);
-  cursor: pointer;
-  border: none;
-}
-
-/* Toast notifikasi audio */
-.audio-toast {
-  position: fixed;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--accent);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px var(--shadow-strong);
-  z-index: 300;
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.audio-toast.show {
-  opacity: 1;
-    }
   
   </style>
 </head>
@@ -2835,36 +2716,16 @@
   </div>
 
   <!-- APP BAR -->
-<div class="app-bar">
-  <button class="icon-btn" id="back-btn" onclick="goBack()" style="display:none;">←</button>
-  
-  <!-- 🎵 TOMBOL AUDIO NATAL (KIRI ATAS) -->
-  <button class="icon-btn audio-bar-btn" id="audio-bar-btn" onclick="toggleChristmasMusic()" 
-          title="Musik Natal" style="display:none;">
-    <span id="audio-bar-icon">🎵</span>
-  </button>
-  
-  <h1 id="app-title">Alkitab</h1>
-  <button class="icon-btn" onclick="toggleSearch()">🔍</button>
-  <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
-</div>
-
-  <!-- 🎵 POPUP VOLUME -->
-<div class="volume-popup" id="volume-popup">
-  <div class="volume-popup-header">
-    <span>🔈 Volume</span>
-    <span id="volume-percent" style="margin-left:auto; color: var(--accent);">30%</span>
+  <div class="app-bar">
+    <button class="icon-btn" id="back-btn" onclick="goBack()" style="display:none;">←</button>
+    <h1 id="app-title">Alkitab</h1>
+    <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+    <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
   </div>
-  <input type="range" class="volume-popup-slider" id="volume-popup-slider" 
-         min="0" max="100" value="30" oninput="changeVolume(this.value)">
-</div>
-
-<!-- 🎵 TOAST AUDIO -->
-<div class="audio-toast" id="audio-toast"></div>
 
 
   <!-- VIEW: BERANDA (DASHBOARD) -->
-  <div id="view-beranda" class="view active">
+  <div id="view-beranda" class="view christmas-mode">
 
     <!-- Kartu Ucapan Natal & Tahun Baru -->
     <div class="christmas-greeting">
@@ -2935,7 +2796,7 @@
 
 
   <!-- VIEW: HOME -->
-  <div id="view-home" class="view">
+  <div id="view-home" class="view active">
     <div id="daily-verse-container"></div>
     <div class="tabs">
       <div class="tab active" onclick="switchTab('old', this)">Old Testament</div>
@@ -2943,7 +2804,7 @@
     </div>
 
     <div id="book-list" class="book-list"></div>
-  </>
+  </div>
 
   <!-- VIEW: CHAPTERS -->
   <div id="view-chapters" class="view">
@@ -3189,25 +3050,6 @@
     <span>🔊 Sedang memutar...</span>
     <button onclick="stopAudio()">⏹</button>
   </div>
-
-
-  <!-- 🎄 AUDIO NATAL (TERSEMBUNYI) -->
-<audio id="christmas-audio" loop preload="auto">
-  <source src="instrumen_natal.aac" type="audio/aac">
-  <source src="instrumen_natal.mp3" type="audio/mpeg">
-</audio>
-
-<!-- 🎵 TOMBOL KONTROL MUSIK NATAL (DI APP BAR) -->
-<div class="audio-controls-wrapper" id="audio-controls-wrapper" style="display:none;">
-  <button class="audio-toggle-btn" id="audio-toggle-btn" onclick="toggleChristmasMusic()" title="Play/Pause Musik Natal">
-    <span id="audio-icon">🎵</span>
-  </button>
-  <div class="volume-slider-container" id="volume-slider-container">
-    <span class="volume-icon" onclick="toggleMute()">🔈</span>
-    <input type="range" id="volume-slider" min="0" max="100" value="30" 
-           oninput="changeVolume(this.value)" class="volume-slider">
-  </div>
-</div>
 
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
@@ -3852,197 +3694,7 @@ setInterval(() => {
     createFirework();
   }
 }, 3000);
-
-
-    // ============ 🎄 MUSIK NATAL SMART AUTOPLAY ============
-let christmasMusicPlaying = false;
-let christmasMusicUnlocked = false;
-let christmasMusicAutoplayTried = false;
-
-function initChristmasAudio() {
-  const audio = document.getElementById('christmas-audio');
-  const btn = document.getElementById('audio-bar-btn');
-  const icon = document.getElementById('audio-bar-icon');
-  
-  if (!audio || !btn) return;
-  
-  // Tampilkan tombol di app bar
-  btn.style.display = 'flex';
-  
-  // Set volume default 30%
-  const savedVolume = localStorage.getItem('christmasVolume');
-  const volume = savedVolume ? parseInt(savedVolume) : 30;
-  audio.volume = volume / 100;
-  
-  // Update slider
-  const slider = document.getElementById('volume-popup-slider');
-  const percent = document.getElementById('volume-percent');
-  if (slider) slider.value = volume;
-  if (percent) percent.innerText = volume + '%';
-  
-  // Coba autoplay
-  const playPromise = audio.play();
-  
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      // ✅ Autoplay berhasil!
-      christmasMusicPlaying = true;
-      christmasMusicUnlocked = true;
-      btn.classList.add('playing');
-      icon.innerText = '🎵';
-      showAudioToast('🎄 Musik Natal diputar');
-    }).catch((error) => {
-      // ❌ Autoplay diblokir browser
-      console.log('🎵 Autoplay diblokir, menunggu interaksi user');
-      btn.classList.add('muted');
-      icon.innerText = '🔇';
-      showAudioToast('🎵 Klik untuk memutar musik Natal');
-    });
-  }
-  
-  // Listener: saat user klik di mana saja, coba play
-  const unlockOnInteraction = () => {
-    if (!christmasMusicUnlocked) {
-      audio.play().then(() => {
-        christmasMusicPlaying = true;
-        christmasMusicUnlocked = true;
-        btn.classList.remove('muted');
-        btn.classList.add('playing');
-        icon.innerText = '🎵';
-        hideAudioToast();
-      }).catch(e => console.log('Masih belum bisa play:', e));
-    }
-    // Hapus listener setelah berhasil
-    if (christmasMusicUnlocked) {
-      document.removeEventListener('click', unlockOnInteraction);
-      document.removeEventListener('touchstart', unlockOnInteraction);
-    }
-  };
-  
-  document.addEventListener('click', unlockOnInteraction);
-  document.addEventListener('touchstart', unlockOnInteraction);
-}
-
-function toggleChristmasMusic() {
-  const audio = document.getElementById('christmas-audio');
-  const btn = document.getElementById('audio-bar-btn');
-  const icon = document.getElementById('audio-bar-icon');
-  const volumePopup = document.getElementById('volume-popup');
-  
-  if (!audio) return;
-  
-  // Toggle volume popup
-  if (volumePopup) {
-    volumePopup.classList.toggle('show');
-  }
-  
-  if (christmasMusicPlaying) {
-    // Pause
-    audio.pause();
-    christmasMusicPlaying = false;
-    btn.classList.remove('playing');
-    btn.classList.add('muted');
-    icon.innerText = '🔇';
-    showAudioToast('🔇 Musik dijeda');
-  } else {
-    // Play
-    audio.play().then(() => {
-      christmasMusicPlaying = true;
-      christmasMusicUnlocked = true;
-      btn.classList.remove('muted');
-      btn.classList.add('playing');
-      icon.innerText = '🎵';
-      hideAudioToast();
-    }).catch(e => {
-      console.error('Gagal play:', e);
-      showAudioToast('❌ Gagal memutar musik');
-    });
-  }
-  
-  setTimeout(hideAudioToast, 2000);
-}
-
-function changeVolume(value) {
-  const audio = document.getElementById('christmas-audio');
-  const percent = document.getElementById('volume-percent');
-  const slider = document.getElementById('volume-popup-slider');
-  
-  if (!audio) return;
-  
-  const vol = parseInt(value) / 100;
-  audio.volume = vol;
-  localStorage.setItem('christmasVolume', value);
-  
-  if (percent) percent.innerText = value + '%';
-  if (slider && slider.value !== value) slider.value = value;
-  
-  // Update icon
-  const icon = document.getElementById('audio-bar-icon');
-  const btn = document.getElementById('audio-bar-btn');
-  if (icon) {
-    if (vol === 0) {
-      icon.innerText = '🔇';
-      btn.classList.add('muted');
-    } else if (vol < 0.5) {
-      icon.innerText = '🔈';
-      btn.classList.remove('muted');
-    } else {
-      icon.innerText = '🎵';
-      btn.classList.remove('muted');
-    }
-  }
-}
-
-function toggleMute() {
-  const audio = document.getElementById('christmas-audio');
-  const slider = document.getElementById('volume-popup-slider');
-  
-  if (!audio) return;
-  
-  if (audio.volume > 0) {
-    // Simpan volume sebelumnya
-    localStorage.setItem('christmasVolumeBeforeMute', Math.round(audio.volume * 100));
-    audio.volume = 0;
-    if (slider) slider.value = 0;
-    const percent = document.getElementById('volume-percent');
-    if (percent) percent.innerText = '0%';
-    showAudioToast('🔇 Mute');
-  } else {
-    // Restore volume
-    const saved = localStorage.getItem('christmasVolumeBeforeMute') || '30';
-    audio.volume = parseInt(saved) / 100;
-    if (slider) slider.value = saved;
-    const percent = document.getElementById('volume-percent');
-    if (percent) percent.innerText = saved + '%';
-    showAudioToast('🔈 Unmute');
-  }
-  
-  setTimeout(hideAudioToast, 1500);
-}
-
-function showAudioToast(msg) {
-  const toast = document.getElementById('audio-toast');
-  if (toast) {
-    toast.innerText = msg;
-    toast.classList.add('show');
-  }
-}
-
-function hideAudioToast() {
-  const toast = document.getElementById('audio-toast');
-  if (toast) {
-    toast.classList.remove('show');
-  }
-}
-
-// Tutup volume popup saat klik di luar
-document.addEventListener('click', (e) => {
-  const popup = document.getElementById('volume-popup');
-  const btn = document.getElementById('audio-bar-btn');
-  if (popup && !popup.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
-    popup.classList.remove('show');
-  }
-});
+    
 
         // ============ INIT ============
         async function init() {
@@ -4103,22 +3755,7 @@ booksData = {
         setupContextMenu();
         
         console.log('✅ Aplikasi siap digunakan!');
-
-
-      // 4. Render Tampilan Awal (TIDAK DIUBAH)
-renderBooks('old');
-renderBeranda();
-setupContextMenu();
-
-// 🎄 PANGGIL MUSIK NATAL SETELAH APP READY
-setTimeout(initChristmasAudio, 800);
-
-// ✅ PASTIKAN VIEW BERANDA AKTIF
-showView('view-beranda');
-
-console.log('✅ Aplikasi siap digunakan!');
-
-      
+        
     } catch (e) {
         console.error('❌ Error saat init:', e);
         alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
@@ -5262,7 +4899,7 @@ async function doSearch() {
 // let previousViewBeforeNav = 'view-home';
 
 // ============ NAVIGASI BOTTOM NAVBAR (TOGGLE) ============
-  let previousViewBeforeNav = 'view-home';
+    let previousViewBeforeNav = 'view-beranda';
 
 function navTo(viewId, el) {
     const currentView = document.querySelector('.view.active');
