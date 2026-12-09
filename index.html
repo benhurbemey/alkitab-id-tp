@@ -2835,12 +2835,11 @@
     }
 
 
-/* Visual feedback saat touch ayat */
-.verse:active {
-  background: var(--bg-tertiary) !important;
-  transition: background 0.2s;
-      }
-    
+    /* Visual feedback saat touch ayat */
+    .verse:active {
+      background: var(--bg-tertiary) !important;
+      transition: background 0.2s;
+    }
   </style>
 </head>
 
@@ -4152,6 +4151,7 @@ console.log('✅ Aplikasi siap digunakan!');
         function setupContextMenu() {
   let touchStartTime = 0;
   let touchStartPos = { x: 0, y: 0 };
+  let touchMoved = false;
   
   // Desktop: right click
   document.addEventListener('contextmenu', (e) => {
@@ -4162,10 +4162,11 @@ console.log('✅ Aplikasi siap digunakan!');
     }
   });
   
-  // Mobile: long press (800ms - lebih lama agar tidak accidental)
+  // Mobile: long press
   document.addEventListener('touchstart', (e) => {
     const verse = e.target.closest('.verse');
     if (verse) {
+      touchMoved = false;
       touchStartTime = Date.now();
       touchStartPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       isLongPress = false;
@@ -4174,31 +4175,40 @@ console.log('✅ Aplikasi siap digunakan!');
         isLongPress = true;
         showContextMenu(touchStartPos.x, touchStartPos.y, verse);
         if (navigator.vibrate) navigator.vibrate(50);
-      }, 800); // ✅ UBAH dari 500ms jadi 800ms
+      }, 700); // ✅ 700ms (optimal untuk mobile)
+    }
+  }, { passive: true });
+  
+  document.addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+    const dx = Math.abs(touch.clientX - touchStartPos.x);
+    const dy = Math.abs(touch.clientY - touchStartPos.y);
+    
+    // ✅ Jika geser lebih dari 15px, batalkan long press
+    if (dx > 15 || dy > 15) {
+      touchMoved = true;
+      clearTimeout(longPressTimer);
     }
   }, { passive: true });
   
   document.addEventListener('touchend', (e) => {
     clearTimeout(longPressTimer);
+    
     const touchDuration = Date.now() - touchStartTime;
     
-    // ✅ Jika touch kurang dari 800ms, itu tap biasa, bukan long press
-    if (touchDuration < 800) {
+    // ✅ Jika durasi < 700ms ATAU user geser jari → bukan long press
+    if (touchDuration < 700 || touchMoved) {
       isLongPress = false;
     }
     
-    setTimeout(() => { isLongPress = false; }, 100);
-  });
+    // Reset flag setelah 200ms
+    setTimeout(() => { isLongPress = false; }, 200);
+  }, { passive: true });
   
-  document.addEventListener('touchmove', (e) => {
-    // ✅ Jika user geser jari lebih dari 10px, batalkan long press
-    const touch = e.touches[0];
-    const dx = Math.abs(touch.clientX - touchStartPos.x);
-    const dy = Math.abs(touch.clientY - touchStartPos.y);
-    
-    if (dx > 10 || dy > 10) {
-      clearTimeout(longPressTimer);
-    }
+  // ✅ Cegah native menu muncul saat long press
+  document.addEventListener('touchcancel', () => {
+    clearTimeout(longPressTimer);
+    isLongPress = false;
   });
   
   // Click outside to close
@@ -4213,6 +4223,7 @@ console.log('✅ Aplikasi siap digunakan!');
     if (isLongPress) e.preventDefault();
   });
     }
+  
 
         function showContextMenu(x, y, verseEl) {
             contextTarget = verseEl.dataset.ref;
