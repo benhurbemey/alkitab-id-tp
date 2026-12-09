@@ -2840,6 +2840,21 @@
       background: var(--bg-tertiary) !important;
       transition: background 0.2s;
     }
+
+/* ============ DISABLE NATIVE CONTEXT MENU DI MOBILE ============ */
+.verse {
+  -webkit-touch-callout: none !important;  /* ✅ Hilangkan menu native iOS/Android */
+  -webkit-user-select: text !important;    /* ✅ Tetap bisa select text untuk copy */
+  user-select: text !important;
+  -webkit-tap-highlight-color: transparent !important;  /* ✅ Hilangkan highlight biru saat tap */
+  touch-action: manipulation !important;    /* ✅ Cegah double-tap zoom */
+}
+
+/* Hilangkan delay 300ms di mobile */
+.verse, .verse-content, .verse-text, .verse-id-text, .verse-tp-text {
+  touch-action: manipulation !important;
+}
+    
   </style>
 </head>
 
