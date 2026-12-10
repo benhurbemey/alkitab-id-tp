@@ -2929,7 +2929,7 @@
       <span>🔈 Volume</span>
       <span id="volume-percent" style="margin-left:auto; color: var(--accent);">30%</span>
     </div>
-    <input type="range" class="volume-popup-slider" id="volume-popup-slider" min="0" max="100" value="70"
+    <input type="range" class="volume-popup-slider" id="volume-popup-slider" min="0" max="100" value="100"
       oninput="changeVolume(this.value)">
   </div>
 
@@ -3953,7 +3953,7 @@ function initChristmasAudio() {
   
   // Set volume default 30%
   const savedVolume = localStorage.getItem('christmasVolume');
-  const volume = savedVolume ? parseInt(savedVolume) : 80;
+  const volume = savedVolume ? parseInt(savedVolume) : 100;
   audio.volume = volume / 100;
   
   // Update slider
