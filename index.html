@@ -2896,12 +2896,17 @@
 
 <body>
 
-  <!-- SPLASH -->
-  <div class="splash">
-    <div class="splash-icon">📖</div>
-    <h1>Alkitab</h1>
-    <p>Indonesia & Tok Pisin</p>
+  <!-- SPLASH SCREEN -->
+<div class="splash" id="splash-screen">
+  <div class="splash-icon">📖</div>
+  <h1>Alkitab</h1>
+  <p>Indonesia & Tok Pisin</p>
+  <div class="splash-spinner"></div>
+  <div class="splash-progress">
+    <div class="splash-progress-bar" id="splash-progress-bar"></div>
   </div>
+  <div class="splash-status" id="splash-status">Memulai...</div>
+</div>
 
   <!-- APP BAR -->
   <div class="app-bar">
@@ -4123,6 +4128,22 @@ document.addEventListener('click', (e) => {
   }
 });
 
+
+    // ============ LOADING UTILITIES ============
+function updateSplashProgress(percent, status) {
+  const bar = document.getElementById('splash-progress-bar');
+  const statusEl = document.getElementById('splash-status');
+  if (bar) bar.style.width = percent + '%';
+  if (statusEl) statusEl.innerText = status;
+}
+
+function hideSplash() {
+  const splash = document.getElementById('splash-screen');
+  if (splash) {
+    splash.classList.add('hidden');
+    setTimeout(() => { splash.style.display = 'none'; }, 500);
+  }
+}
 
 // ============ INIT ============
 async function init() {
