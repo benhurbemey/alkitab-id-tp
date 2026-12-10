@@ -3451,6 +3451,9 @@ function openBook(bookId, bookName, totalChapters) {
     return;
   }
   
+  // ✅ TAMPILKAN LOADING
+  showLoading('Membuka ' + bookName + '...');
+  
   currentBook = {
     id: bookId,
     name: bookName,
@@ -3463,18 +3466,25 @@ function openBook(bookId, bookName, totalChapters) {
   const backBtn = document.getElementById('back-btn');
   if (backBtn) backBtn.style.display = 'block';
   
-  const grid = document.getElementById('chapter-grid');
-  if (grid) {
-    grid.innerHTML = '';
-    for (let i = 1; i <= totalChapters; i++) {
-      grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
-    }
-  }
+  // Tampilkan skeleton chapter grid
+  showSkeletonChapters('chapter-grid', Math.min(totalChapters, 20));
   
-  updateFloatingNav();
-  showView('view-chapters');
-  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
+  // Render dengan delay kecil agar skeleton terlihat
+  setTimeout(() => {
+    const grid = document.getElementById('chapter-grid');
+    if (grid) {
+      grid.innerHTML = '';
+      for (let i = 1; i <= totalChapters; i++) {
+        grid.innerHTML += `<div class="chapter-item" onclick="openChapter(${i})">${i}</div>`;
       }
+    }
+    updateFloatingNav();
+    showView('view-chapters');
+    hideLoading();
+  }, 200);
+  
+  console.log('✅ Buka kitab:', bookName, '- Total pasal:', totalChapters);
+    }
       
 function openBookPicker() {
   const modal = document.getElementById('book-picker-modal');
@@ -4247,79 +4257,84 @@ function showSkeletonVerses(containerId, count = 5) {
 
     
         // ============ INIT ============
-        async function init() {
-    try {
-        console.log('🚀 Memulai inisialisasi aplikasi...');
-        
-        // 1. Apply saved settings (TIDAK DIUBAH)
-        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
-        const fontLabel = document.getElementById('font-size-label');
-        if (fontLabel) fontLabel.innerText = fontSize;
-        
-        if (isDarkMode) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            const darkToggle = document.getElementById('dark-toggle');
-            if (darkToggle) darkToggle.checked = true;
-        }
-        
-        document.documentElement.setAttribute('data-color', colorTheme);
-        const dailyToggle = document.getElementById('daily-verse-toggle');
-        if (dailyToggle) dailyToggle.checked = showDailyVerse;
-        
-        renderColorPicker();
-
-        // 2. Load Database Alkitab Utama (DARI GITHUB)
-        console.log('📚 Memuat Alkitab...');
-        const resBible = await fetch('https://raw.githubusercontent.com/benhurbemey/alkitab-id-tp/main/alkitab_bilingual.json');
-        if (!resBible.ok) throw new Error('Gagal memuat database Alkitab');
-        bibleData = await resBible.json();
-        console.log('✅ Alkitab dimuat:', bibleData.length, 'kitab');
-
-// ✅ TAMBAHKAN 3 BARIS INI - Set booksData dari bibleData
-booksData = {
-  old_testament: bibleData.filter(b => b.testament === 'PL'),
-  new_testament: bibleData.filter(b => b.testament === 'PB')
-};
-      
-        // 3. Load Database Perikop (FILE TERPISAH)
-        console.log('📑 Memuat Data Perikop...');
-        let pericopeData = {}; 
-        try {
-            const resPericope = await fetch('https://raw.githubusercontent.com/benhurbemey/alkitab-id-tp/main/pericopes.json');
-            if (resPericope.ok) {
-                pericopeData = await resPericope.json();
-                console.log('✅ Data Perikop dimuat.');
-            } else {
-                console.warn('⚠️ pericopes.json tidak ditemukan, aplikasi lanjut tanpa perikop.');
-            }
-        } catch (e) {
-            console.warn('⚠️ Gagal memuat pericopes.json, aplikasi lanjut tanpa perikop.');
-        }
-        
-        // Simpan ke global agar bisa dibaca oleh renderVerses()
-        window.pericopeData = pericopeData;
-
-        // 4. Render Tampilan Awal (TIDAK DIUBAH)
-renderBooks('old');
-renderBeranda();
-setupContextMenu();
-
-// 🎄 PANGGIL MUSIK NATAL SETELAH APP READY
-setTimeout(initChristmasAudio, 800);
-
-// ✅ PASTIKAN VIEW BERANDA AKTIF
-showView('view-beranda');
-
-// ✅ PASANG PERANGKAP BACK BUTTON
-history.pushState({ trap: true }, '', location.href);
-
-console.log('✅ Aplikasi siap digunakan!');
-      
-    } catch (e) {
-        console.error('❌ Error saat init:', e);
-        alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
+async function init() {
+  try {
+    updateSplashProgress(10, 'Memulai aplikasi...');
+    
+    // 1. Apply saved settings
+    document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+    const fontLabel = document.getElementById('font-size-label');
+    if (fontLabel) fontLabel.innerText = fontSize;
+    if (isDarkMode) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      const darkToggle = document.getElementById('dark-toggle');
+      if (darkToggle) darkToggle.checked = true;
     }
-        }
+    document.documentElement.setAttribute('data-color', colorTheme);
+    const dailyToggle = document.getElementById('daily-verse-toggle');
+    if (dailyToggle) dailyToggle.checked = showDailyVerse;
+    renderColorPicker();
+    
+    updateSplashProgress(25, 'Memuat database Alkitab...');
+    
+    // 2. Load Database Alkitab Utama
+    const resBible = await fetch('https://raw.githubusercontent.com/benhurbemey/alkitab-id-tp/main/alkitab_bilingual.json');
+    if (!resBible.ok) throw new Error('Gagal memuat database Alkitab');
+    bibleData = await resBible.json();
+    console.log('✅ Alkitab dimuat:', bibleData.length, 'kitab');
+    
+    // Set booksData dari bibleData
+    booksData = {
+      old_testament: bibleData.filter(b => b.testament === 'PL'),
+      new_testament: bibleData.filter(b => b.testament === 'PB')
+    };
+    
+    updateSplashProgress(50, 'Memuat data perikop...');
+    
+    // 3. Load Database Perikop
+    let pericopeData = {};
+    try {
+      const resPericope = await fetch('https://raw.githubusercontent.com/benhurbemey/alkitab-id-tp/main/pericopes.json');
+      if (resPericope.ok) {
+        pericopeData = await resPericope.json();
+        console.log('✅ Data Perikop dimuat.');
+      } else {
+        console.warn('⚠️ pericopes.json tidak ditemukan');
+      }
+    } catch (e) {
+      console.warn('⚠️ Gagal memuat pericopes.json');
+    }
+    window.pericopeData = pericopeData;
+    
+    updateSplashProgress(75, 'Menyiapkan tampilan...');
+    
+    // 4. Render Tampilan Awal
+    renderBooks('old');
+    renderBeranda();
+    setupContextMenu();
+    
+    updateSplashProgress(90, 'Hampir selesai...');
+    
+    // Tunggu sebentar agar UI ter-render
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    updateSplashProgress(100, 'Siap!');
+    
+    // Sembunyikan splash screen
+    setTimeout(() => {
+      hideSplash();
+      console.log('✅ Aplikasi siap digunakan!');
+    }, 400);
+    
+  } catch (e) {
+    console.error('❌ Error saat init:', e);
+    updateSplashProgress(100, '❌ Gagal memuat data');
+    setTimeout(() => {
+      alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
+      hideSplash();
+    }, 500);
+  }
+}
 
     // ============ 📱 DOUBLE BACK TO EXIT + NAVIGASI DALAM APP ============
 let canExit = false;
@@ -4596,24 +4611,27 @@ window.addEventListener('popstate', (e) => {
         }
 
         function renderBooks(testament) {
-            if (!bibleData || bibleData.length === 0) return;
-            
-            // Map 'old'/'new' ke 'PL'/'PB' sesuai data JSON
-            const targetTestament = testament === 'old' ? 'PL' : 'PB';
-            const books = bibleData.filter(b => b.testament === targetTestament);
-            
-            const container = document.getElementById('book-list');
-            if (!container) return;
-            
-            container.innerHTML = books.map(b => `
-                <div class="book-item" onclick="openBook('${b.id}', '${b.name_id}', ${b.chapters.length})">
-                    <div class="book-name-id">${b.name_id}</div>
-                    <div class="book-name-tp">${b.name_tp}</div>
-                </div>
-            `).join('');
-            
-            console.log(`✅ Rendered ${books.length} kitab untuk ${testament}`);
-          }
+  if (!bibleData || bibleData.length === 0) return;
+  
+  const targetTestament = testament === 'old' ? 'PL' : 'PB';
+  const books = bibleData.filter(b => b.testament === targetTestament);
+  const container = document.getElementById('book-list');
+  if (!container) return;
+  
+  // ✅ Tampilkan skeleton dulu
+  showSkeletonBooks('book-list', 10);
+  
+  // Render dengan delay kecil agar skeleton terlihat
+  setTimeout(() => {
+    container.innerHTML = books.map(b => `
+      <div class="book-item" onclick="openBook('${b.id}', '${b.name_id}', ${b.chapters.length})">
+        <div class="book-name-id">${b.name_id}</div>
+        <div class="book-name-tp">${b.name_tp}</div>
+      </div>
+    `).join('');
+    console.log(`✅ Rendered ${books.length} kitab untuk ${testament}`);
+  }, 100);
+    }
 
 
         function jumpToChapter() {
@@ -4629,33 +4647,35 @@ window.addEventListener('popstate', (e) => {
 
         // ============ OPEN CHAPTER ============
         function openChapter(num) {
-    currentChapter = num;
-    
-    if (!currentBook || !currentBook.data) {
-        console.error('❌ currentBook.data tidak ada!');
-        return;
-    }
-
-    // ✅ Cari pasal dari data kitab yang sudah di-load
-    const chapterData = currentBook.data.chapters.find(c => c.number === num);
-
-    if (!chapterData) {
-        document.getElementById('verses-container').innerHTML = '<div class="loading">Pasal tidak ditemukan</div>';
-        updateFloatingNav();
-        return;
-    }
-
-    // Simpan data ayat untuk render
+  currentChapter = num;
+  if (!currentBook || !currentBook.data) {
+    console.error('❌ currentBook.data tidak ada!');
+    return;
+  }
+  
+  // ✅ TAMPILKAN LOADING + SKELETON
+  showLoading('Memuat pasal ' + num + '...');
+  showSkeletonVerses('verses-container', 5);
+  
+  const chapterData = currentBook.data.chapters.find(c => c.number === num);
+  if (!chapterData) {
+    document.getElementById('verses-container').innerHTML = '<div class="loading">Pasal tidak ditemukan</div>';
+    updateFloatingNav();
+    hideLoading();
+    return;
+  }
+  
+  // Simulasi delay minimal agar loading terlihat (untuk UX)
+  setTimeout(() => {
     currentChapterData = chapterData.verses;
-
-    // Render ayat & update UI
     renderVerses(currentChapterData);
     updateFloatingNav();
     window.scrollTo(0, 0);
     showView('view-reading');
-    
+    hideLoading();
     console.log('✅ Buka pasal:', num, '- Jumlah ayat:', chapterData.verses.length);
-}
+  }, 150);
+    }
 
 
       
@@ -5140,7 +5160,9 @@ function showToast(message) {
         function renderPlanProgress() {
             const container = document.getElementById('plan-progress-container');
             if (!readingPlan) {
-                container.innerHTML = '<div class="empty-state"><p>Pilih rencana baca di atas untuk memulai</p></div>';
+                // ✅ TAMPILKAN LOADING OVERLAY
+                showLoading('Mencari "' + query + '"...', 200);
+                container.innerHTML = '<div class="loading">🔍 Mencari ayat...</div>';
                 return;
             }
 
@@ -5321,30 +5343,34 @@ async function doSearch() {
             container.innerHTML += `<div class="loading" style="margin-top:10px;">⚠️ Menampilkan 50 dari ${results.length} hasil. Persempit kata kunci Anda.</div>`;
         }
     }, 500); // ✅ DEBOUNCE 500ms (lebih lama dari sebelumnya)
+      // ✅ SEMBUNYIKAN LOADING
+      hideLoading();
     }
     
 
-
-      async function goToVerse(bookId, chapter, verseNum) {
-    const bookData = bibleData.find(b => b.id === bookId);
-    if (!bookData) return;
-
-    // Buka kitab & pasal
-    openBook(bookId, bookData.name_id, bookData.chapters.length);
+    async function goToVerse(bookId, chapter, verseNum) {
+  showLoading('Membuka ayat...');
+  const bookData = bibleData.find(b => b.id === bookId);
+  if (!bookData) { hideLoading(); return; }
+  
+  openBook(bookId, bookData.name_id, bookData.chapters.length);
+  
+  setTimeout(() => {
     openChapter(chapter);
-
-    // Scroll otomatis ke ayat + highlight
     setTimeout(() => {
-        const targetRef = `${bookData.name_id} ${chapter}:${verseNum}`;
-        const el = document.querySelector(`.verse[data-ref="${targetRef}"]`);
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.style.transition = 'background 0.3s';
-            el.style.background = 'var(--accent-light)';
-            setTimeout(() => { el.style.background = ''; }, 1500);
-        }
-    }, 500);
+      const targetRef = `${bookData.name_id} ${chapter}:${verseNum}`;
+      const el = document.querySelector(`.verse[data-ref="${targetRef}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.transition = 'background 0.3s';
+        el.style.background = 'var(--accent-light)';
+        setTimeout(() => { el.style.background = ''; }, 1500);
       }
+      hideLoading();
+    }, 500);
+  }, 200);
+}
+      
         
 
         // ============ COPY & SHARE ============
