@@ -4307,34 +4307,29 @@ async function init() {
     window.pericopeData = pericopeData;
     
     updateSplashProgress(75, 'Menyiapkan tampilan...');
+
+           // 4. Render Tampilan Awal (TIDAK DIUBAH)
+renderBooks('old');
+renderBeranda();
+setupContextMenu();
+
+// 🎄 PANGGIL MUSIK NATAL SETELAH APP READY
+setTimeout(initChristmasAudio, 800);
+
+// ✅ PASTIKAN VIEW BERANDA AKTIF
+showView('view-beranda');
+
+// ✅ PASANG PERANGKAP BACK BUTTON
+history.pushState({ trap: true }, '', location.href);
+
+console.log('✅ Aplikasi siap digunakan!');
+      
+    } catch (e) {
+        console.error('❌ Error saat init:', e);
+        alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
+    }
+    }
     
-    // 4. Render Tampilan Awal
-    renderBooks('old');
-    renderBeranda();
-    setupContextMenu();
-    
-    updateSplashProgress(90, 'Hampir selesai...');
-    
-    // Tunggu sebentar agar UI ter-render
-    await new Promise(resolve => setTimeout(resolve, 300));
-    
-    updateSplashProgress(100, 'Siap!');
-    
-    // Sembunyikan splash screen
-    setTimeout(() => {
-      hideSplash();
-      console.log('✅ Aplikasi siap digunakan!');
-    }, 400);
-    
-  } catch (e) {
-    console.error('❌ Error saat init:', e);
-    updateSplashProgress(100, '❌ Gagal memuat data');
-    setTimeout(() => {
-      alert('Gagal memuat data Alkitab. Periksa koneksi internet Anda.');
-      hideSplash();
-    }, 500);
-  }
-}
 
     // ============ 📱 DOUBLE BACK TO EXIT + NAVIGASI DALAM APP ============
 let canExit = false;
