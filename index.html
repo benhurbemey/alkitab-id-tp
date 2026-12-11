@@ -3003,27 +3003,49 @@
       line-height: 1.5;
     }
 
+    /* ============ FITUR APLIKASI - LAYOUT HORIZONTAL ============ */
     .about-features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 16px;
     }
 
     .about-feature-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px;
+      gap: 14px;
+      padding: 14px 16px;
       background: var(--bg-tertiary);
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-primary);
+      border-left: 4px solid var(--accent);
+      transition: transform 0.15s;
+    }
+
+    .about-feature-item:active {
+      transform: scale(0.98);
     }
 
     .about-feature-icon {
-      font-size: 18px;
+      font-size: 24px;
+      flex-shrink: 0;
+      width: 32px;
+      text-align: center;
+    }
+
+    .about-feature-text {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    /* Versi Natal - border emas */
+    .christmas-mode .about-feature-item {
+      border-left-color: #ffd700;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
     }
 
     /* Donasi Section */
@@ -3514,27 +3536,27 @@
         <div class="about-features">
           <div class="about-feature-item">
             <span class="about-feature-icon">📚</span>
-            <span>66 Kitab Lengkap (PL/OT & PB/NT)</span>
+            <span class="about-feature-text">66 Kitab Lengkap (Perjanjian Lama & Perjanjian Baru)</span>
           </div>
           <div class="about-feature-item">
             <span class="about-feature-icon">🌐</span>
-            <span>3 Mode Bahasa (ID, TP, Keduanya)</span>
+            <span class="about-feature-text">3 Mode Bahasa (Indonesia, Tok Pisin, dan Keduanya)</span>
           </div>
           <div class="about-feature-item">
             <span class="about-feature-icon">🔖</span>
-            <span>Markah & Catatan Pribadi</span>
+            <span class="about-feature-text">Markah & Catatan Pribadi untuk ayat favorit</span>
           </div>
           <div class="about-feature-item">
             <span class="about-feature-icon">📅</span>
-            <span>Rencana Baca Harian</span>
+            <span class="about-feature-text">Rencana Baca Harian (30, 60, 90, atau 365 hari)</span>
           </div>
           <div class="about-feature-item">
             <span class="about-feature-icon">🔍</span>
-            <span>Pencarian Cepat</span>
+            <span class="about-feature-text">Pencarian Cepat di seluruh isi Alkitab</span>
           </div>
           <div class="about-feature-item">
             <span class="about-feature-icon">🎨</span>
-            <span>Tema Gelap & Warna Custom</span>
+            <span class="about-feature-text">Tema Gelap & 7 Pilihan Warna Custom</span>
           </div>
         </div>
       </div>
