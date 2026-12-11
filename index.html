@@ -38,61 +38,118 @@
     }
 
     [data-theme="dark"] {
-      --bg-primary: #0f172a;
-      --bg-secondary: #1e293b;
-      --bg-tertiary: #334155;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --shadow: rgba(0, 0, 0, 0.3);
-      --shadow-strong: rgba(0, 0, 0, 0.5);
-      --verse-bg: #1e293b;
-      --verse-tp: #cbd5e1;
-    }
+  /* Background lebih lembut, tidak terlalu pekat */
+  --bg-primary: #1a1f2e;
+  --bg-secondary: #252b3d;
+  --bg-tertiary: #2f3650;
+  
+  /* Teks tidak terlalu terang (kurangi silau) */
+  --text-primary: #e2e8f0;
+  --text-secondary: #b8c2d4;
+  --text-muted: #8892a8;
+  
+  /* Border lebih soft */
+  --border: #3a4260;
+  
+  /* Shadow lebih halus */
+  --shadow: rgba(0, 0, 0, 0.2);
+  --shadow-strong: rgba(0, 0, 0, 0.35);
+  
+  /* Background ayat lebih hangat */
+  --verse-bg: #252b3d;
+  --verse-tp: #b8c2d4;
+}
 
-    /* Tema Warna */
-    [data-color="green"] {
-      --accent: #047857;
-      --accent-light: #10b981;
-      --accent-rgb: 4, 120, 87;
-    }
+/* App bar di mode gelap - lebih lembut */
+[data-theme="dark"] .app-bar {
+  background: #252b3d !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
 
-    [data-color="red"] {
-      --accent: #b91c1c;
-      --accent-light: #ef4444;
-      --accent-rgb: 185, 28, 28;
-    }
+/* Tombol bahasa di mode gelap - lebih soft */
+[data-theme="dark"] .lang-btn {
+  border-color: #3a4260 !important;
+  color: #b8c2d4 !important;
+}
 
-    [data-color="purple"] {
-      --accent: #6d28d9;
-      --accent-light: #8b5cf6;
-      --accent-rgb: 109, 40, 217;
-    }
+[data-theme="dark"] .lang-btn.active {
+  background: #2f3650 !important;
+  color: #e2e8f0 !important;
+}
 
-    [data-color="orange"] {
-      --accent: #c2410c;
-      --accent-light: #f97316;
-      --accent-rgb: 194, 65, 12;
-    }
+/* Card ayat di mode gelap - tidak terlalu kontras */
+[data-theme="dark"] .verse {
+  background: #252b3d !important;
+  border: 1px solid #3a4260 !important;
+}
 
-    [data-color="teal"] {
-      --accent: #0f766e;
-      --accent-light: #14b8a6;
-      --accent-rgb: 15, 118, 110;
-    }
+/* Floating nav di mode gelap */
+[data-theme="dark"] .floating-nav {
+  background: #252b3d !important;
+  border-color: #3a4260 !important;
+}
 
-    [data-color="sepia"] {
-      --bg-primary: #f4ecd8;
-      --bg-secondary: #fbf6e9;
-      --bg-tertiary: #e8dfc4;
-      --text-primary: #5b4636;
-      --text-secondary: #6b5847;
-      --verse-bg: #fbf6e9;
-      --accent: #8b6f47;
-      --accent-light: #a68560;
-      --accent-rgb: 139, 111, 71;
-      --border: #d4c5a0;
+/* Bottom nav di mode gelap */
+[data-theme="dark"] .bottom-nav {
+  background: #252b3d !important;
+  border-top-color: #3a4260 !important;
+}
+
+/* Settings panel di mode gelap */
+[data-theme="dark"] .settings-panel {
+  background: #252b3d !important;
+  border: 1px solid #3a4260 !important;
+  }
+    
+    /* Tema warna di mode gelap - lebih soft */
+[data-theme="dark"][data-color="blue"] {
+  --accent: #4a6fa5;
+  --accent-light: #6b8fc7;
+  --accent-rgb: 74, 111, 165;
+}
+
+[data-theme="dark"][data-color="green"] {
+  --accent: #4a8b6e;
+  --accent-light: #6ba88e;
+  --accent-rgb: 74, 139, 110;
+}
+
+[data-theme="dark"][data-color="red"] {
+  --accent: #a54a4a;
+  --accent-light: #c76b6b;
+  --accent-rgb: 165, 74, 74;
+}
+
+[data-theme="dark"][data-color="purple"] {
+  --accent: #7a5fa5;
+  --accent-light: #9a7fc7;
+  --accent-rgb: 122, 95, 165;
+}
+
+[data-theme="dark"][data-color="orange"] {
+  --accent: #a56a4a;
+  --accent-light: #c78a6b;
+  --accent-rgb: 165, 106, 74;
+}
+
+[data-theme="dark"][data-color="teal"] {
+  --accent: #4a8b8b;
+  --accent-light: #6ba8a8;
+  --accent-rgb: 74, 139, 139;
+}
+
+[data-theme="dark"][data-color="sepia"] {
+  --bg-primary: #2a2520;
+  --bg-secondary: #352f28;
+  --bg-tertiary: #403a32;
+  --text-primary: #e8dcc8;
+  --text-secondary: #c8b898;
+  --text-muted: #988868;
+  --verse-bg: #352f28;
+  --accent: #a08860;
+  --accent-light: #c0a880;
+  --accent-rgb: 160, 136, 96;
+  --border: #4a4238;
     }
 
     /* ============ RESET & BASE ============ */
