@@ -2890,6 +2890,217 @@
   touch-action: manipulation !important;
   -webkit-touch-callout: none !important;
 }
+
+
+    /* ============ HALAMAN TENTANG & DONASI ============ */
+.about-container {
+  padding: 10px 5px 30px 5px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px var(--shadow-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-header::before {
+  content: '✝️';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 120px;
+  opacity: 0.1;
+}
+
+.about-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.about-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.about-version {
+  font-size: 13px;
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.about-section {
+  background: var(--bg-secondary);
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.about-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-light);
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.about-small {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.about-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.about-feature-icon {
+  font-size: 18px;
+}
+
+/* Donasi Section */
+.about-donate-section {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  border: 2px solid var(--accent-light);
+}
+
+.donate-card {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 15px 0;
+  border: 1px dashed var(--accent);
+}
+
+.donate-bank {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.donate-bank-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.donate-account-number {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  padding: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Courier New', monospace;
+}
+
+.donate-account-number:active {
+  background: var(--border);
+}
+
+.donate-account-name {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.donate-copy-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.donate-copy-btn:active {
+  background: var(--accent-light);
+  transform: scale(0.98);
+}
+
+.about-donate-note {
+  margin-top: 12px;
+  padding: 10px;
+  background: rgba(255, 193, 7, 0.1);
+  border-left: 3px solid var(--warning);
+  border-radius: 6px;
+}
+
+.about-email-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 16px;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.about-email-link:active {
+  background: var(--accent);
+  color: white;
+}
+
+.about-footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.about-footer p {
+  margin-bottom: 4px;
+    }
     
   </style>
 </head>
@@ -3200,10 +3411,117 @@
       <div class="setting-row">
         <span class="setting-label">🗑️ Hapus Cache Pasal</span>
         <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
+        
+        <div class="setting-row" onclick="showView('view-about')" style="cursor:pointer;">
+          <span class="setting-label">ℹ️ Tentang Aplikasi & Donasi</span>
+          <span style="color: var(--text-muted);">→</span>
+        </div>
       </div>
 
     </div>
   </div>
+
+<!-- VIEW: ABOUT (TENTANG & DONASI) -->
+<div id="view-about" class="view">
+  <div class="about-container">
+    <!-- Header Aplikasi -->
+    <div class="about-header">
+      <div class="about-icon">📖</div>
+      <h2 class="about-title">Alkitab ID & Tok Pisin</h2>
+      <p class="about-version">Versi 3.0 Ultimate</p>
+    </div>
+
+    <!-- Deskripsi Aplikasi -->
+    <div class="about-section">
+      <h3 class="about-section-title">📱 Tentang Aplikasi</h3>
+      <p class="about-text">
+        Aplikasi Alkitab bilingual pertama dalam bahasa <strong>Indonesia</strong> dan <strong>Tok Pisin</strong> (bahasa resmi Papua Nugini). 
+        Dirancang khusus untuk melayani umat Kristen di Indonesia, Papua Nugini, dan diaspora Pasifik.
+      </p>
+      <div class="about-features">
+        <div class="about-feature-item">
+          <span class="about-feature-icon">📚</span>
+          <span>66 Kitab Lengkap (PL & PB)</span>
+        </div>
+        <div class="about-feature-item">
+          <span class="about-feature-icon">🌐</span>
+          <span>3 Mode Bahasa (ID, TP, Keduanya)</span>
+        </div>
+        <div class="about-feature-item">
+          <span class="about-feature-icon">🔖</span>
+          <span>Markah & Catatan Pribadi</span>
+        </div>
+        <div class="about-feature-item">
+          <span class="about-feature-icon">📅</span>
+          <span>Rencana Baca Harian</span>
+        </div>
+        <div class="about-feature-item">
+          <span class="about-feature-icon">🔍</span>
+          <span>Pencarian Cepat</span>
+        </div>
+        <div class="about-feature-item">
+          <span class="about-feature-icon">🎨</span>
+          <span>Tema Gelap & Warna Custom</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pengembang -->
+    <div class="about-section">
+      <h3 class="about-section-title">👨‍💻 Pengembang</h3>
+      <p class="about-text">
+        Dikembangkan dengan ❤️ oleh <strong>Benhur D. J. Bemey</strong><br>
+        <span class="about-small">Sebagai pelayanan untuk kemuliaan Tuhan</span>
+      </p>
+    </div>
+
+    <!-- Donasi -->
+    <div class="about-section about-donate-section">
+      <h3 class="about-section-title">💝 Dukung Pelayanan Ini</h3>
+      <p class="about-text">
+        Aplikasi ini <strong>100% GRATIS</strong> dan tanpa iklan. 
+        Jika aplikasi ini memberkati Anda, Anda dapat mendukung pengembangan & pemeliharaan melalui donasi sukarela:
+      </p>
+      
+      <div class="donate-card">
+        <div class="donate-bank">
+          <div class="donate-bank-name">🏦 Bank BCA</div>
+          <div class="donate-account-number" onclick="copyRekening()">8230 5678 90</div>
+          <div class="donate-account-name">a.n. Benhur D. J. Bemey</div>
+        </div>
+        <button class="donate-copy-btn" onclick="copyRekening()">
+          📋 Salin No. Rekening
+        </button>
+      </div>
+
+      <p class="about-small about-donate-note">
+        * Setiap donasi akan digunakan untuk:<br>
+        • Pemeliharaan server & domain<br>
+        • Pengembangan fitur baru<br>
+        • Penambahan data perikop & referensi silang
+      </p>
+    </div>
+
+    <!-- Kontak -->
+    <div class="about-section">
+      <h3 class="about-section-title">📧 Kontak & Masukan</h3>
+      <p class="about-text">
+        Punya saran, laporan bug, atau ingin berkontribusi?<br>
+        Hubungi kami di:
+      </p>
+      <a href="mailto:benhurdracksond@gmail.com" class="about-email-link">
+        ✉️ benhurdracksond@gmail.com
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="about-footer">
+      <p>© 2026 Benhur D. J. Bemey</p>
+      <p class="about-small">Soli Deo Gloria ✝️</p>
+    </div>
+  </div>
+</div>
+  
 
   <!-- BOTTOM NAV -->
   <div class="bottom-nav">
@@ -4144,6 +4462,34 @@ function hideSplash() {
     setTimeout(() => { splash.style.display = 'none'; }, 500);
   }
 }
+
+// ============ FUNGSI COPY REKENING ============
+function copyRekening() {
+  const rekening = '7955456866'; // ✅ GANTI DENGAN NOMOR REKENING ASLI BOSS
+  
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(rekening).then(() => {
+      showToast('✅ Nomor rekening disalin!');
+    }).catch(() => {
+      fallbackCopy(rekening);
+    });
+  } else {
+    fallbackCopy(rekening);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('✅ Nomor rekening disalin!');
+}
+    
 
 // ============ INIT ============
 async function init() {
@@ -5334,8 +5680,8 @@ async function doSearch() {
           
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-        
-            const isMain = ['view-home', 'view-search', 'view-bookmarks', 'view-notes', 'view-plan', 'view-settings'].includes(id);
+
+            const isMain = ['view-home', 'view-search', 'view-bookmarks', 'view-notes', 'view-plan', 'view-settings', 'view-about'].includes(id);
             const isReading = (id === 'view-reading');
             const isChapters = (id === 'view-chapters');
             
@@ -5385,6 +5731,10 @@ async function doSearch() {
                 document.getElementById('back-btn').style.display = 'none';
                 renderBeranda();
                     }
+            else if (id === 'view-about') {
+                document.getElementById('app-title').innerText = 'Tentang';
+                document.getElementById('back-btn').style.display = 'block';
+              }
 
     // Update bottom navigation
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -5528,6 +5878,9 @@ function navTo(viewId, el) {
             }
             else if (currentViewId === 'view-settings') {
                 toggleSettings();
+            }
+              else if (currentViewId === 'view-about') {
+                showView('view-settings');
             }
             else if (currentViewId === 'view-search') {
                 toggleSearch();
