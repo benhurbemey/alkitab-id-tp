@@ -115,75 +115,94 @@
     }
 
     /* ============ SPLASH SCREEN (UPGRADE) ============ */
-.splash {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  color: white;
-  transition: opacity 0.5s ease-out, visibility 0.5s;
-}
-.splash.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.splash-icon {
-  font-size: 80px;
-  margin-bottom: 20px;
-  animation: bounce 1s ease-in-out infinite;
-}
-.splash h1 {
-  font-size: 28px;
-  margin-bottom: 8px;
-  font-weight: 700;
-}
-.splash p {
-  opacity: 0.9;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-.splash-spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin-bottom: 15px;
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-.splash-progress {
-  width: 200px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 2px;
-  overflow: hidden;
-  margin-top: 10px;
-}
-.splash-progress-bar {
-  height: 100%;
-  background: white;
-  width: 0%;
-  transition: width 0.3s ease;
-  border-radius: 2px;
-}
-.splash-status {
-  font-size: 12px;
-  opacity: 0.8;
-  margin-top: 10px;
-  min-height: 16px;
-}
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  }
+    .splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      color: white;
+      transition: opacity 0.5s ease-out, visibility 0.5s;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    .splash h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .splash p {
+      opacity: 0.9;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .splash-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .splash-progress {
+      width: 200px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .splash-progress-bar {
+      height: 100%;
+      background: white;
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .splash-status {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 10px;
+      min-height: 16px;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
 
     /* ============ APP BAR ============ */
     .app-bar {
@@ -2863,261 +2882,308 @@
       transition: background 0.2s;
     }
 
-/* ============ DISABLE NATIVE CONTEXT MENU DI MOBILE ============ */
-.verse {
-  -webkit-touch-callout: none !important;  /* ✅ Hilangkan menu native iOS/Android */
-  -webkit-user-select: text !important;    /* ✅ Tetap bisa select text untuk copy */
-  user-select: text !important;
-  -webkit-tap-highlight-color: transparent !important;  /* ✅ Hilangkan highlight biru saat tap */
-  touch-action: manipulation !important;    /* ✅ Cegah double-tap zoom */
-}
+    /* ============ DISABLE NATIVE CONTEXT MENU DI MOBILE ============ */
+    .verse {
+      -webkit-touch-callout: none !important;
+      /* ✅ Hilangkan menu native iOS/Android */
+      -webkit-user-select: text !important;
+      /* ✅ Tetap bisa select text untuk copy */
+      user-select: text !important;
+      -webkit-tap-highlight-color: transparent !important;
+      /* ✅ Hilangkan highlight biru saat tap */
+      touch-action: manipulation !important;
+      /* ✅ Cegah double-tap zoom */
+    }
 
-/* Hilangkan delay 300ms di mobile */
-.verse, .verse-content, .verse-text, .verse-id-text, .verse-tp-text {
-  touch-action: manipulation !important;
-}
+    /* Hilangkan delay 300ms di mobile */
+    .verse,
+    .verse-content,
+    .verse-text,
+    .verse-id-text,
+    .verse-tp-text {
+      touch-action: manipulation !important;
+    }
 
     /* ============ DISABLE NATIVE CONTEXT MENU DI MOBILE ============ */
-.verse {
-  -webkit-touch-callout: none !important;
-  -webkit-user-select: text !important;
-  user-select: text !important;
-  -webkit-tap-highlight-color: transparent !important;
-  touch-action: manipulation !important;
-}
+    .verse {
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-tap-highlight-color: transparent !important;
+      touch-action: manipulation !important;
+    }
 
-.verse-content, .verse-text, .verse-id-text, .verse-tp-text, .verse-flow-text {
-  touch-action: manipulation !important;
-  -webkit-touch-callout: none !important;
-}
+    .verse-content,
+    .verse-text,
+    .verse-id-text,
+    .verse-tp-text,
+    .verse-flow-text {
+      touch-action: manipulation !important;
+      -webkit-touch-callout: none !important;
+    }
 
 
     /* ============ HALAMAN TENTANG & DONASI ============ */
-.about-container {
-  padding: 10px 5px 30px 5px;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.about-header {
-  text-align: center;
-  padding: 30px 20px;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-  border-radius: 16px;
-  color: white;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px var(--shadow-strong);
-  position: relative;
-  overflow: hidden;
-}
-
-.about-header::before {
-  content: '✝️';
-  position: absolute;
-  top: -20px;
-  right: -20px;
-  font-size: 120px;
-  opacity: 0.1;
-}
-
-.about-icon {
-  font-size: 60px;
-  margin-bottom: 10px;
-}
-
-.about-title {
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 6px;
-  letter-spacing: 0.5px;
-}
-
-.about-version {
-  font-size: 13px;
-  opacity: 0.9;
-  background: rgba(255, 255, 255, 0.2);
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 20px;
-}
-
-.about-section {
-  background: var(--bg-secondary);
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px var(--shadow);
-  border: 1px solid var(--border);
-}
-
-.about-section-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--accent-light);
-}
-
-.about-text {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--text-primary);
-  margin-bottom: 10px;
-}
-
-.about-small {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-.about-features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.about-feature-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  background: var(--bg-tertiary);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.about-feature-icon {
-  font-size: 18px;
-}
-
-/* Donasi Section */
-.about-donate-section {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
-  border: 2px solid var(--accent-light);
-}
-
-.donate-card {
-  background: var(--bg-primary);
-  border-radius: 12px;
-  padding: 16px;
-  margin: 15px 0;
-  border: 1px dashed var(--accent);
-}
-
-.donate-bank {
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.donate-bank-name {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.donate-account-number {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: 2px;
-  padding: 8px;
-  background: var(--bg-tertiary);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-  font-family: 'Courier New', monospace;
-}
-
-.donate-account-number:active {
-  background: var(--border);
-}
-
-.donate-account-name {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin-top: 6px;
-  font-style: italic;
-}
-
-.donate-copy-btn {
-  width: 100%;
-  padding: 12px;
-  background: var(--accent);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
-}
-
-.donate-copy-btn:active {
-  background: var(--accent-light);
-  transform: scale(0.98);
-}
-
-.about-donate-note {
-  margin-top: 12px;
-  padding: 10px;
-  background: rgba(255, 193, 7, 0.1);
-  border-left: 3px solid var(--warning);
-  border-radius: 6px;
-}
-
-.about-email-link {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 10px 16px;
-  background: var(--bg-tertiary);
-  color: var(--accent);
-  text-decoration: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid var(--border);
-  transition: all 0.2s;
-}
-
-.about-email-link:active {
-  background: var(--accent);
-  color: white;
-}
-
-.about-footer {
-  text-align: center;
-  padding: 20px;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.about-footer p {
-  margin-bottom: 4px;
+    .about-container {
+      padding: 10px 5px 30px 5px;
+      max-width: 600px;
+      margin: 0 auto;
     }
-    
+
+    .about-header {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      border-radius: 16px;
+      color: white;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px var(--shadow-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-header::before {
+      content: '✝️';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 120px;
+      opacity: 0.1;
+    }
+
+    .about-icon {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    .about-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .about-version {
+      font-size: 13px;
+      opacity: 0.9;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .about-section {
+      background: var(--bg-secondary);
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .about-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-light);
+    }
+
+    .about-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .about-small {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .about-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .about-feature-icon {
+      font-size: 18px;
+    }
+
+    /* Donasi Section */
+    .about-donate-section {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+      border: 2px solid var(--accent-light);
+    }
+
+    .donate-card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 15px 0;
+      border: 1px dashed var(--accent);
+    }
+
+    .donate-bank {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .donate-bank-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .donate-account-number {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      padding: 8px;
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Courier New', monospace;
+    }
+
+    .donate-account-number:active {
+      background: var(--border);
+    }
+
+    .donate-account-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .donate-copy-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .donate-copy-btn:active {
+      background: var(--accent-light);
+      transform: scale(0.98);
+    }
+
+    .about-donate-note {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(255, 193, 7, 0.1);
+      border-left: 3px solid var(--warning);
+      border-radius: 6px;
+    }
+
+    .about-email-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 16px;
+      background: var(--bg-tertiary);
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .about-email-link:active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .about-footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .about-footer p {
+      margin-bottom: 4px;
+    }
+
+    /* ============ LINK TENTANG & DONASI DI BERANDA ============ */
+    .about-donate-link {
+      display: inline-block;
+      padding: 12px 24px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .about-donate-link:hover,
+    .about-donate-link:active {
+      background: var(--accent);
+      color: white;
+      transform: scale(0.97);
+    }
+
+    /* Versi Natal - warna emas */
+    .christmas-mode .about-donate-link {
+      color: #ffd700;
+      border-color: #ffd700;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .christmas-mode .about-donate-link:hover,
+    .christmas-mode .about-donate-link:active {
+      background: #ffd700;
+      color: #8b0000;
+      text-shadow: none;
+    }
   </style>
 </head>
 
 <body>
 
   <!-- SPLASH SCREEN -->
-<div class="splash" id="splash-screen">
-  <div class="splash-icon">📖</div>
-  <h1>Alkitab</h1>
-  <p>Indonesia & Tok Pisin</p>
-  <div class="splash-spinner"></div>
-  <div class="splash-progress">
-    <div class="splash-progress-bar" id="splash-progress-bar"></div>
+  <div class="splash" id="splash-screen">
+    <div class="splash-icon">📖</div>
+    <h1>Alkitab</h1>
+    <p>Indonesia & Tok Pisin</p>
+    <div class="splash-spinner"></div>
+    <div class="splash-progress">
+      <div class="splash-progress-bar" id="splash-progress-bar"></div>
+    </div>
+    <div class="splash-status" id="splash-status">Memulai...</div>
   </div>
-  <div class="splash-status" id="splash-status">Memulai...</div>
-</div>
 
   <!-- APP BAR -->
   <div class="app-bar">
@@ -3217,6 +3283,14 @@
       <button class="start-reading-btn" onclick="navTo('view-home', document.querySelectorAll('.nav-item')[1])">
         📖 Mulai Membaca
       </button>
+    </div>
+
+    <!-- ✅ LINK TENTANG & DONASI -->
+    <div class="beranda-section" style="text-align: center; padding: 0 20px;">
+      <a class="about-donate-link"
+        onclick="showView('view-about'); document.getElementById('back-btn').style.display='block';">
+        ℹ️ Tentang Aplikasi & Donasi
+      </a>
     </div>
   </div>
 
@@ -3413,114 +3487,116 @@
         <button class="font-btn" onclick="clearChapterCache()" style="width:auto; padding:0 12px;">Clear</button>
       </div>
       <div class="setting-row" onclick="showView('view-about')" style="cursor:pointer;">
-          <span class="setting-label">ℹ️ Tentang Aplikasi & Donasi</span>
-          <span style="color: var(--text-muted);">→</span>
+        <span class="setting-label">ℹ️ Tentang Aplikasi & Donasi</span>
+        <span style="color: var(--text-muted);">→</span>
       </div>
     </div>
   </div>
 
-<!-- VIEW: ABOUT (TENTANG & DONASI) -->
-<div id="view-about" class="view">
-  <div class="about-container">
-    <!-- Header Aplikasi -->
-    <div class="about-header">
-      <div class="about-icon">📖</div>
-      <h2 class="about-title">Alkitab<br>Indonesia & Tok Pisin</h2>
-      <p class="about-version">Versi 1.0 Ultimate</p>
-    </div>
-
-    <!-- Deskripsi Aplikasi -->
-    <div class="about-section">
-      <h3 class="about-section-title">📱 Tentang Aplikasi</h3>
-      <p class="about-text">
-        Aplikasi Alkitab 2 bahasa (bilingual) pertama dalam bahasa <strong>Indonesia</strong> dan <strong>Tok Pisin</strong> (bahasa resmi Papua Nugini). 
-        Dirancang khusus untuk melayani umat Kristen di Indonesia, Papua Nugini, dan semua kalangan Asia - Pasifik.
-      </p>
-      <div class="about-features">
-        <div class="about-feature-item">
-          <span class="about-feature-icon">📚</span>
-          <span>66 Kitab Lengkap (PL/OT & PB/NT)</span>
-        </div>
-        <div class="about-feature-item">
-          <span class="about-feature-icon">🌐</span>
-          <span>3 Mode Bahasa (ID, TP, Keduanya)</span>
-        </div>
-        <div class="about-feature-item">
-          <span class="about-feature-icon">🔖</span>
-          <span>Markah & Catatan Pribadi</span>
-        </div>
-        <div class="about-feature-item">
-          <span class="about-feature-icon">📅</span>
-          <span>Rencana Baca Harian</span>
-        </div>
-        <div class="about-feature-item">
-          <span class="about-feature-icon">🔍</span>
-          <span>Pencarian Cepat</span>
-        </div>
-        <div class="about-feature-item">
-          <span class="about-feature-icon">🎨</span>
-          <span>Tema Gelap & Warna Custom</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pengembang -->
-    <div class="about-section">
-      <h3 class="about-section-title">👨‍💻 Pengembang</h3>
-      <p class="about-text">
-        Dikembangkan dengan ❤️ oleh <strong>Benhur D. J. Bemey</strong><br>
-        <span class="about-small">Sebagai pelayanan untuk kemuliaan Tuhan</span>
-      </p>
-    </div>
-
-    <!-- Donasi -->
-    <div class="about-section about-donate-section">
-      <h3 class="about-section-title">💝 Dukung Pelayanan Ini</h3>
-      <p class="about-text">
-        Aplikasi ini <strong>100% GRATIS</strong> dan bebas digunakan. 
-        Jika aplikasi ini memberkati Anda, Anda dapat mendukung pengembangan & pemeliharaan melalui donasi sukarela ke:
-      </p>
-      
-      <div class="donate-card">
-        <div class="donate-bank">
-          <div class="donate-bank-name">🏦 Bank BCA</div>
-          <div class="donate-account-number" onclick="copyRekening()">7955 456 866</div>
-          <div class="donate-account-name">a.n. Benhur D. J. Bemey</div>
-        </div>
-        <button class="donate-copy-btn" onclick="copyRekening()">
-          📋 Salin No. Rekening
-        </button>
+  <!-- VIEW: ABOUT (TENTANG & DONASI) -->
+  <div id="view-about" class="view">
+    <div class="about-container">
+      <!-- Header Aplikasi -->
+      <div class="about-header">
+        <div class="about-icon">📖</div>
+        <h2 class="about-title">Alkitab<br>Indonesia & Tok Pisin</h2>
+        <p class="about-version">Versi 1.0 Ultimate</p>
       </div>
 
-      <p class="about-small about-donate-note">
-        * Setiap donasi akan digunakan untuk:<br>
-        • Pemeliharaan server & domain<br>
-        • Pengembangan fitur baru<br>
-        • Pengembangan aplikasi alkitab bahasa Pidgin Solomon & Vanuatu (Bislama)<br>
-        • Dan pengembangan berbagai aplikasi pembelajaran bahasa Pidgin lainnya.
-      </p>
-    </div>
+      <!-- Deskripsi Aplikasi -->
+      <div class="about-section">
+        <h3 class="about-section-title">📱 Tentang Aplikasi</h3>
+        <p class="about-text">
+          Aplikasi Alkitab 2 bahasa (bilingual) pertama dalam bahasa <strong>Indonesia</strong> dan <strong>Tok
+            Pisin</strong> (bahasa resmi Papua Nugini).
+          Dirancang khusus untuk melayani umat Kristen di Indonesia, Papua Nugini, dan semua kalangan Asia - Pasifik.
+        </p>
+        <div class="about-features">
+          <div class="about-feature-item">
+            <span class="about-feature-icon">📚</span>
+            <span>66 Kitab Lengkap (PL/OT & PB/NT)</span>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🌐</span>
+            <span>3 Mode Bahasa (ID, TP, Keduanya)</span>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🔖</span>
+            <span>Markah & Catatan Pribadi</span>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">📅</span>
+            <span>Rencana Baca Harian</span>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🔍</span>
+            <span>Pencarian Cepat</span>
+          </div>
+          <div class="about-feature-item">
+            <span class="about-feature-icon">🎨</span>
+            <span>Tema Gelap & Warna Custom</span>
+          </div>
+        </div>
+      </div>
 
-    <!-- Kontak -->
-    <div class="about-section">
-      <h3 class="about-section-title">📧 Kontak & Masukan</h3>
-      <p class="about-text">
-        Punya saran, laporan bug, atau ingin berkontribusi?<br>
-        Hubungi kami di:
-      </p>
-      <a href="mailto:benhurdracksond@gmail.com" class="about-email-link">
-        ✉️ benhurdracksond@gmail.com
-      </a>
-    </div>
+      <!-- Pengembang -->
+      <div class="about-section">
+        <h3 class="about-section-title">👨‍💻 Pengembang</h3>
+        <p class="about-text">
+          Dikembangkan dengan ❤️ oleh <strong>Benhur D. J. Bemey</strong><br>
+          <span class="about-small">Sebagai pelayanan untuk kemuliaan Tuhan</span>
+        </p>
+      </div>
 
-    <!-- Copyright -->
-    <div class="about-footer">
-      <p>© 2026 Benhur D. J. Bemey</p>
-      <p class="about-small">Soli Deo Gloria ✝️</p>
+      <!-- Donasi -->
+      <div class="about-section about-donate-section">
+        <h3 class="about-section-title">💝 Dukung Pelayanan Ini</h3>
+        <p class="about-text">
+          Aplikasi ini <strong>100% GRATIS</strong> dan bebas digunakan.
+          Jika aplikasi ini memberkati Anda, Anda dapat mendukung pengembangan & pemeliharaan melalui donasi sukarela
+          ke:
+        </p>
+
+        <div class="donate-card">
+          <div class="donate-bank">
+            <div class="donate-bank-name">🏦 Bank BCA</div>
+            <div class="donate-account-number" onclick="copyRekening()">7955 456 866</div>
+            <div class="donate-account-name">a.n. Benhur D. J. Bemey</div>
+          </div>
+          <button class="donate-copy-btn" onclick="copyRekening()">
+            📋 Salin No. Rekening
+          </button>
+        </div>
+
+        <p class="about-small about-donate-note">
+          * Setiap donasi akan digunakan untuk:<br>
+          • Pemeliharaan server & domain<br>
+          • Pengembangan fitur baru<br>
+          • Pengembangan aplikasi alkitab bahasa Pidgin Solomon & Vanuatu (Bislama)<br>
+          • Dan pengembangan berbagai aplikasi pembelajaran bahasa Pidgin lainnya.
+        </p>
+      </div>
+
+      <!-- Kontak -->
+      <div class="about-section">
+        <h3 class="about-section-title">📧 Kontak & Masukan</h3>
+        <p class="about-text">
+          Punya saran, laporan bug, atau ingin berkontribusi?<br>
+          Hubungi kami di:
+        </p>
+        <a href="mailto:benhurdracksond@gmail.com" class="about-email-link">
+          ✉️ benhurdracksond@gmail.com
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="about-footer">
+        <p>© 2026 Benhur D. J. Bemey</p>
+        <p class="about-small">Soli Deo Gloria ✝️</p>
+      </div>
     </div>
   </div>
-</div>
-  
+
 
   <!-- BOTTOM NAV -->
   <div class="bottom-nav">
