@@ -7024,13 +7024,13 @@
   "RUT": {
     "1": {
       "theme_id": "",
-      "theme_tp": "Naomi i painim taim nogut",
+      "theme_tp": "Neomi i painim taim nogut",
       "theme_range_id": "",
       "theme_range_tp": "Sapta 1",
       "mid_themes": [],
       "pericopes": [
         {
-          "title_id": "Rut dan Naomi",
+          "title_id": "Rut dan Neomi",
           "title_tp": "",
           "start": 1,
           "end": 22,
@@ -7039,7 +7039,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Ol famili bilong Naomi i dai long kantri Moap",
+          "title_tp": "Ol famili bilong Neomi i dai long kantri Moap",
           "start": 1,
           "end": 5,
           "cross_refs_id": [],
@@ -7047,7 +7047,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Rut i mekim gutpela pasin long Naomi",
+          "title_tp": "Rut i mekim gutpela pasin long Neomi",
           "start": 6,
           "end": 18,
           "cross_refs_id": [],
@@ -7096,7 +7096,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Rut i go tokim Naomi long ol samting i bin kamap",
+          "title_tp": "Rut i go tokim Neomi long ol samting i bin kamap",
           "start": 17,
           "end": 23,
           "cross_refs_id": [],
@@ -7121,7 +7121,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Naomi i laik painim man bilong Rut",
+          "title_tp": "Neomi i laik painim man bilong Rut",
           "start": 1,
           "end": 6,
           "cross_refs_id": [],
@@ -7137,7 +7137,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Rut i go tokim Naomi long ol samting i bin kamap",
+          "title_tp": "Rut i go tokim Neomi long ol samting i bin kamap",
           "start": 16,
           "end": 18,
           "cross_refs_id": [],
@@ -7147,7 +7147,7 @@
     },
     "4": {
       "theme_id": "",
-      "theme_tp": "Bikpela i mekim gut long Naomi",
+      "theme_tp": "Bikpela i mekim gut long Neomi",
       "theme_range_id": "",
       "theme_range_tp": "Sapta 4",
       "mid_themes": [],
@@ -7170,7 +7170,7 @@
         },
         {
           "title_id": "",
-          "title_tp": "Rut i karim tumbuna pikinini bilong Naomi",
+          "title_tp": "Rut i karim tumbuna pikinini bilong Neomi",
           "start": 13,
           "end": 17,
           "cross_refs_id": [],
